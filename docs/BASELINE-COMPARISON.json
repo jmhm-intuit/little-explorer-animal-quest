@@ -1,0 +1,420 @@
+{
+  "inputArchive": "little-explorer-animal-quest-main.zip",
+  "inputArchiveSHA256": "61a7e92c08b066002aa827fb54b531a08e7d0684eb3ad7b35e601144fd30f9d8",
+  "referenceArchive": "little-explorer-animal-quest-v2.03.zip",
+  "matchingRuntimeFileCount": 97,
+  "changedRuntimeFiles": [],
+  "missingRuntimeFiles": [],
+  "matchingRuntimeFiles": [
+    {
+      "path": "assets/animals/Animals-bugs/ant.webp",
+      "sha256": "0dc00a6d9e859b80f27a62d9e657f659045f32c842a0520bf162579985ed1a84"
+    },
+    {
+      "path": "assets/animals/Animals-bugs/bee.webp",
+      "sha256": "6fce3f4bff07051f5d7ec0e082a9970bd912805fa0f190b310d8ed6306505f53"
+    },
+    {
+      "path": "assets/animals/Animals-bugs/butterfly.webp",
+      "sha256": "a07bef8ffd9ce970a75cdae007cf9e6aaaa285b84f60eb1a512cbf6983e793ad"
+    },
+    {
+      "path": "assets/animals/Animals-bugs/cricket.webp",
+      "sha256": "4dc850c04a4a3df6bf6ee8ab363b9f0ead2f37ec3a7d45b55dc9a6b3acb1bd12"
+    },
+    {
+      "path": "assets/animals/Animals-bugs/ladybug.webp",
+      "sha256": "a8fa99abfe9d04679dbda82d964b7595a986a9ff7a83d7235fda4aec0d542578"
+    },
+    {
+      "path": "assets/animals/Animals-bugs/pill-bug.webp",
+      "sha256": "380a15de6ecd711ca87527e59feb9fb28965a30c5c6059f22257a95434a7f6a6"
+    },
+    {
+      "path": "assets/animals/Animals-bugs/snail.webp",
+      "sha256": "70ff7e971b2cdf56116b1c91edb2b01e1d475b8e76c98f48fcc25ae20aa3c666"
+    },
+    {
+      "path": "assets/animals/Animals-bugs/spider.webp",
+      "sha256": "b307ff43d1b9d53ad84066970e0a3cd453c80db6b768b5b1acf6a795397bde71"
+    },
+    {
+      "path": "assets/animals/Animals-bugs/worm.webp",
+      "sha256": "6c233bfe29db37c2935842d9ac76768dddb006aba3a666af8ddb911d4c9d71cf"
+    },
+    {
+      "path": "assets/animals/Animals-city/crow.webp",
+      "sha256": "24c342f05caaa6199e59d77710a5faf237dd0d88eea9f46fa6eaf94749036409"
+    },
+    {
+      "path": "assets/animals/Animals-city/frog.webp",
+      "sha256": "4758a85018d2530901f97ff2fcf749e49090be6dcedcdb7c0cfa5ee0cae7858b"
+    },
+    {
+      "path": "assets/animals/Animals-city/hummingbird.webp",
+      "sha256": "5708d554af0ff084b28825fd2ebb034d7c3de3bb957e5348d59de6b6ea778c84"
+    },
+    {
+      "path": "assets/animals/Animals-city/pigeon.webp",
+      "sha256": "9e0c4ec76dc209cf045f04da37da2127f0dfbb2ab1211c911455a08d65f51b52"
+    },
+    {
+      "path": "assets/animals/Animals-city/small-lizard.webp",
+      "sha256": "cd602477dade473372f587dd8f79cd2e663b65bbd26ecffbee5a8e6f19a10bcb"
+    },
+    {
+      "path": "assets/animals/Animals-city/squirrel.webp",
+      "sha256": "272aa4f7d2af903965cb41dfb66decd66dd0d2d2522db570808f7dff407fb189"
+    },
+    {
+      "path": "assets/animals/Animals-city/wild-rabbit.webp",
+      "sha256": "854939d3c9799a7243cbf34ab6119fca3421f29a0342e49e295a72642574ff2b"
+    },
+    {
+      "path": "assets/animals/Animals-farm/chicken.webp",
+      "sha256": "eda938dfcd9187a56cf2c2a706cdea165a35e3dac7c33de07c3db78eafe79a8b"
+    },
+    {
+      "path": "assets/animals/Animals-farm/cow.webp",
+      "sha256": "08c339eea1ec3dbcdb6da6d488f908ab431fa375b8b81f8aa1a69984124313e8"
+    },
+    {
+      "path": "assets/animals/Animals-farm/donkey.webp",
+      "sha256": "0e5fed3546c0c6620216b3802ea65a665dba158800509a3306a7a78d18c5fd7e"
+    },
+    {
+      "path": "assets/animals/Animals-farm/duck.webp",
+      "sha256": "fae5af7bc49b8f2ddf58d3e556b7d3fd9f6dd3104dba480e1dc014f3a5935858"
+    },
+    {
+      "path": "assets/animals/Animals-farm/goat.webp",
+      "sha256": "2c6af8bf032a78ee045981d16558df643504844fca3ae15684649bd8cbe06005"
+    },
+    {
+      "path": "assets/animals/Animals-farm/horse.webp",
+      "sha256": "d46f7e542d910ef442601600e2988124091caec066a49c618d3aceb5d6ffa028"
+    },
+    {
+      "path": "assets/animals/Animals-farm/pig.webp",
+      "sha256": "7495d5b5265435e660962da4add359ee73fe81a775183c4f68c3b62446680972"
+    },
+    {
+      "path": "assets/animals/Animals-farm/sheep.webp",
+      "sha256": "fc79f69caee6a3f5e7c38712db2c8b30a7f42541df0e5585cf1f33bd45e20fb4"
+    },
+    {
+      "path": "assets/animals/Animals-pets/cat.webp",
+      "sha256": "f0000fd7192b648e66f1cfb1ac4275e4b5602f5beaecb4e1b39f73dcdaac9f7c"
+    },
+    {
+      "path": "assets/animals/Animals-pets/dog.webp",
+      "sha256": "9f2c6d93e03fae977c353de1ed5739eba1cd9cf70e2a858da1c4bcfbff4abe13"
+    },
+    {
+      "path": "assets/animals/Animals-pets/goldfish.webp",
+      "sha256": "6ac1c804f4dbe20f500c3f028aa3f5592d8b06aced3983dcdafff2a226ce35cd"
+    },
+    {
+      "path": "assets/animals/Animals-pets/guinea-pig.webp",
+      "sha256": "1106d5b2a0e5ac6e111bfa3aeb44b283c7e5ca8a6601a055164ae85bd333daf1"
+    },
+    {
+      "path": "assets/animals/Animals-pets/hamster.webp",
+      "sha256": "3e032b9a28915f025d40eb07800595a81a95fc73ff66102961140275ebe5e006"
+    },
+    {
+      "path": "assets/animals/Animals-pets/parakeet.webp",
+      "sha256": "7be6f9eeb34515fcd489f5d73ca46cc19b231b4442fa98c4595e0e1996607124"
+    },
+    {
+      "path": "assets/animals/Animals-pets/rabbit.webp",
+      "sha256": "4974a9bfe6bfdb4418eab9eb90d4ee2de6e82d7e3c02f577bd2b76b76b0d518a"
+    },
+    {
+      "path": "assets/animals/Animals-pets/turtle.webp",
+      "sha256": "bed5eac004f7a40cb4e6fe5e4afd1dbc2d7b4bd4bcc8fe92a38795983a5adcdf"
+    },
+    {
+      "path": "assets/animals/Animals-wild/capybara.webp",
+      "sha256": "20be27da860ab4ebc5149115d453768d396a774c1e81d520d8acfa6a39f5a3c1"
+    },
+    {
+      "path": "assets/animals/Animals-wild/coyote.webp",
+      "sha256": "82bdf513361a7a3ca9ffd8fb95d5d3264c42e942708901af8f5cf0d6e16d6891"
+    },
+    {
+      "path": "assets/animals/Animals-wild/deer.webp",
+      "sha256": "cc99bc2b118b50228d4b7c0790f245046a4e48eeb8a64e73911b4f8028f46ef8"
+    },
+    {
+      "path": "assets/animals/Animals-wild/raccoon.webp",
+      "sha256": "44c26340a277e1c1eabd8c7bcb22d573a2be7c68b72b0f3a347601486d524773"
+    },
+    {
+      "path": "assets/animals/Animals-zoo/crocodile.webp",
+      "sha256": "b0244d632a7bb93c32fdb1d85f51fb7da84c31ff585dfa76069c2aa2d4f1620a"
+    },
+    {
+      "path": "assets/animals/Animals-zoo/elephant.webp",
+      "sha256": "46124a1b19b9472cb2467045824034a90beaf20d7379be65ba5201bddad5ed31"
+    },
+    {
+      "path": "assets/animals/Animals-zoo/giraffe.webp",
+      "sha256": "412b2b0d0a787b5338552283894f91e1213d0f6cb8b57c358fd5d05889e60993"
+    },
+    {
+      "path": "assets/animals/Animals-zoo/lion.webp",
+      "sha256": "e828cb589fe4c28168ed5451fe587945e9c4201c6f43ddfbbaf71b5160ba8a4e"
+    },
+    {
+      "path": "assets/animals/Animals-zoo/monkey.webp",
+      "sha256": "d71953e5a2294a6742c351a5ed3128174023d89d5c9e1646d12aa57e9ebf1af5"
+    },
+    {
+      "path": "assets/animals/Animals-zoo/panda-bear.webp",
+      "sha256": "6bb880cc0f863662422638b8c9fd133268fd797e26efb05b11998010b3fb2948"
+    },
+    {
+      "path": "assets/animals/Animals-zoo/penguin.webp",
+      "sha256": "a9d4173c86cb841bc6ffdc41c24fd6e5fa18187db9a0218ef364491e07fe25c0"
+    },
+    {
+      "path": "assets/animals/Animals-zoo/polar-bear.webp",
+      "sha256": "a952526052b16b91ef6f499e03393b8a60c2b349732bd45c14cb621e27c7d713"
+    },
+    {
+      "path": "assets/animals/Animals-zoo/tiger.webp",
+      "sha256": "ae212e91bae4cf74ced679871aa702abab0577f71b4cb1ec6ebbb4ccd0e928a4"
+    },
+    {
+      "path": "assets/animals/Animals-zoo/zebra.webp",
+      "sha256": "cbdc97f57c514010eead0f1beb35e1382394deaa121825eaa60336b0d2d25da8"
+    },
+    {
+      "path": "assets/card-backgrounds/card-bg-bugs.webp",
+      "sha256": "cd29bbd7b8684e4f511b2bc7ab3cb24ddb4f92d68c263cf4396cbd89f1911aca"
+    },
+    {
+      "path": "assets/card-backgrounds/card-bg-city.webp",
+      "sha256": "bfed4e7f9db3e3ea8fcab1cb424b41db090b426f32ed4b36710a8e7141b3f090"
+    },
+    {
+      "path": "assets/card-backgrounds/card-bg-farm.webp",
+      "sha256": "6fb6bfcc929a97b6cf586ffe67bbb49a0a73c4d9a2fac88f1b2c0bcc01ec716f"
+    },
+    {
+      "path": "assets/card-backgrounds/card-bg-pets.webp",
+      "sha256": "63c33904116200f8fa85c620b6af634c5bbee809e73183ab11e008998e23f256"
+    },
+    {
+      "path": "assets/card-backgrounds/card-bg-wild.webp",
+      "sha256": "84b4340f665e8ed2af96cd9118450f3668044baf7551555191e50ee729240574"
+    },
+    {
+      "path": "assets/card-backgrounds/card-bg-zoo.webp",
+      "sha256": "64128175323c6be48c40a5445ef7bdea4c61129331ff2b3bf9f6f428ae5ab64d"
+    },
+    {
+      "path": "assets/default-explorer-avatar.webp",
+      "sha256": "d10aa905df1c3de60e4b8ba04dc378601f5e6cd2fabc27c109d73d9094672a5c"
+    },
+    {
+      "path": "assets/default-explorer.webp",
+      "sha256": "21b8a0af794dae7ff98fc18ed1a7431f401cc8fb114e6990e7907f831b58e8be"
+    },
+    {
+      "path": "assets/locked-backgrounds/locked-bg-bugs.webp",
+      "sha256": "4253d5aec76aaf2b9a7f9f8cc464d17f1ef204f7a8dbd5fd70292adf3f0084a5"
+    },
+    {
+      "path": "assets/locked-backgrounds/locked-bg-city.webp",
+      "sha256": "cc6cfd691a5c149cec251417ffce162002b2b980b0b5414a83bba9450ed52b3a"
+    },
+    {
+      "path": "assets/locked-backgrounds/locked-bg-farm.webp",
+      "sha256": "a7b0a16d90af2d7947387a6cb6b7f696e5e7047301229f4052ac080a8a39e3ae"
+    },
+    {
+      "path": "assets/locked-backgrounds/locked-bg-pets.webp",
+      "sha256": "2fa983fb341da0720d4fc4705d68862970c79751bdfb960e14027bf19f5ea041"
+    },
+    {
+      "path": "assets/locked-backgrounds/locked-bg-wild.webp",
+      "sha256": "6050c40ee64eacbe5762965c14cf9717d4b759cab7c02ec1697808a8555f23cf"
+    },
+    {
+      "path": "assets/locked-backgrounds/locked-bg-zoo.webp",
+      "sha256": "e2cfd33e77edd8c1a7a33fac3353f3916a5282d9492e09644a886ef27020150d"
+    },
+    {
+      "path": "assets/nav/nav-camera-alt.webp",
+      "sha256": "b4ae6a86ead5fbd821888d5a883799ef0d4bd61f5e8d288d2ac6291f9a856df3"
+    },
+    {
+      "path": "assets/nav/nav-camera.webp",
+      "sha256": "2e9ee741b70873be67ee423b81450ebd839f385fe7aafec9522aff3c0138b13e"
+    },
+    {
+      "path": "assets/nav/nav-club.webp",
+      "sha256": "1ee9fdb359b62b6f32c1c36e55845e8b122258015807ec6ca7d9513740046e18"
+    },
+    {
+      "path": "assets/nav/nav-journal.webp",
+      "sha256": "8278408d81cd45e79f41445821e26f31ad2f61fcbc012946c5a9949d031d6ea9"
+    },
+    {
+      "path": "assets/nav/nav-map.webp",
+      "sha256": "1626faacf0c98edcd75a59cfb3d91aa57319146239bde384487958728ef6d054"
+    },
+    {
+      "path": "assets/nav/nav-parent-lock.webp",
+      "sha256": "fe0b665b3982e9c524163e2888832e37322e26483fd25749a3b8aad262a2e9a7"
+    },
+    {
+      "path": "assets/world-icons/icon-world-bugs.webp",
+      "sha256": "63b2acc74cecbfdceffef7e6fd6799d2dfa418865d7e2cdfc4cf60af52c76563"
+    },
+    {
+      "path": "assets/world-icons/icon-world-city.webp",
+      "sha256": "f0fed08d028bac109610bec150d925628b2b033576f1d11f841540c457b26124"
+    },
+    {
+      "path": "assets/world-icons/icon-world-farm.webp",
+      "sha256": "5665be6d376023d3ebd0c0344eee96b3775efedddeb16d266c59e59714979548"
+    },
+    {
+      "path": "assets/world-icons/icon-world-pets.webp",
+      "sha256": "5f936610104c5e80830251a924f5b73720877ee08754e5d1b55178a6d72b1be2"
+    },
+    {
+      "path": "assets/world-icons/icon-world-wild.webp",
+      "sha256": "301f6c16c7ab7ff8fb13966aeed9e66f09d59fb341ec8d46097adc0d0aac7583"
+    },
+    {
+      "path": "assets/world-icons/icon-world-zoo.webp",
+      "sha256": "3cc16aee8ec3829cba422797a21318c6d3ce797eac8b9cdb51d21c9b6f45a1a9"
+    },
+    {
+      "path": "assets/worlds/bg-world-bugs.webp",
+      "sha256": "110571bc9ebf4f2b7227cbaf91d8de3dd511e7c6058954cfbf3eac0c0b821ce9"
+    },
+    {
+      "path": "assets/worlds/bg-world-city.webp",
+      "sha256": "c5a9eed66e5e0fe97219acedb7b66e331e38758019cac22a43d282212a2d64e3"
+    },
+    {
+      "path": "assets/worlds/bg-world-farm.webp",
+      "sha256": "123e13d894707c7d83a8e6ff7c2716d50a39f0155c3ab1ae270d322b3ec0b28f"
+    },
+    {
+      "path": "assets/worlds/bg-world-pets.webp",
+      "sha256": "af5e9cc4fdd4fe51f1f0528cf82cf0e129dfa49bec97d15a2185088b8f823dd8"
+    },
+    {
+      "path": "assets/worlds/bg-world-wild.webp",
+      "sha256": "7ccf14da27b40dd2f7f175edf548d47a7aff584a7d8ae91f288827a25602e226"
+    },
+    {
+      "path": "assets/worlds/bg-world-zoo.webp",
+      "sha256": "0d78763e7afd675ef42f51de69e3a233b5bb61da6e4e015187cfb72c785b4aac"
+    },
+    {
+      "path": "data/animals.json",
+      "sha256": "b4eb6171cadb5b38bd4d937dc938e8f3f1a6036e26bdcc3f4bbda49afd8b6a8a"
+    },
+    {
+      "path": "icons/app-emblem.png",
+      "sha256": "97be67c74e27fb691c323869d486e73390ad01d2c5383bff03e7ea6e7305a7d0"
+    },
+    {
+      "path": "icons/app-emblem.webp",
+      "sha256": "53c09812bc738cbcbf81ec13ad93d63c838e307cbbaf7b52d81b4cebd31503f4"
+    },
+    {
+      "path": "icons/app-icon-192.png",
+      "sha256": "a2aae6641dd1c75ed2984973ee98f6a0c695b7428294c898bd03e49044263b75"
+    },
+    {
+      "path": "icons/app-icon-512.png",
+      "sha256": "88c536abf4dabdac497161b5ca29d59d9fb48f0d6e0f955c3820f362766ea31e"
+    },
+    {
+      "path": "icons/app-icon-maskable-512.png",
+      "sha256": "fdaffa790fea73fdd8e2bfefa4757c2042adefd76af65ec0969a965f0efe6a44"
+    },
+    {
+      "path": "icons/apple-touch-icon.png",
+      "sha256": "093500218730a62a7ad54254539f0cc34533e1b436a9d1b273ef916be39aed32"
+    },
+    {
+      "path": "icons/favicon.png",
+      "sha256": "9e0b7695b74ef2fe5cb992b322b7e12c0bc8bebb982247791aa3f322aa298751"
+    },
+    {
+      "path": "icons/icon-192.svg",
+      "sha256": "30c87d2bd237425d71ced10567968c2b1ee24a4220ab698d1f614c6a7211298d"
+    },
+    {
+      "path": "icons/icon-512.svg",
+      "sha256": "30c87d2bd237425d71ced10567968c2b1ee24a4220ab698d1f614c6a7211298d"
+    },
+    {
+      "path": "icons/icon-preview.png",
+      "sha256": "029404ae70bb06fbacd14b0ab5a51f6cabff484926db0d3d58b160d1b5a55559"
+    },
+    {
+      "path": "icons/icon.svg",
+      "sha256": "30c87d2bd237425d71ced10567968c2b1ee24a4220ab698d1f614c6a7211298d"
+    },
+    {
+      "path": "icons/maskable-icon-512.png",
+      "sha256": "fdaffa790fea73fdd8e2bfefa4757c2042adefd76af65ec0969a965f0efe6a44"
+    },
+    {
+      "path": "index.html",
+      "sha256": "4b43ecb757b3bde86af47618400f6c077a8ef0883888fd60a23e7bc3319f76fc"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "sha256": "ad11dd9af8b3d36acc272997a8231e0d61578a49072193a681e6d6f335f1e785"
+    },
+    {
+      "path": "src/animals-data.js",
+      "sha256": "6e5c1dfd8c8dff7e2b442a0bb13e921ead50637427cd217e04182157f1ba3aa7"
+    },
+    {
+      "path": "src/app.js",
+      "sha256": "28cb09674c7ce8afb480affd4229b68718c17f9b892c33e2d9e715b16862bdaa"
+    },
+    {
+      "path": "src/styles.css",
+      "sha256": "48a084faca7c72f3137a9ad0a3dc2769187d3c5ab06dd12d81ec4bb5815daa17"
+    },
+    {
+      "path": "sw.js",
+      "sha256": "95ae4ffc0990223581f8c9d2919d8eccb63a6704a46f973c3f6e719f2a0391b5"
+    }
+  ],
+  "v301Comparison": {
+    "unchangedFromV203": 85,
+    "modifiedFromV203": [
+      "manifest.webmanifest",
+      "sw.js",
+      "index.html",
+      "data/animals.json",
+      "src/animals-data.js",
+      "src/app.js",
+      "assets/card-backgrounds/card-bg-farm.webp",
+      "assets/card-backgrounds/card-bg-wild.webp",
+      "assets/card-backgrounds/card-bg-city.webp",
+      "assets/card-backgrounds/card-bg-pets.webp",
+      "assets/card-backgrounds/card-bg-bugs.webp",
+      "assets/card-backgrounds/card-bg-zoo.webp"
+    ],
+    "missingFromV203": []
+  },
+  "animalIdsPreserved": true,
+  "categoriesPreserved": true,
+  "originalAnimalImagesPreserved": true,
+  "historicalProcessNote": "File comparison establishes the same v2.03 foundation, not the exact historical sequence of tool execution."
+}

@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Static integrity checks for the extracted Animal Quest release (stdlib only)."""
+from pathlib import Path
+from collections import Counter
+import argparse
+import json
+import re
+import shutil
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+PUBLIC = ROOT
+
+def embedded(path, assignment):
+    text = path.read_text(encoding='utf-8').strip()
+    assert text.startswith(assignment), 'Missing assignment: ' + str(path)
+    return json.loads(text[len(assignment):].strip().rstrip(';'))
+
+def main():
+    global PUBLIC
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--site', default='.', help='Directory to validate, relative to repository root')
+    args = parser.parse_args()
+    PUBLIC = (ROOT / args.site).resolve()
+    assert (PUBLIC / 'index.html').is_file(), 'No deployable index.html at site root'
+    animals = json.loads((PUBLIC / 'data/animals.json').read_text(encoding='utf-8'))
+    assert len(animals) == 46 and len({a['id'] for a in animals}) == 46
+    assert Counter(a['category'] for a in animals) == Counter(Pets=8, Farm=8, Bugs=9, City=7, Wild=4, Zoo=10)
+    assert animals == embedded(PUBLIC / 'src/animals-data.js', 'window.ANIMALS_DATA =')
+    assert all(len(a['funFacts']) == 2 for a in animals)
+    content = json.loads((PUBLIC / 'data/learning-content.json').read_text())
+    assert content == embedded(PUBLIC / 'src/learning-data.js', 'window.LEARNING_CONTENT =')
+    assert len(content['concepts']) == 24
+    ids = {a['id'] for a in animals}
+    for c in content['concepts']:
+        assert set(c['matches']).isdisjoint(c['contrasts']), c['id']
+        assert (set(c['matches']) | set(c['contrasts'])) <= ids, c['id']
+        assert c['matches'] and c['contrasts']
+    stickers = embedded(PUBLIC / 'src/sticker-index.js', 'window.ANIMAL_STICKERS =')
+    assert set(stickers) == ids
+    for path in stickers.values():
+        assert (PUBLIC / path).is_file() and (PUBLIC / path).stat().st_size > 0, path
+    assets = list((PUBLIC / 'assets/v3').rglob('*.webp'))
+    assert len(assets) == 48, len(assets)
+    sw = (PUBLIC / 'sw.js').read_text()
+    match = re.search(r'const CORE_ASSETS = (\[.*?\]);', sw, re.S)
+    assert match, 'Service worker precache list missing'
+    cached = json.loads(match.group(1))
+    for path in cached:
+        if path != './':
+            assert (PUBLIC / path).is_file(), 'Precache file missing: ' + path
+    html = (PUBLIC / 'index.html').read_text()
+    for path in re.findall(r'(?:src|href)="(\./[^"]+)"', html):
+        assert (PUBLIC / path).is_file() and (PUBLIC / path).stat().st_size > 0, path
+        assert path in cached, 'Entry-point dependency not precached: ' + path
+    all_js = '\n'.join(p.read_text() for p in (PUBLIC / 'src').glob('*.js'))
+    for rel in set(re.findall(r'\./assets/[A-Za-z0-9_./-]+\.(?:png|webp)', all_js)):
+        assert (PUBLIC / rel).is_file(), 'Runtime asset missing: ' + rel
+    manifest = json.loads((PUBLIC / 'manifest.webmanifest').read_text())
+    assert manifest['id'] == './' and manifest['start_url'] == './'
+    for icon in manifest['icons']:
+        assert (PUBLIC / icon['src']).is_file(), icon['src']
+    assert not list(PUBLIC.rglob('*.woff*')) and not list(PUBLIC.rglob('*.ttf'))
+    release = json.loads((ROOT / 'release.json').read_text())
+    build = json.loads((PUBLIC / 'build.json').read_text())
+    assert build['version'] == release['version']
+    assert build['updated'] == release['updated']
+    assert build['buildId'] in sw
+    assert 'little-explorer-animal-quest-db' in (PUBLIC / 'src/app.js').read_text()
+    assert "const STATE_KEY = 'animalQuestState'" in (PUBLIC / 'src/app.js').read_text()
+    assert 'window.APP_BUILD' in (PUBLIC / 'src/app-build.js').read_text()
+    assert '.github/workflows' not in cached
+    assert (PUBLIC / '.nojekyll').is_file()
+    assert not list(PUBLIC.rglob('*full-backup*.json')), 'A private backup must never be deployed'
+    # Root-absolute runtime paths would break a GitHub project URL (/repository/).
+    assert not re.search(r'(?:src|href)=["\']/[^/]', html), 'Root-relative URL in entry page'
+    for filename in ('manifest.webmanifest','build.json'):
+        assert './' + filename in cached
+    for a in animals:
+        assert (PUBLIC / a['image']).is_file(), 'Missing animal art: ' + a['id']
+    assert "data-deployment-action" in (PUBLIC / 'src/pwa-runtime.js').read_text()
+    node = shutil.which('node')
+    if node:
+        for path in PUBLIC.rglob('*.js'):
+            subprocess.run([node, '--check', str(path)], check=True, capture_output=True)
+    print('PASS: 46 stable animals; 92 fact entries; 24 concepts; 48 reviewed assets.')
+    print('PASS: %d precached runtime URLs and all entry-point references exist.' % len(cached))
+    print('PASS: JavaScript syntax.' if node else 'NOTE: Node.js absent; JavaScript syntax check skipped.')
+    print('PASS: relative URLs, manifest identity, version metadata and existing database keys.')
+    print('For browser/IndexedDB/offline tests, run tests/browser_smoke.py; device installation still requires a phone test.')
+
+if __name__ == '__main__':
+    main()

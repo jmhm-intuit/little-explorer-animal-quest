@@ -1,0 +1,27 @@
+{
+  "result": "PASS",
+  "checks": [
+    "Application source boots and shows 46 undiscovered animals",
+    "Live search accepts continuous typing",
+    "Live search displays two rabbit cards",
+    "Farm filter displays 8 cards",
+    "Selecting does not unlock before confirmation",
+    "Back preserves search",
+    "Confirm unlock saves compressed photo to the simulated state",
+    "Favorite and companion actions work",
+    "Quiz has four or six choices",
+    "Reading toggle preserves selection and attempt",
+    "One correct selection is partial, not red or final",
+    "Retry cannot consume an unchanged second attempt",
+    "Second attempt can complete the connection",
+    "Pets album retains eight cards",
+    "Mobile album has no horizontal overflow",
+    "Parent settings show version, offline status and update action",
+    "Full backup serialization retains photo and favorite",
+    "Desktop view has no horizontal overflow",
+    "No JavaScript page errors"
+  ],
+  "storage": "simulated object store; NOT native IndexedDB",
+  "serviceWorkerTested": false,
+  "deviceInstallTested": false
+}

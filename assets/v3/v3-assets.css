@@ -1,0 +1,6 @@
+/* Opt-in utility classes. Do not apply blanket img rules to the existing app. */
+.lea-v3-art { display:block; width:var(--art-size,72px); height:var(--art-size,72px); object-fit:contain; flex:none; pointer-events:none; filter:none; }
+.lea-v3-art--action { --art-size:104px; }
+.lea-v3-art--badge { --art-size:72px; }
+.lea-v3-surface { background:#fff8e8; border:1px solid #e2d6bd; border-radius:18px; }
+/* Selection, Aa text, progress, feedback and focus rings belong to live UI. */

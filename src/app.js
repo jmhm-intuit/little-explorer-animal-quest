@@ -1,5 +1,5 @@
-const APP_VERSION = 'v2.03';
-const APP_UPDATED_AT = '2026-07-02';
+const APP_VERSION = window.APP_BUILD.version;
+const APP_UPDATED_AT = window.APP_BUILD.updated;
 const DB_NAME = 'little-explorer-animal-quest-db';
 const DATA_URL = './data/animals.json';
 const STORE_NAME = 'kv';
@@ -57,13 +57,13 @@ let appState = {
 window.addEventListener('beforeinstallprompt', event => {
   event.preventDefault();
   deferredInstallPrompt = event;
-  renderRoute();
+  if(currentRoute==='home')renderRoute();
 });
 
 window.addEventListener('appinstalled', () => {
   deferredInstallPrompt = null;
   toast('Installed on this device.');
-  renderRoute();
+  if(currentRoute==='home')renderRoute();
 });
 
 function escapeHtml(value = '') {
@@ -163,13 +163,15 @@ function dbGet(key) {
 
 function dbSet(key, value) {
   if (!db) {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {}
-    return Promise.resolve();
+    try { localStorage.setItem(key, JSON.stringify(value)); return Promise.resolve(); }
+    catch (error) { return Promise.reject(error); }
   }
-  return new Promise(resolve => {
-    const request = db.transaction(STORE_NAME, 'readwrite').objectStore(STORE_NAME).put({ key, value });
-    request.onsuccess = () => resolve();
-    request.onerror = () => resolve();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, 'readwrite');
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error || new Error('Could not save local data.'));
+    tx.onabort = () => reject(tx.error || new Error('Saving was interrupted.'));
+    tx.objectStore(STORE_NAME).put({ key, value });
   });
 }
 
@@ -183,26 +185,39 @@ async function loadAnimals() {
     }
   }
   if (Array.isArray(window.ANIMALS_DATA)) return window.ANIMALS_DATA;
-  throw new Error('Animal data could not be loaded. Use the local server or deploy the public folder.');
+  throw new Error('Animal data could not be loaded. Use the local server or deploy the folder containing index.html.');
 }
 
 function normalizeLoadedState(raw) {
   const clean = raw && typeof raw === 'object' ? raw : {};
+  const discoveries = clean.discoveries && !Array.isArray(clean.discoveries) && typeof clean.discoveries === 'object' ? clean.discoveries : {};
+  const availableIds = new Set([...animals.map(a=>a.id), ...(Array.isArray(clean.customAnimals)?clean.customAnimals:[]).map(a=>a.id)]);
+  let favorites = Array.isArray(clean.favorites) ? [...new Set(clean.favorites)].filter(id=>availableIds.has(id)&&discoveries[id]) : [];
+  if (!favorites.length && clean.profile?.favoriteAnimal) {
+    const match=animals.find(a=>a.name.toLowerCase()===String(clean.profile.favoriteAnimal).trim().toLowerCase());
+    if(match&&discoveries[match.id])favorites=[match.id];
+  }
   return {
-    profile: clean.profile || null,
-    discoveries: clean.discoveries && typeof clean.discoveries === 'object' ? clean.discoveries : {},
+    ...clean, schemaVersion: 3,
+    profile: clean.profile && typeof clean.profile==='object' ? clean.profile : null,
+    discoveries,
     customAnimals: Array.isArray(clean.customAnimals) ? clean.customAnimals : [],
     mysteries: Array.isArray(clean.mysteries) ? clean.mysteries : [],
     readyReveals: Array.isArray(clean.readyReveals) ? clean.readyReveals : [],
     settings: { ...DEFAULT_SETTINGS, ...(clean.settings || {}) },
-    quizWins: Number(clean.quizWins || 0)
+    quizWins: Math.max(0, Number(clean.quizWins || 0)),
+    favorites, companionId: favorites.includes(clean.companionId)?clean.companionId:favorites[0]||null,
+    preferences: { mode:'picture', ...(clean.preferences||{}), mode:clean.preferences?.mode==='reading'?'reading':'picture' },
+    learning: { concepts: clean.learning?.concepts && typeof clean.learning.concepts==='object' ? clean.learning.concepts : {}, history:Array.isArray(clean.learning?.history)?clean.learning.history.slice(-120):[] }
   };
 }
 
 async function saveState() {
   appState.updatedAt = new Date().toISOString();
   appState.appVersion = APP_VERSION;
-  await dbSet(STATE_KEY, appState);
+  const snapshot = JSON.parse(JSON.stringify(appState));
+  window.aqSaveQueue = (window.aqSaveQueue || Promise.resolve()).catch(()=>{}).then(()=>dbSet(STATE_KEY, snapshot));
+  await window.aqSaveQueue;
 }
 
 function allAnimals() {
@@ -252,15 +267,15 @@ function firstAnimalsFor(category, count = 3) {
 
 function imgMarkup(animal, className = 'animal-img') {
   if (!animal) return '';
-  const src = animal.image || animal.imageData || '';
-  if (!src) return `<div class="image-placeholder">?</div>`;
-  return `<img class="${className}" src="${escapeHtml(src)}" alt="${escapeHtml(animal.name)}" loading="lazy">`;
+  const src = window.ANIMAL_STICKERS?.[animal.id] || animal.image || animal.imageData || '';
+  if (!src) return '<div class="image-placeholder">?</div>';
+  return `<img class="${className}" src="${escapeHtml(src)}" alt="${escapeHtml(animal.name)}" loading="lazy" draggable="false">`;
 }
 
 function activeNavRoute() {
   if (['picker', 'unlock', 'mysterySubmitted', 'reveal', 'confirmAnimal'].includes(currentRoute)) return 'discover';
   if (currentRoute === 'detail') return 'journal';
-  if (['quiz', 'club', 'explorerClub'].includes(currentRoute)) return 'explorerClub';
+  if (['quiz', 'club', 'explorerClub', 'learning', 'learningFinish'].includes(currentRoute)) return 'explorerClub';
   return currentRoute;
 }
 
@@ -272,37 +287,14 @@ function navButton(route, label, icon) {
   </button>`;
 }
 
-function shell(content) {
-  const c = completion();
-  const avatarSrc = appState.profile?.avatar || DEFAULT_EXPLORER_AVATAR;
-  const avatar = `<img src="${escapeHtml(avatarSrc)}" alt="Explorer avatar">`;
-  app.innerHTML = `
-    <div class="app-shell">
-      <header class="topbar">
-        <button type="button" class="brand" data-route="home" aria-label="Go home">
-          <span class="brand-icon"><img src="./icons/app-icon-192.png" alt=""></span>
-          <span><strong>Little Explorer: Animal Quest</strong><small>Discover real animals. Unlock your animal journal.</small></span>
-        </button>
-        <div class="top-actions">
-          <div class="progress-pill"><span>${c.found}/${c.total}</span><small>${c.pct}% found</small></div>
-          <button type="button" class="avatar-button" data-route="profile" aria-label="Explorer profile">${avatar}</button>
-        </div>
-      </header>
-      <main class="view">${content}</main>
-      <nav class="bottom-nav" aria-label="Main navigation">
-        ${navButton('home', 'Home', '🏕️')}
-        ${navButton('discover', 'Discover', '📷')}
-        ${navButton('journal', 'Journal', '📖')}
-        ${navButton('explorerClub', 'Club', '🏅')}
-      </nav>
-    </div>`;
-}
+function shell(content) { return v3Shell(content); }
 
 function setRoute(route, params = {}) {
-  currentRoute = route;
-  routeParams = params;
-  if (route !== 'picker') handmadeImageDraft = handmadeImageDraft;
+  const changed = currentRoute !== route;
+  if(changed)document.querySelector('.toast')?.remove();
+  currentRoute = route; routeParams = params;
   renderRoute();
+  if(changed)window.scrollTo({top:0,behavior:'instant'});
 }
 
 function renderRoute() {
@@ -318,6 +310,8 @@ function renderRoute() {
     case 'club': return renderExplorerClub();
     case 'explorerClub': return renderExplorerClub();
     case 'profile': return renderProfile();
+    case 'learning': return renderLearning();
+    case 'learningFinish': return renderLearningFinish();
     case 'parent': return renderParentGate();
     case 'parentArea': return renderParentArea(routeParams.tab || 'overview');
     case 'handmade': return renderHandmade(routeParams);
@@ -346,61 +340,7 @@ function installBlock() {
   </section>`;
 }
 
-function renderHome() {
-  const c = completion();
-  const latest = Object.values(appState.discoveries).sort((a, b) => String(b.lastDiscoveredAt).localeCompare(String(a.lastDiscoveredAt))).slice(0, 4);
-  const ready = appState.readyReveals[0];
-  const readyAnimal = ready ? getAnimal(ready.animalId) : null;
-  shell(`
-    ${ready ? `<section class="reveal-banner"><div><strong>New animal discovery ready!</strong><span>A grown-up studied your mystery animal${readyAnimal ? `: ${escapeHtml(readyAnimal.name)}` : ''}.</span></div><button type="button" class="btn yellow" data-route="reveal" data-id="${ready.id}">Reveal Card</button></section>` : ''}
-    <section class="visual-home-hero">
-      <div class="hero-map-card">
-        <img src="${DEFAULT_EXPLORER_IMAGE}" alt="Little explorers discovering animals">
-        <div class="hero-map-overlay">
-          <p class="eyebrow">Explorer Base Camp</p>
-          <h1>Go outside. Find animals. Unlock your journal.</h1>
-          <div class="big-progress-orb"><strong>${c.found}</strong><span>of ${c.total}</span><small>found</small></div>
-        </div>
-      </div>
-      <div class="kid-action-grid">
-        <button type="button" class="kid-action discover" data-route="discover"><img src="./assets/nav/nav-camera.webp" alt=""><strong>Discover</strong><span>Take a photo</span></button>
-        <button type="button" class="kid-action journal" data-route="journal"><img src="./assets/nav/nav-journal.webp" alt=""><strong>Journal</strong><span>Sticker album</span></button>
-        <button type="button" class="kid-action club" data-route="explorerClub"><img src="./assets/nav/nav-club.webp" alt=""><strong>Club</strong><span>Quiz + badges</span></button>
-      </div>
-    </section>
-
-    <section class="home-progress-panel panel">
-      ${progressBar(c)}
-    </section>
-
-    ${installBlock()}
-
-    <section class="section-head explorer-map-head"><h2>Explorer map</h2><span>${c.found}/${c.total} found</span></section>
-    <div class="category-grid visual-category-grid">
-      ${categoryCounts().map(categoryTile).join('')}
-    </div>
-
-    <section class="panel recent-panel">
-      <div class="section-head compact"><h2>Recent discoveries</h2><button type="button" class="link-btn" data-route="journal">Open journal</button></div>
-      ${latest.length ? `<div class="animal-grid small-grid">${latest.map(d => animalCard(getAnimal(d.animalId), { compact: true })).join('')}</div>` : `<div class="empty-state"><strong>No discoveries yet.</strong><p>Start with a pet, bug, bird, or animal nearby.</p><button type="button" class="btn green" data-route="discover">Start discovering</button></div>`}
-    </section>
-
-    <section class="panel grownup-home-section grownup-last">
-      <img src="./assets/nav/nav-parent-lock.webp" alt="" class="grownup-lock-img">
-      <div>
-        <p class="eyebrow">Grown-up tools</p>
-        <h2>Parent access</h2>
-        <p class="helper">Create handmade animals, review mysteries, manage data, and reset discoveries.</p>
-      </div>
-      <button type="button" class="btn ghost" data-route="parent">Open Parent Area</button>
-    </section>
-
-    <footer class="home-release-footer" aria-label="App version">
-      <span>Little Explorer: Animal Quest ${APP_VERSION}</span>
-      <span>Updated ${APP_UPDATED_AT}</span>
-    </footer>
-  `);
-}
+function renderHome() { return renderV3Home(); }
 
 function categoryTile(cat) {
   const pct = cat.total ? Math.round(cat.found / cat.total * 100) : 0;
@@ -443,26 +383,7 @@ function earnedBadges() {
 
 
 
-function renderProfile() {
-  const profile = appState.profile || {};
-  shell(`
-    <section class="panel profile-panel">
-      <div>
-        <p class="eyebrow">Local explorer card</p>
-        <h1>Explorer Profile</h1>
-        <p class="helper">This stays only on this device. It can be one child or shared explorers like “Simon and Olivia.”</p>
-      </div>
-      <form class="form-card" data-submit="profile">
-        <div class="avatar-preview"><img src="${escapeHtml(profile.avatar || DEFAULT_EXPLORER_AVATAR)}" alt="Explorer avatar"></div>
-        <p class="helper full">The app uses the explorer scene as the default picture. Upload your own photo to personalize the local profile.</p>
-        <label>Explorer name<input name="name" required value="${escapeHtml(profile.name || '')}" placeholder="Simon and Olivia"></label>
-        <label>Favorite animal<input name="favoriteAnimal" value="${escapeHtml(profile.favoriteAnimal || '')}" placeholder="Rabbit, lion, butterfly..."></label>
-        <label>Avatar image<input id="profileAvatarInput" type="file" accept="image/*"></label>
-        <div class="actions"><button type="submit" class="btn green">Save Profile</button><button type="button" class="btn ghost" data-route="home">Back Home</button></div>
-      </form>
-    </section>
-  `);
-}
+function renderProfile() { return renderV3Profile(); }
 
 function renderDiscover() {
   shell(`
@@ -568,59 +489,9 @@ function categoryMysteryIcon(category) {
   return icons[category] || '?';
 }
 
-function animalCard(animal, options = {}) {
-  if (!animal) return '';
-  const unlocked = isUnlocked(animal.id);
-  const discovery = discoveryFor(animal.id);
-  const action = options.action || 'detail';
-  const compact = options.compact ? 'compact' : '';
-  const album = options.album ? 'album-card' : '';
-  const revealLockedImage = Boolean(options.revealLockedImage) || action === 'selectAnimal' || action === 'quizSelect';
-  const cardState = unlocked ? 'unlocked' : (revealLockedImage ? 'locked picker-visible' : 'locked mystery-locked');
-  const metaLine = (unlocked || revealLockedImage) ? `${escapeHtml(animal.category)} • ${escapeHtml(animal.size || 'Unknown')}` : '';
-  const stateLine = unlocked ? `Found ${discovery.timesFound || 1}x` : (revealLockedImage ? 'Tap to choose' : 'Find me');
-  const searchable = [animal.name, animal.category, animal.size, animal.animalClass, animal.familyGroup, animal.explorerSkill, ...asList(animal.eats), ...asList(animal.livesIn)].join(' ').toLowerCase();
-  const nameSearch = String(animal.name || '').toLowerCase();
-  const artBg = unlocked || revealLockedImage ? cardBgPath(animal.category) : lockedBgPath(animal.category);
-  return `<button type="button" class="animal-card ${categoryClass(animal.category)} ${cardState} ${compact} ${album}" data-action="${action}" data-id="${animal.id}" data-category="${escapeHtml(animal.category)}" data-name="${escapeHtml(nameSearch)}" data-search="${escapeHtml(searchable)}">
-    <div class="card-art" style="${cssBg(artBg)}">${imgMarkup(animal)}<span class="lock-mark">?</span></div>
-    <div class="card-meta">
-      <strong>${escapeHtml(animal.name)}</strong>
-      ${metaLine ? `<span>${metaLine}</span>` : ''}
-      <em>${stateLine}</em>
-    </div>
-  </button>`;
-}
+function animalCard(animal, options = {}) { return v3AnimalCard(animal, options); }
 
-function renderJournal(category = 'All') {
-  const c = completion();
-  const cats = categoryCounts();
-  const filtered = allAnimals().filter(animal => category === 'All' || animal.category === category);
-  const title = category === 'All' ? 'Animal Journal' : `${categoryInfo(category).label} Album`;
-  shell(`
-    <section class="journal-hero panel sticker-hero visual-journal-hero">
-      <div><p class="eyebrow">Sticker album</p><h1>${escapeHtml(title)}</h1><p class="helper">Color stickers are found. Grey shapes are waiting to be revealed.</p></div>
-      ${progressBar(c)}
-    </section>
-    <div class="journal-categories visual-world-tabs visual-world-tabs-v203">
-      <button type="button" class="journal-cat visual-world-tab progress-only-tab ${category === 'All' ? 'active' : ''}" data-route="journal" data-category="All" aria-label="All animals ${c.found} of ${c.total}">
-        <img src="./assets/nav/nav-journal.webp" alt=""><div class="mini-progress"><i style="width:${c.pct}%"></i></div><span class="sr-only">All</span>
-      </button>
-      ${cats.map(cat => {
-        const pct = cat.total ? Math.round(cat.found / cat.total * 100) : 0;
-        return `<button type="button" class="journal-cat visual-world-tab progress-only-tab ${category === cat.id ? 'active' : ''} ${categoryClass(cat.id)}" data-route="journal" data-category="${cat.id}" aria-label="${escapeHtml(cat.label)} ${cat.found} of ${cat.total}">
-          <img src="${worldIconPath(cat.id)}" alt=""><div class="mini-progress"><i style="width:${pct}%"></i></div><span class="sr-only">${escapeHtml(cat.label)}</span>
-        </button>`;
-      }).join('')}
-    </div>
-    <section class="panel album-panel panini-panel">
-      <div class="section-head compact"><h2>${escapeHtml(title)}</h2><span>${filtered.filter(a => isUnlocked(a.id)).length}/${filtered.length}</span></div>
-      <div class="animal-grid album-grid panini-grid">${filtered.map(animal => animalCard(animal, { album: true })).join('')}</div>
-    </section>
-  `);
-}
-
-
+function renderJournal(category = 'All') { return renderV3Journal(category); }
 
 function iconForValue(kind, value) {
   const v = String(value || '').toLowerCase();
@@ -780,36 +651,7 @@ function lockedFactGrid() {
   </div>`;
 }
 
-function renderDetail(id) {
-  const animal = getAnimal(id);
-  if (!animal) return setRoute('journal');
-  const unlocked = isUnlocked(animal.id);
-  const discovery = discoveryFor(animal.id);
-  const latestPhoto = unlocked && discovery?.latestPhoto ? discovery.latestPhoto : null;
-  const sceneBg = unlocked ? cardBgPath(animal.category) : lockedBgPath(animal.category);
-  shell(`
-    <section class="storybook-detail-wrap visual-detail-wrap">
-      <article class="storybook-animal-card visual-animal-card ${categoryClass(animal.category)} ${unlocked ? 'unlocked' : 'locked-detail'}">
-        <div class="storybook-topbar visual-card-topbar">
-          <button type="button" class="round-back" data-route="journal" data-category="${animal.category}" aria-label="Back to journal">←</button>
-          <h1>${escapeHtml(animal.name)}</h1>
-          <span class="heart-stamp">${unlocked ? '★' : '?'}</span>
-        </div>
-        <div class="storybook-scene visual-card-scene ${unlocked ? '' : 'scene-mystery'}" style="${cssBg(sceneBg)}">
-          ${imgMarkup(animal, unlocked ? 'storybook-animal-img' : 'storybook-animal-img locked-detail-shape')}
-          ${unlocked ? '<span class="discovered-stamp">Discovered!</span>' : '<span class="locked-question">?</span>'}
-        </div>
-        ${unlocked ? visualBadgeWall(animal) : lockedBadgeWall()}
-        <div class="story-bottom-grid visual-story-grid v202-story-grid">
-          ${visualFactCards(animal, unlocked)}
-          <div class="my-photo-card"><strong>My Photo</strong>${latestPhoto ? `<img src="${latestPhoto}" alt="Latest discovery photo">` : '<div class="photo-placeholder">📷</div>'}</div>
-        </div>
-        ${unlocked ? `<p class="found-note">Found ${discovery.timesFound || 1} time${(discovery.timesFound || 1) === 1 ? '' : 's'} • Last found ${formatDate(discovery.lastDiscoveredAt)}</p>` : '<p class="found-note">Find this animal in the real world to reveal the card.</p>'}
-        <div class="actions center"><button type="button" class="btn green icon-btn" data-route="discover"><span class="btn-icon">📷</span><strong>${unlocked ? 'Find Again' : 'Discover'}</strong></button>${unlocked ? `<button type="button" class="btn danger icon-btn trash-btn" data-action="deleteDiscovery" data-id="${animal.id}" aria-label="Delete discovery"><span class="btn-icon">🗑️</span><strong>Delete</strong></button>` : ''}</div>
-      </article>
-    </section>
-  `);
-}
+function renderDetail(id) { return renderV3Detail(id); }
 
 function learningRows(animal) {
   return `<div class="learning-rows">
@@ -839,21 +681,20 @@ function formatDate(value) {
 }
 
 async function unlockAnimal(animalId, photo = pendingPhoto, source = 'photo') {
-  const animal = getAnimal(animalId);
-  if (!animal) return;
-  const now = new Date().toISOString();
-  const existing = appState.discoveries[animalId];
-  appState.discoveries[animalId] = {
-    animalId,
-    timesFound: existing ? (existing.timesFound || 1) + 1 : 1,
-    firstDiscoveredAt: existing?.firstDiscoveredAt || now,
-    lastDiscoveredAt: now,
-    latestPhoto: photo || existing?.latestPhoto || null,
-    source
-  };
-  pendingPhoto = null;
-  await saveState();
-  setRoute('unlock', { id: animalId, already: Boolean(existing) });
+  if(window.aqUnlockBusy)return;
+  const animal=getAnimal(animalId);if(!animal)return;
+  if(source==='photo'&&!photo)return toast('Take or choose a photo first.');
+  window.aqUnlockBusy=true;
+  const existing=appState.discoveries[animalId], now=new Date().toISOString();
+  try {
+    appState.discoveries[animalId]={animalId,timesFound:(existing?.timesFound||0)+1,firstDiscoveredAt:existing?.firstDiscoveredAt||now,lastDiscoveredAt:now,latestPhoto:photo||existing?.latestPhoto||null,source};
+    await saveState(); pendingPhoto=null;
+    setRoute('unlock',{id:animalId,already:Boolean(existing)});
+  } catch(error) {
+    if(existing)appState.discoveries[animalId]=existing;else delete appState.discoveries[animalId];
+    toast('Discovery was not saved. Free some device space and try again.');
+    console.error(error);
+  } finally {window.aqUnlockBusy=false;}
 }
 
 function renderConfirmAnimal(params = {}) {
@@ -919,76 +760,7 @@ function renderMysterySubmitted() {
   `);
 }
 
-function renderExplorerClub() {
-  const badges = earnedBadges();
-  const discovered = allAnimals().filter(a => isUnlocked(a.id));
-  const tab = routeParams.tab || 'quiz';
-
-  if (discovered.length < 3) {
-    shell(`
-      <section class="panel club-hero compact-club-hero">
-        <p class="eyebrow">Explorer Club</p>
-        <h1>Badges and quiz</h1>
-        <p class="helper">Discover 3 animals to unlock quiz play. Badges reveal as you explore.</p>
-        <div class="club-switch">
-          <button type="button" class="tab active icon-tab" data-route="explorerClub" data-tab="badges"><span>🏅</span><strong>Badges</strong></button>
-          <button type="button" class="tab icon-tab" data-route="discover"><span>📷</span><strong>Discover</strong></button>
-        </div>
-      </section>
-      <section class="panel"><div class="badge-album badge-album-v203">${badges.map(badgeCard).join('')}</div></section>
-    `);
-    return;
-  }
-
-  if (tab === 'badges') {
-    shell(`
-      <section class="panel club-hero compact-club-hero">
-        <p class="eyebrow">Explorer Club</p>
-        <h1>Explorer badges</h1>
-        <p class="helper">Collect medals by discovering animals, completing worlds, and creating special animals.</p>
-        <div class="club-switch">
-          <button type="button" class="tab icon-tab" data-route="explorerClub" data-tab="quiz"><span>❓</span><strong>Quiz</strong></button>
-          <button type="button" class="tab active icon-tab" data-route="explorerClub" data-tab="badges"><span>🏅</span><strong>Badges</strong></button>
-        </div>
-      </section>
-      <section class="panel"><div class="badge-album badge-album-v203">${badges.map(badgeCard).join('')}</div></section>
-    `);
-    return;
-  }
-
-  quizDraft = quizDraft && quizDraft.options.every(id => discovered.some(a => a.id === id)) ? quizDraft : createQuiz(discovered);
-  const options = quizDraft.options.map(id => getAnimal(id)).filter(Boolean);
-  const attempts = quizDraft.attempts || 0;
-  const answerTotal = quizDraft.answers.length;
-  shell(`
-    <section class="panel club-hero compact-club-hero">
-      <p class="eyebrow">Explorer Club</p>
-      <h1>Animal quiz</h1>
-      <p class="helper">Tap every card that matches. You get two tries before the answer is revealed.</p>
-      <div class="club-switch">
-        <button type="button" class="tab active icon-tab" data-route="explorerClub" data-tab="quiz"><span>❓</span><strong>Quiz</strong></button>
-        <button type="button" class="tab icon-tab" data-route="explorerClub" data-tab="badges"><span>🏅</span><strong>Badges</strong></button>
-      </div>
-    </section>
-    <section class="panel quiz-panel quiz-fit-panel quiz-v203-panel">
-      <div class="quiz-question-card visual-quiz-question">
-        <span class="quiz-icon">${quizDraft.icon || '🔎'}</span>
-        <div><p class="eyebrow">Explorer quiz</p><h2>${escapeHtml(quizDraft.question)}</h2></div>
-      </div>
-      <div class="quiz-paw-status" aria-label="Quiz answer progress">${quizPawMeter(0, answerTotal)}<span class="try-dots"><i class="${attempts >= 1 ? 'used' : ''}"></i><i class="${attempts >= 2 ? 'used' : ''}"></i></span></div>
-      <div class="animal-grid quiz-grid quiz-fit-grid">${options.map(animal => animalCard(animal, { action: 'quizSelect', compact: true })).join('')}</div>
-      <div id="quizFeedback" class="quiz-feedback strong visual-quiz-feedback"></div>
-      <div class="actions center quiz-actions v203-quiz-actions">
-        <button type="button" class="btn green icon-btn quiz-check-btn" data-action="checkQuiz" aria-label="Check answer"><span class="btn-icon">✅</span><span>Check</span></button>
-        <button type="button" class="btn ghost icon-btn quiz-new-btn" data-action="newQuiz" aria-label="New quiz"><span class="btn-icon">🔄</span><span>New</span></button>
-      </div>
-    </section>
-  `);
-  quizDraft.selected.forEach(id => document.querySelector(`[data-action="quizSelect"][data-id="${CSS.escape(id)}"]`)?.classList.add('selected'));
-  applyQuizVisualState();
-}
-
-
+function renderExplorerClub() { return renderLearningHub(); }
 
 function badgeCard(badge) {
   return `<div class="badge-card explorer-medal-card ${badge.earned ? 'earned' : 'locked'} badge-tone-${escapeHtml(badge.tone || 'gold')}">
@@ -999,42 +771,6 @@ function badgeCard(badge) {
 }
 
 
-
-function createQuiz(discovered) {
-  const types = [];
-  const categories = [...new Set(discovered.map(a => a.category))]
-    .filter(cat => discovered.some(a => a.category === cat) && discovered.some(a => a.category !== cat));
-  categories.forEach(cat => types.push({ question: `Find the ${cat} animals`, icon: `<img src="${worldIconPath(cat)}" alt="">`, match: a => a.category === cat }));
-
-  const classes = [...new Set(discovered.map(a => a.animalClass).filter(Boolean))]
-    .filter(cls => discovered.some(a => a.animalClass === cls) && discovered.some(a => a.animalClass !== cls));
-  classes.forEach(cls => types.push({ question: `Find the ${cls}s`, icon: iconForValue('class', cls), match: a => a.animalClass === cls }));
-
-  const familyGroups = [...new Set(discovered.map(a => a.familyGroup).filter(Boolean))]
-    .filter(family => discovered.some(a => a.familyGroup === family) && discovered.some(a => a.familyGroup !== family));
-  familyGroups.slice(0, 5).forEach(family => types.push({ question: `Find the ${family} family`, icon: iconForValue('class', family), match: a => a.familyGroup === family }));
-
-  const plantRegex = /plant|grass|leaf|leaves|nectar|seed|fruit|hay|grain|vegetable|bamboo/i;
-  const eatsPlants = discovered.some(a => asList(a.eats).some(e => plantRegex.test(e))) && discovered.some(a => !asList(a.eats).some(e => plantRegex.test(e)));
-  if (eatsPlants) types.push({ question: 'Find animals that eat plants', icon: iconForValue('eats', 'plants'), match: a => asList(a.eats).some(e => plantRegex.test(e)) });
-
-  const waterAnimals = discovered.some(a => /water|pond|river|aquarium|ocean|fish bowl/i.test(asList(a.livesIn).join(' ') + ' ' + (a.explorerSkill || ''))) && discovered.some(a => !/water|pond|river|aquarium|ocean|fish bowl/i.test(asList(a.livesIn).join(' ') + ' ' + (a.explorerSkill || '')));
-  if (waterAnimals) types.push({ question: 'Find water explorers', icon: iconForValue('skill', 'water'), match: a => /water|pond|river|aquarium|ocean|fish bowl/i.test(asList(a.livesIn).join(' ') + ' ' + (a.explorerSkill || '')) });
-
-  const target = types[Math.floor(Math.random() * types.length)] || { question: 'Find discovered animals', icon: '🔎', match: () => true };
-  const matches = shuffle(discovered.filter(target.match));
-  const nonMatches = shuffle(discovered.filter(a => !target.match(a)));
-  const answerCount = Math.min(3, Math.max(1, matches.length));
-  const chosenAnswers = matches.slice(0, answerCount);
-  const chosenOthers = nonMatches.slice(0, Math.max(0, 6 - chosenAnswers.length));
-  let chosen = shuffle([...chosenAnswers, ...chosenOthers]);
-  if (chosen.length < Math.min(6, discovered.length)) {
-    const used = new Set(chosen.map(a => a.id));
-    chosen = [...chosen, ...shuffle(discovered.filter(a => !used.has(a.id))).slice(0, Math.min(6, discovered.length) - chosen.length)];
-  }
-  chosen = chosen.slice(0, Math.min(6, discovered.length));
-  return { question: target.question, icon: target.icon, answers: chosen.filter(target.match).map(a => a.id), options: chosen.map(a => a.id), selected: [], checked: false, attempts: 0, revealed: false, complete: false };
-}
 
 
 
@@ -1061,9 +797,10 @@ function renderParentGate() {
 }
 
 function renderParentArea(tab = 'overview') {
+  if(!parentUnlocked)return setRoute('parent',{tab});
   const pending = appState.mysteries.filter(m => m.status === 'pending');
   const c = completion();
-  const tabs = ['overview','guide','mysteries','handmade','settings','data'];
+  const tabs = ['overview','guide','learning','mysteries','handmade','settings','data'];
   shell(`
     <section class="panel parent-panel-v203">
       <div class="section-head"><div><p class="eyebrow">Parent area</p><h1>Manage the local animal journal</h1></div><span class="version-pill">${APP_VERSION}</span></div>
@@ -1078,6 +815,7 @@ function renderParentArea(tab = 'overview') {
       </div>
       <div class="actions"><button type="button" class="btn yellow icon-btn" data-route="parentArea" data-tab="guide"><span class="btn-icon">📘</span><span>How it Works</span></button><button type="button" class="btn yellow icon-btn" data-route="parentArea" data-tab="mysteries"><span class="btn-icon">❓</span><span>Review Mysteries</span></button><button type="button" class="btn purple icon-btn" data-route="handmade"><span class="btn-icon">🎨</span><span>Create Animal</span></button><button type="button" class="btn ghost icon-btn" data-action="manualUnlock"><span class="btn-icon">🔓</span><span>Manual Unlock</span></button></div>` : ''}
       ${tab === 'guide' ? parentGuideMarkup() : ''}
+      ${tab === 'learning' ? learningSummaryMarkup() : ''}
       ${tab === 'mysteries' ? mysteryListMarkup() : ''}
       ${tab === 'handmade' ? handmadeListMarkup() : ''}
       ${tab === 'settings' ? settingsMarkup() : ''}
@@ -1118,7 +856,7 @@ function handmadeListMarkup() {
 }
 
 function settingsMarkup() {
-  return `<div class="settings-list">
+  return `<div class="settings-list">${deploymentControls()}${fullBackupControls()}
     <div class="setting-row"><div><strong>Install App</strong><p>Add this deployed PWA to a device.</p></div><button type="button" class="btn blue icon-btn" data-action="install"><span class="btn-icon">⬇️</span><span>${isStandalone() ? 'Installed' : 'Install'}</span></button></div>
     <div class="setting-row"><div><strong>Export metadata</strong><p>Exports profile, discoveries, handmade animal records, and settings as JSON. Photos are excluded from export.</p></div><button type="button" class="btn green icon-btn" data-action="export"><span class="btn-icon">📦</span><span>Export</span></button></div>
     <div class="setting-row"><div><strong>Delete saved app photos</strong><p>Removes low-resolution discovery and mystery photos stored by this app.</p></div><button type="button" class="btn danger icon-btn" data-action="deletePhotos"><span class="btn-icon">🗑️</span><span>Photos</span></button></div>
@@ -1135,6 +873,7 @@ function dataCheckMarkup() {
 }
 
 function renderHandmade(params = {}) {
+  if(!parentUnlocked)return setRoute('parent');
   const sourceMystery = params.mystery ? appState.mysteries.find(m => m.id === params.mystery) : null;
   shell(`
     <section class="panel handmade-panel">
@@ -1149,7 +888,7 @@ function renderHandmade(params = {}) {
         <label>Explorer skill<input name="explorerSkill" required placeholder="Sky Explorer, Ground Explorer..."></label>
         <label>Eats<input name="eats" required placeholder="Seeds, insects, berries"></label>
         <label>Lives in<input name="livesIn" required placeholder="Trees, gardens, ponds"></label>
-        <label class="full">Fun fact<textarea name="funFact" placeholder="They love to sing in the morning!"></textarea></label>
+        <label class="full">Fun fact 1<textarea name="funFact" placeholder="One interesting fact about this animal."></textarea></label><label class="full">Fun fact 2<textarea name="funFact2" placeholder="Another fact to wonder about together."></textarea></label>
         <div class="ai-prompt-helper full"><div><strong>Need a cartoon?</strong><p class="helper">Fill in the details, then copy a prompt for an external AI image tool.</p></div><button type="button" class="btn blue icon-btn" data-action="copyAiPrompt"><span class="btn-icon">📋</span><span>Copy AI Prompt</span></button></div>
         <label class="full">Cartoon image<input id="handmadeImageInput" type="file" accept="image/*" required></label>
         <div id="handmadePreview" class="handmade-preview">${handmadeImageDraft ? `<img src="${handmadeImageDraft}" alt="Handmade animal preview">` : '<span>Upload a cartoon image before publishing.</span>'}</div>
@@ -1186,6 +925,7 @@ async function handleRoute(el) {
   if (el.dataset.id) params.id = el.dataset.id;
   if (el.dataset.category) params.category = el.dataset.category;
   if (el.dataset.tab) params.tab = el.dataset.tab;
+  if (el.dataset.topic) params.topic = el.dataset.topic;
   if (el.dataset.mystery) params.mystery = el.dataset.mystery;
   if (el.dataset.mode) params.mode = el.dataset.mode;
   if (el.dataset.search) params.search = el.dataset.search;
@@ -1213,14 +953,14 @@ document.addEventListener('click', async event => {
   if (action === 'selectAnimal') return selectAnimal(id);
   if (action === 'confirmAnimal') return confirmAnimalSelection(id);
   if (action === 'confirmSelectedAnimal') return confirmSelectedAnimal(id);
-  if (action === 'quizSelect') return toggleQuizCard(actionEl, id);
-  if (action === 'checkQuiz') return checkQuiz();
+  
+  
   if (action === 'copyAiPrompt') return copyAiPrompt(actionEl);
-  if (action === 'newQuiz') { quizDraft = null; return renderExplorerClub(); }
+  
   if (action === 'manualUnlock') return setRoute('picker', { mode: 'manual' });
   if (action === 'linkMystery') return setRoute('picker', { mode: 'linkMystery', mysteryId: id });
   if (action === 'deleteMystery') return deleteMystery(id);
-  if (action === 'deleteDiscovery') return deleteDiscovery(id);
+  if (action === 'deleteDiscovery') return requestDeleteDiscovery(id);
   if (action === 'export') return exportData();
   if (action === 'deletePhotos') return deletePhotos();
   if (action === 'resetDiscoveries') return resetDiscoveries();
@@ -1259,106 +999,14 @@ async function confirmAnimalSelection(id) {
 }
 
 
-function quizPawMeter(correct = 0, total = 1) {
-  const safeTotal = Math.max(1, total || 1);
-  return `<div class="quiz-paw-meter" aria-hidden="true">${Array.from({ length: safeTotal }, (_, i) => `<span class="${i < correct ? 'filled' : ''}">🐾</span>`).join('')}</div>`;
-}
-
-function updateQuizPawStatus(correctOverride = null, totalOverride = null) {
-  if (!quizDraft) return;
-  const answerSet = new Set(quizDraft.answers);
-  const selectedSet = new Set(quizDraft.selected);
-  const correct = correctOverride ?? [...selectedSet].filter(id => answerSet.has(id)).length;
-  const total = totalOverride ?? answerSet.size;
-  const holder = document.querySelector('.quiz-paw-status');
-  if (holder) {
-    const attempts = quizDraft.attempts || 0;
-    holder.innerHTML = `${quizPawMeter(correct, total)}<span class="try-dots"><i class="${attempts >= 1 ? 'used' : ''}"></i><i class="${attempts >= 2 ? 'used' : ''}"></i></span>`;
-  }
-}
-
-function applyQuizVisualState() {
-  if (!quizDraft) return;
-  const selectedSet = new Set(quizDraft.selected);
-  const answerSet = new Set(quizDraft.answers);
-  document.querySelectorAll('.quiz-grid .animal-card').forEach(card => {
-    const id = card.dataset.id;
-    card.classList.toggle('selected', selectedSet.has(id));
-    card.classList.remove('quiz-correct', 'quiz-wrong', 'quiz-missed');
-    if (quizDraft.checked || quizDraft.revealed || quizDraft.complete) {
-      if (answerSet.has(id) && selectedSet.has(id)) card.classList.add('quiz-correct');
-      else if (selectedSet.has(id)) card.classList.add('quiz-wrong');
-      else if (quizDraft.revealed && answerSet.has(id)) card.classList.add('quiz-missed');
-    }
-  });
-  updateQuizPawStatus();
-}
-
-function clearQuizResultStyles() {
-  document.querySelectorAll('.quiz-grid .animal-card').forEach(card => card.classList.remove('quiz-correct', 'quiz-wrong', 'quiz-missed'));
-  const feedback = document.getElementById('quizFeedback');
-  if (feedback) {
-    feedback.className = 'quiz-feedback strong visual-quiz-feedback';
-    feedback.innerHTML = '';
-  }
-}
-
-
-
-function toggleQuizCard(card, id) {
-  if (!quizDraft || quizDraft.revealed || quizDraft.complete) return;
-  if (quizDraft.checked) {
-    quizDraft.checked = false;
-    clearQuizResultStyles();
-  }
-  const set = new Set(quizDraft.selected);
-  if (set.has(id)) set.delete(id); else set.add(id);
-  quizDraft.selected = [...set];
-  card.classList.toggle('selected');
-  updateQuizPawStatus();
-}
 
 
 
 
-async function checkQuiz() {
-  if (!quizDraft || quizDraft.revealed || quizDraft.complete) return;
-  quizDraft.attempts = Math.min(2, (quizDraft.attempts || 0) + 1);
-  quizDraft.checked = true;
-  const selectedSet = new Set(quizDraft.selected);
-  const answerSet = new Set(quizDraft.answers);
-  const selected = [...selectedSet].sort().join('|');
-  const answers = [...answerSet].sort().join('|');
-  const correctSelected = [...selectedSet].filter(id => answerSet.has(id)).length;
-  const wrongSelected = [...selectedSet].filter(id => !answerSet.has(id)).length;
-  const isExact = selected === answers;
-  const reveal = !isExact && quizDraft.attempts >= 2;
-  quizDraft.revealed = reveal;
-  quizDraft.complete = isExact;
 
-  document.querySelectorAll('.quiz-grid .animal-card').forEach(card => {
-    const id = card.dataset.id;
-    card.classList.remove('quiz-correct', 'quiz-wrong', 'quiz-missed');
-    if (answerSet.has(id) && selectedSet.has(id)) card.classList.add('quiz-correct');
-    else if (selectedSet.has(id)) card.classList.add('quiz-wrong');
-    else if (reveal && answerSet.has(id)) card.classList.add('quiz-missed');
-  });
 
-  const feedback = document.getElementById('quizFeedback');
-  if (!feedback) return;
-  if (isExact) {
-    feedback.className = 'quiz-feedback strong good visual-quiz-feedback';
-    feedback.innerHTML = `<div class="result-face">🎉</div><div class="quiz-paws-result">${quizPawMeter(answerSet.size, answerSet.size)}</div>`;
-  } else if (!reveal) {
-    feedback.className = 'quiz-feedback strong almost visual-quiz-feedback';
-    const wrongPart = wrongSelected ? '<span class="mini-wrong">✕</span>' : '';
-    feedback.innerHTML = `<div class="result-face">${wrongSelected ? '🔄' : '🐾'}</div><div class="quiz-paws-result">${quizPawMeter(correctSelected, answerSet.size)}</div>${wrongPart}<div class="try-visual"><span class="try-dot used"></span><span class="try-dot"></span></div>`;
-  } else {
-    feedback.className = 'quiz-feedback strong reveal visual-quiz-feedback';
-    feedback.innerHTML = `<div class="result-face">👀</div><div class="quiz-paws-result">${quizPawMeter(answerSet.size, answerSet.size)}</div><small>The answer is glowing.</small>`;
-  }
-  updateQuizPawStatus(correctSelected, answerSet.size);
-}
+
+
 
 
 
@@ -1373,8 +1021,9 @@ document.addEventListener('change', async event => {
   if (event.target.id === 'profileAvatarInput') {
     const file = event.target.files?.[0];
     if (!file) return;
+    const name=event.target.closest('form')?.querySelector('[name="name"]')?.value || appState.profile?.name || '';
     const avatar = await compressImage(file, 480, 0.72);
-    appState.profile = { ...(appState.profile || {}), avatar };
+    appState.profile = { ...(appState.profile || {}), name, avatar };
     await saveState();
     renderRoute();
   }
@@ -1406,7 +1055,7 @@ document.addEventListener('submit', async event => {
     const answer = Number(formData.get('answer'));
     if (answer === parentChallenge?.answer) {
       parentUnlocked = true;
-      setRoute('parentArea');
+      setRoute('parentArea', {tab:routeParams.tab||'overview'});
     } else {
       toast('That answer did not work. Try again.');
       renderParentGate();
@@ -1533,7 +1182,6 @@ async function submitHandmade(form, formData) {
     eats: asList(formData.get('eats')),
     livesIn: asList(formData.get('livesIn')),
     funFact: String(formData.get('funFact') || 'A special animal discovered by your family.'),
-    funFacts: [String(formData.get('funFact') || 'A special animal discovered by your family.'), 'This animal became part of your family journal because you discovered it.'],
     funFacts: [String(formData.get('funFact') || '').trim(), String(formData.get('funFact2') || '').trim()].filter(Boolean),
     isBaseline: false,
     isCustom: true,
@@ -1581,6 +1229,10 @@ async function exportData() {
     exportedAt: new Date().toISOString(),
     profile: appState.profile ? { ...appState.profile, avatar: appState.profile.avatar ? '[not exported]' : null } : null,
     settings: appState.settings,
+    favorites: appState.favorites,
+    companionId: appState.companionId,
+    preferences: appState.preferences,
+    learning: appState.learning,
     quizWins: Number(appState.quizWins || 0),
     completion: c,
     discoveries: Object.values(appState.discoveries).map(d => ({ ...d, latestPhoto: d.latestPhoto ? '[not exported]' : null })),
@@ -1611,6 +1263,7 @@ async function deletePhotos() {
 async function resetDiscoveries() {
   if (!confirm('Reset all discovered animals? This locks the journal again.')) return;
   appState.discoveries = {};
+  appState.favorites=[]; appState.companionId=null; learningRound=null;
   appState.readyReveals = [];
   await saveState();
   toast('Discoveries reset.');
@@ -1618,16 +1271,11 @@ async function resetDiscoveries() {
 }
 
 async function installApp() {
-  if (isStandalone()) return toast('Already installed.');
-  if (deferredInstallPrompt) {
-    const promptEvent = deferredInstallPrompt;
-    deferredInstallPrompt = null;
-    promptEvent.prompt();
-    try { await promptEvent.userChoice; } catch (_) {}
-    renderRoute();
-    return;
+  if (deferredInstallPrompt && !isStandalone()) {
+    const event = deferredInstallPrompt; deferredInstallPrompt = null;
+    await event.prompt(); await event.userChoice; return;
   }
-  alert('Install instructions:\n\nAndroid Chrome: open the browser menu and choose Install app or Add to Home screen.\n\niPhone/iPad Safari: tap Share, then Add to Home Screen.\n\nDesktop Chrome/Edge: use the install icon in the address bar.\n\nInstall works after deployment over HTTPS, or while testing on localhost.');
+  return v3InstallHelp();
 }
 
 async function compressImage(file, maxSize = 640, quality = 0.7) {
@@ -1669,17 +1317,19 @@ function toast(message) {
 
 async function init() {
   try {
-    app.innerHTML = '<div class="loading"><div class="loader"></div><h1>Loading Animal Quest...</h1></div>';
-    db = await openDb();
-    animals = await loadAnimals();
-    appState = normalizeLoadedState(await dbGet(STATE_KEY));
-    if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
-      navigator.serviceWorker.register('./sw.js').catch(error => console.warn('Service worker registration failed', error));
+    app.innerHTML='<div class="loading"><div class="loader"></div><h1>Opening your animal journal...</h1></div>';
+    db=await openDb(); animals=await loadAnimals();
+    const previous=await dbGet(STATE_KEY);
+    if(previous && previous.schemaVersion!==3 && !await dbGet('animalQuestState-pre-v3-backup')) {
+      try {await dbSet('animalQuestState-pre-v3-backup',previous);} catch(e){console.warn('Could not create internal migration snapshot.',e);}
     }
+    appState=normalizeLoadedState(previous);
     renderRoute();
-  } catch (error) {
-    app.innerHTML = `<div class="fatal"><h1>Animal Quest could not start.</h1><p>${escapeHtml(error.message)}</p><p>Try opening with START-HERE-MAC.command or serving the public folder with a local server.</p></div>`;
+    setupServiceWorker().catch(error=>console.warn('Offline setup unavailable:',error));
+  } catch(error) {
+    app.innerHTML=`<div class="fatal"><h1>Your journal could not open.</h1><p>${escapeHtml(error.message)}</p><p>Use the included local server. Do not clear storage before making a backup.</p></div>`;
   }
 }
 
-init();
+// Boot runs after the v3 visual and learning modules have loaded.
+

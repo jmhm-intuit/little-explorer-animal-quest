@@ -1,0 +1,9 @@
+{
+  "checks": [],
+  "storage": "native IndexedDB; no adapter",
+  "browser": "Chromium",
+  "physicalDevicesTested": false,
+  "browserVersion": "144.0.7559.96",
+  "result": "FAIL",
+  "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:35377/\nCall log:\n  - navigating to \"http://127.0.0.1:35377/\", waiting until \"networkidle\"\n"
+}

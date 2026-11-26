@@ -1,10 +1,15 @@
 {
   "name": "little-explorer-animal-quest",
-  "version": "0.1.0",
+  "version": "3.0.3",
   "private": true,
-  "description": "Local-first PWA prototype for Little Explorer: Animal Quest.",
+  "description": "GitHub-ready offline animal discovery and learning PWA.",
   "scripts": {
-    "start": "python3 -m http.server 5173 --directory public"
+    "start": "python3 start-local.py",
+    "build": "python3 tools/build_site.py",
+    "validate": "python3 tools/validate_release.py --site .",
+    "test:ui": "python3 tests/isolated_ui.py",
+    "test:browser": "python3 tests/browser_smoke.py --site .",
+    "test:worker": "node tests/service-worker.test.cjs"
   },
   "dependencies": {},
   "devDependencies": {}

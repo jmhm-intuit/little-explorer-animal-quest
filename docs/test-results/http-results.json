@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "checks": 414,
+  "browser": false,
+  "paths": [
+    "/",
+    "/animal-quest/"
+  ]
+}

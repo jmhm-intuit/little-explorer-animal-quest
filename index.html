@@ -10,18 +10,28 @@
   <link rel="icon" href="./icons/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <link rel="stylesheet" href="./src/styles.css">
+  <link rel="stylesheet" href="./src/v3.css">
 </head>
 <body>
+  <noscript>This animal journal needs JavaScript enabled. Your discoveries stay on your device.</noscript>
   <div id="app">
     <div class="app-shell">
       <section class="panel">
         <div class="eyebrow">Starting app</div>
         <h1>Little Explorer: Animal Quest</h1>
-        <p class="helper">If this message stays on screen, start the app with <strong>START-HERE-MAC.command</strong> or run the local server.</p>
+        <p class="helper">Opening your local animal journal. If this message stays, check your connection and reload. For a downloaded copy, use <strong>START-HERE-MAC.command</strong>. Do not clear site data.</p>
       </section>
     </div>
   </div>
+  <script defer src="./src/app-build.js"></script>
   <script defer src="./src/animals-data.js"></script>
+  <script defer src="./assets/v3/asset-index.js"></script>
+  <script defer src="./src/sticker-index.js"></script>
+  <script defer src="./src/learning-data.js"></script>
   <script defer src="./src/app.js"></script>
+  <script defer src="./src/v3-learning.js"></script>
+  <script defer src="./src/v3-ui.js"></script>
+  <script defer src="./src/pwa-runtime.js"></script>
+  <script defer src="./src/boot.js"></script>
 </body>
 </html>

@@ -1,0 +1,21 @@
+{
+  "result": "PASS",
+  "checks": [
+    "v2.03 profile survives normalization",
+    "v2.03 discoveries survives normalization",
+    "v2.03 customAnimals survives normalization",
+    "v2.03 mysteries survives normalization",
+    "v2.03 readyReveals survives normalization",
+    "v2.03 settings survives normalization",
+    "v2.03 quizWins survives normalization",
+    "Pre-v3 snapshot preserves the complete old state",
+    "Typed favorite maps to discovered cat",
+    "New schema and learning defaults are present",
+    "Published custom animal counts, draft stays hidden",
+    "Saving the upgrade retains both photos and handwritten artwork",
+    "Saving records the new release without replacing the rollback snapshot",
+    "Reloaded v3 state retains counts, favorites, mysteries, and reveal queue"
+  ],
+  "storage": "simulated kv store; not a native IndexedDB migration test",
+  "fixture": "synthetic v2.03-format data; not user data"
+}

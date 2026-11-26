@@ -1,0 +1,495 @@
+{
+  "pack": "Little Explorer: Animal Quest",
+  "stage": "v3.01 asset preparation - not an app release",
+  "revision": "assets-r1",
+  "date": "2026-11-25",
+  "unique_assets": 48,
+  "export_formats": [
+    "PNG RGBA",
+    "WebP lossless RGBA"
+  ],
+  "source_policy": "Reuse reviewed first and latest generated sheets; reject two cloudy intermediate variants.",
+  "alpha_policy": "Keep original RGB in visible pixels; alpha <=16 removed; opacity >=240 normalized; 5px maximum edge recovery around component core. No color-key removal, no background redraw, no enlargement.",
+  "assets": [
+    {
+      "id": "mode-picture",
+      "label": "Picture mode",
+      "group": "learning",
+      "file": "learning/mode-picture.webp",
+      "width": 384,
+      "height": 384,
+      "maxRecommendedCssPxAt2x": 128,
+      "usageNote": "Picture-led mode. Add a selected-state outline in the app; do not rely on the pencil to explain the action."
+    },
+    {
+      "id": "mode-reading",
+      "label": "Reading mode",
+      "group": "learning",
+      "file": "learning/mode-reading.webp",
+      "width": 384,
+      "height": 384,
+      "maxRecommendedCssPxAt2x": 128,
+      "usageNote": "Add live Aa text in the app. The blank book is a visual anchor, not a replacement for an accessible label."
+    },
+    {
+      "id": "topic-size",
+      "label": "Size and comparison",
+      "group": "learning",
+      "file": "learning/topic-size.webp",
+      "width": 384,
+      "height": 384,
+      "maxRecommendedCssPxAt2x": 128,
+      "usageNote": "Topic symbol only. Keep quiz animal art at a separate, verified shared scale for comparisons."
+    },
+    {
+      "id": "topic-food",
+      "label": "Food and diet",
+      "group": "learning",
+      "file": "learning/topic-food.webp",
+      "width": 384,
+      "height": 384,
+      "maxRecommendedCssPxAt2x": 128,
+      "usageNote": "Topic symbol; its bowl contents are not a universal diet."
+    },
+    {
+      "id": "topic-habitat",
+      "label": "Homes and habitats",
+      "group": "learning",
+      "file": "learning/topic-habitat.webp",
+      "width": 384,
+      "height": 384,
+      "maxRecommendedCssPxAt2x": 128,
+      "usageNote": "Topic symbol. Examples must use reviewed habitat data."
+    },
+    {
+      "id": "topic-family",
+      "label": "Groups and relatives",
+      "group": "learning",
+      "file": "learning/topic-family.webp",
+      "width": 384,
+      "height": 384,
+      "maxRecommendedCssPxAt2x": 128,
+      "usageNote": "Blank relationship tree; populate its nodes with existing approved animal artwork. Do not group solely by appearance."
+    },
+    {
+      "id": "action-look-closely",
+      "label": "Look closely",
+      "group": "learning",
+      "file": "learning/action-look-closely.webp",
+      "width": 384,
+      "height": 384,
+      "maxRecommendedCssPxAt2x": 128,
+      "usageNote": "Open a feature demonstration. Pair with examples; the feather alone does not describe every activity."
+    },
+    {
+      "id": "action-tap-card",
+      "label": "Tap a card",
+      "group": "learning",
+      "file": "learning/action-tap-card.webp",
+      "width": 384,
+      "height": 384,
+      "maxRecommendedCssPxAt2x": 128,
+      "usageNote": "Tutorial gesture, not a tappable card or quiz answer itself."
+    },
+    {
+      "id": "activity-multi-select",
+      "label": "Choose several animals",
+      "group": "learning",
+      "file": "learning/activity-multi-select.webp",
+      "width": 384,
+      "height": 384,
+      "maxRecommendedCssPxAt2x": 128,
+      "usageNote": "Menu glyph only. Build real four/six-choice boards with current animal assets; do not use these baked checkmarks as quiz feedback."
+    },
+    {
+      "id": "action-practice-again",
+      "label": "Practice again",
+      "group": "learning",
+      "file": "learning/action-practice-again.webp",
+      "width": 384,
+      "height": 384,
+      "maxRecommendedCssPxAt2x": 128,
+      "usageNote": "Repeat/practice action; do not use for destructive reset."
+    },
+    {
+      "id": "action-favorite",
+      "label": "Favorite animal",
+      "group": "learning",
+      "file": "learning/action-favorite.webp",
+      "width": 384,
+      "height": 384,
+      "maxRecommendedCssPxAt2x": 128,
+      "usageNote": "Decorative heart art. Selected/unselected state and accessible label remain live app controls."
+    },
+    {
+      "id": "action-share-card",
+      "label": "Share an animal card",
+      "group": "learning",
+      "file": "learning/action-share-card.webp",
+      "width": 384,
+      "height": 384,
+      "maxRecommendedCssPxAt2x": 128,
+      "usageNote": "Use only in parent-approved share flow. Pair with a conventional live share icon/label; do not treat it as upload."
+    },
+    {
+      "id": "food-plants",
+      "label": "Plants and leaves",
+      "group": "food",
+      "file": "food/food-plants.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Plant food symbol; never a universal statement about all plant material."
+    },
+    {
+      "id": "food-grass-hay",
+      "label": "Grass and hay",
+      "group": "food",
+      "file": "food/food-grass-hay.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Use reviewed animal food tags."
+    },
+    {
+      "id": "food-seeds-grains",
+      "label": "Seeds and grains",
+      "group": "food",
+      "file": "food/food-seeds-grains.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Separate floating grains intentionally retained."
+    },
+    {
+      "id": "food-nuts",
+      "label": "Nuts",
+      "group": "food",
+      "file": "food/food-nuts.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Acorn and walnut symbol."
+    },
+    {
+      "id": "food-fruit",
+      "label": "Fruit",
+      "group": "food",
+      "file": "food/food-fruit.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Apple and banana symbol."
+    },
+    {
+      "id": "food-nectar",
+      "label": "Nectar",
+      "group": "food",
+      "file": "food/food-nectar.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Flower with a nectar droplet; introduce what the droplet represents."
+    },
+    {
+      "id": "food-insects",
+      "label": "Insects as food",
+      "group": "food",
+      "file": "food/food-insects.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Grasshopper food symbol; not a precise insect anatomy diagram."
+    },
+    {
+      "id": "food-fish",
+      "label": "Fish as food",
+      "group": "food",
+      "file": "food/food-fish.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Use as food only within a food context, to distinguish from animal-group symbols."
+    },
+    {
+      "id": "food-meat",
+      "label": "Meat",
+      "group": "food",
+      "file": "food/food-meat.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Non-graphic stylized food symbol."
+    },
+    {
+      "id": "food-bamboo",
+      "label": "Bamboo",
+      "group": "food",
+      "file": "food/food-bamboo.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Specific plant food; also belongs within plant-food grouping."
+    },
+    {
+      "id": "food-leaf-litter",
+      "label": "Decaying plant material",
+      "group": "food",
+      "file": "food/food-leaf-litter.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Do not label as eating soil. Use verified detritus/decaying vegetation facts."
+    },
+    {
+      "id": "food-fish-feed",
+      "label": "Prepared fish food",
+      "group": "food",
+      "file": "food/food-fish-feed.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Care-context food, not a natural wild habitat/diet fact."
+    },
+    {
+      "id": "habitat-home",
+      "label": "Home and garden",
+      "group": "habitats",
+      "file": "habitats/habitat-home.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Human encounter/care setting; keep separate from a natural habitat classification."
+    },
+    {
+      "id": "habitat-farm",
+      "label": "Farm",
+      "group": "habitats",
+      "file": "habitats/habitat-farm.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Human encounter/care setting; not an animal family."
+    },
+    {
+      "id": "habitat-forest",
+      "label": "Forest",
+      "group": "habitats",
+      "file": "habitats/habitat-forest.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Symbolic habitat vignette; reviewed species facts determine use."
+    },
+    {
+      "id": "habitat-grassland",
+      "label": "Grassland",
+      "group": "habitats",
+      "file": "habitats/habitat-grassland.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Symbolic open grass environment."
+    },
+    {
+      "id": "habitat-jungle",
+      "label": "Tropical forest",
+      "group": "habitats",
+      "file": "habitats/habitat-jungle.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Tropical vegetation vignette."
+    },
+    {
+      "id": "habitat-pond",
+      "label": "Pond",
+      "group": "habitats",
+      "file": "habitats/habitat-pond.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Still freshwater scene."
+    },
+    {
+      "id": "habitat-river",
+      "label": "River",
+      "group": "habitats",
+      "file": "habitats/habitat-river.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Flowing freshwater scene."
+    },
+    {
+      "id": "habitat-coast",
+      "label": "Coast",
+      "group": "habitats",
+      "file": "habitats/habitat-coast.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Shoreline with water; not a symbol for every aquatic habitat."
+    },
+    {
+      "id": "habitat-snow-ice",
+      "label": "Snow and ice",
+      "group": "habitats",
+      "file": "habitats/habitat-snow-ice.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Use only for appropriate species; not a universal penguin environment."
+    },
+    {
+      "id": "habitat-city-park",
+      "label": "City park",
+      "group": "habitats",
+      "file": "habitats/habitat-city-park.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Encounter setting; do not confuse with biological classification."
+    },
+    {
+      "id": "habitat-soil",
+      "label": "Soil and burrow",
+      "group": "habitats",
+      "file": "habitats/habitat-soil.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Shelter/microhabitat symbol, not food."
+    },
+    {
+      "id": "habitat-tree",
+      "label": "Trees",
+      "group": "habitats",
+      "file": "habitats/habitat-tree.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Tree microhabitat; more than one animal group can share it."
+    },
+    {
+      "id": "feature-feather",
+      "label": "Feather",
+      "group": "features",
+      "file": "features/feature-feather.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Feature for a demonstration, not a complete bird lesson by itself."
+    },
+    {
+      "id": "feature-fur",
+      "label": "Fur",
+      "group": "features",
+      "file": "features/feature-fur.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Stylized fur patch. Show an animal example to explain it."
+    },
+    {
+      "id": "feature-scales",
+      "label": "Scales",
+      "group": "features",
+      "file": "features/feature-scales.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Stylized scale patch can resemble leaves at small size; always pair with animal examples."
+    },
+    {
+      "id": "feature-shell",
+      "label": "Shell",
+      "group": "features",
+      "file": "features/feature-shell.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Turtle-shell illustration; not a generic image for every shell-bearing animal."
+    },
+    {
+      "id": "feature-eggs",
+      "label": "Eggs",
+      "group": "features",
+      "file": "features/feature-eggs.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Eggs are not exclusive to birds. Keep the task specific."
+    },
+    {
+      "id": "feature-wing",
+      "label": "Feathered wing",
+      "group": "features",
+      "file": "features/feature-wing.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "A feathered wing, not a universal wing icon for insects or bats."
+    },
+    {
+      "id": "feature-insect",
+      "label": "Adult insect illustration",
+      "group": "features",
+      "file": "features/feature-insect.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Six visible legs and separate antennae. Expand during a counting demonstration; not all life stages use this form."
+    },
+    {
+      "id": "feature-spider",
+      "label": "Spider illustration",
+      "group": "features",
+      "file": "features/feature-spider.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Eight visible legs. Use enlarged when teaching counting."
+    },
+    {
+      "id": "measure-height",
+      "label": "Height",
+      "group": "features",
+      "file": "features/measure-height.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Ruler icon only; live animal comparison must supply actual meaning and consistent scale."
+    },
+    {
+      "id": "measure-length",
+      "label": "Length",
+      "group": "features",
+      "file": "features/measure-length.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Horizontal ruler and arrow; not a numerical measurement."
+    },
+    {
+      "id": "measure-weight",
+      "label": "Weight",
+      "group": "features",
+      "file": "features/measure-weight.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Balance-scale topic icon. Static equal pans do not teach a specific heavier/lighter answer."
+    },
+    {
+      "id": "compare-platforms",
+      "label": "Compare animals",
+      "group": "features",
+      "file": "features/compare-platforms.webp",
+      "width": 224,
+      "height": 224,
+      "maxRecommendedCssPxAt2x": 80,
+      "usageNote": "Empty platforms for live animal overlays. Platforms alone do not communicate a comparison."
+    }
+  ]
+}

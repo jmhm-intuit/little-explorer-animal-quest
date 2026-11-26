@@ -411,11 +411,11 @@ window.ANIMALS_DATA = [
       "Gardens",
       "Flowers"
     ],
-    "funFact": "Bees help flowers grow by moving pollen.",
+    "funFact": "Bees carry pollen between flowers, helping many plants make seeds.",
     "isBaseline": true,
     "funFacts": [
-      "Bees help flowers grow by moving pollen.",
-      "Bees live in groups and share jobs inside the hive."
+      "Bees carry pollen between flowers, helping many plants make seeds.",
+      "Honeybees live together and share jobs inside their hive."
     ]
   },
   {
@@ -438,7 +438,7 @@ window.ANIMALS_DATA = [
     "isBaseline": true,
     "funFacts": [
       "Butterflies taste with their feet.",
-      "A butterfly starts life as a tiny caterpillar."
+      "A butterfly begins as an egg, then hatches into a caterpillar."
     ]
   },
   {
@@ -696,7 +696,7 @@ window.ANIMALS_DATA = [
     "isBaseline": true,
     "funFacts": [
       "Frogs can jump using their strong back legs.",
-      "Frogs start life in water as tadpoles."
+      "Many frogs grow from tadpoles that live in water."
     ]
   },
   {
@@ -1053,7 +1053,7 @@ window.ANIMALS_DATA = [
     "isBaseline": true,
     "funFacts": [
       "Zebras have black and white stripes.",
-      "Zebra stripes help zebras recognize each other."
+      "Each zebra has its own stripe pattern."
     ]
   },
   {

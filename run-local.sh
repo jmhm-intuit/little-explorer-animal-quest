@@ -1,2 +1,4 @@
-#!/usr/bin/env sh
-python3 -m http.server 5173 --directory public
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+exec python3 start-local.py "$@"

@@ -1,0 +1,17 @@
+exclude:
+  - tools
+  - tests
+  - test-results
+  - dist
+  - docs
+  - README.md
+  - UPLOAD-GUIDE.md
+  - package.json
+  - release.json
+  - requirements-dev.txt
+  - start-local.py
+  - run-local.sh
+  - START-HERE-MAC.command
+  - START-HERE.sh
+  - START-WINDOWS.cmd
+  - SHA256SUMS.txt

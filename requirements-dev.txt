@@ -1,0 +1,2 @@
+# Optional local browser tests; not a runtime dependency.
+playwright==1.57.0
