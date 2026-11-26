@@ -7,3 +7,5 @@ node_modules/
 *full-backup*.json
 *animal-quest-export*.json
 *.zip
+
+*.log

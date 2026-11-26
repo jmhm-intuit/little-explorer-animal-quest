@@ -1,133 +1,7 @@
 {
-  "version": "3.01",
+  "version": "v3.04",
   "note": "Baseline animal IDs are unchanged. Curated closed contrast lists avoid treating unknown/custom facts as false. Habitat activities teach representative examples, not exclusive homes.",
   "concepts": [
-    {
-      "id": "bigger-rabbit",
-      "topic": "size",
-      "title": "Bigger than a rabbit",
-      "question": "Which grown-up animals are much bigger than a rabbit?",
-      "icon": "topic-size",
-      "matches": [
-        "cow",
-        "horse",
-        "donkey",
-        "deer",
-        "capybara",
-        "lion",
-        "elephant",
-        "giraffe",
-        "polar-bear",
-        "tiger",
-        "panda-bear",
-        "zebra",
-        "crocodile"
-      ],
-      "contrasts": [
-        "ant",
-        "bee",
-        "butterfly",
-        "ladybug",
-        "worm",
-        "spider",
-        "snail",
-        "cricket",
-        "pill-bug",
-        "hamster",
-        "hummingbird",
-        "small-lizard",
-        "parakeet"
-      ],
-      "explain": "A grown-up rabbit is much smaller than these large animals. Card pictures are stickers, not life-size measurements.",
-      "hint": "Compare the real animals, not the size of their stickers.",
-      "referenceAnimal": "rabbit",
-      "level": "starter",
-      "source": "v203"
-    },
-    {
-      "id": "smaller-cat",
-      "topic": "size",
-      "title": "Smaller than a cat",
-      "question": "Which grown-up animals are much smaller than a house cat?",
-      "icon": "topic-size",
-      "matches": [
-        "ant",
-        "bee",
-        "butterfly",
-        "ladybug",
-        "worm",
-        "spider",
-        "snail",
-        "cricket",
-        "pill-bug",
-        "hamster",
-        "hummingbird",
-        "small-lizard",
-        "parakeet"
-      ],
-      "contrasts": [
-        "cow",
-        "horse",
-        "donkey",
-        "deer",
-        "capybara",
-        "lion",
-        "elephant",
-        "giraffe",
-        "polar-bear",
-        "tiger",
-        "panda-bear",
-        "zebra",
-        "crocodile"
-      ],
-      "explain": "Tiny insects and small animals can be much smaller than an adult house cat. These are clear comparisons, not exact measurements.",
-      "hint": "Think of a real house cat beside a tiny animal.",
-      "referenceAnimal": "cat",
-      "level": "starter",
-      "source": "v203"
-    },
-    {
-      "id": "heavier-rabbit",
-      "topic": "size",
-      "title": "Heavier than a rabbit",
-      "question": "Which grown-up animals are much heavier than a rabbit?",
-      "icon": "measure-weight",
-      "matches": [
-        "cow",
-        "horse",
-        "donkey",
-        "deer",
-        "capybara",
-        "lion",
-        "elephant",
-        "giraffe",
-        "polar-bear",
-        "tiger",
-        "panda-bear",
-        "zebra",
-        "crocodile"
-      ],
-      "contrasts": [
-        "ant",
-        "bee",
-        "butterfly",
-        "ladybug",
-        "worm",
-        "spider",
-        "snail",
-        "cricket",
-        "pill-bug",
-        "hamster",
-        "hummingbird",
-        "small-lizard",
-        "parakeet"
-      ],
-      "explain": "Heavier means more weight. The heavier side of a balance goes down. Here we compare clearly different adult animals.",
-      "hint": "Imagine a big animal and a rabbit on a balance.",
-      "referenceAnimal": "rabbit",
-      "level": "starter",
-      "source": "v203"
-    },
     {
       "id": "grass-food",
       "topic": "food",
@@ -159,7 +33,6 @@
       ],
       "explain": "These animals eat grass or hay. Some eat other plants too. This is a diet lesson, not an invitation to feed animals.",
       "hint": "Look at the grass and hay. Which animals graze or eat hay?",
-      "referenceAnimal": null,
       "level": "starter",
       "source": "v203"
     },
@@ -191,7 +64,6 @@
       ],
       "explain": "Seeds and grains are plant foods. Different animal groups can share a food without being close relatives.",
       "hint": "Remember the seed pictures beside the examples.",
-      "referenceAnimal": null,
       "level": "starter",
       "source": "v203"
     },
@@ -222,7 +94,6 @@
       ],
       "explain": "Some birds, reptiles, frogs, and little creatures eat insects. Not all animals eat the same things.",
       "hint": "Think of the insect beside the animals we just explored.",
-      "referenceAnimal": null,
       "level": "starter",
       "source": "v203"
     },
@@ -254,7 +125,6 @@
       ],
       "explain": "Nectar is a sweet liquid in flowers. A bee, a butterfly, and a hummingbird can share this food.",
       "hint": "The drop in the flower is nectar.",
-      "referenceAnimal": null,
       "level": "starter",
       "source": "v203"
     },
@@ -267,7 +137,9 @@
       "matches": [
         "penguin",
         "polar-bear",
-        "crocodile"
+        "crocodile",
+        "seagull",
+        "pelican"
       ],
       "contrasts": [
         "cow",
@@ -286,7 +158,6 @@
       ],
       "explain": "These animals can eat fish. An animal can have more than one kind of food.",
       "hint": "Look at the fish picture and remember the examples.",
-      "referenceAnimal": null,
       "level": "starter",
       "source": "v203"
     },
@@ -316,7 +187,6 @@
       ],
       "explain": "Fruit can be food for different kinds of animals. Some of these animals also eat other foods.",
       "hint": "Match the fruit to the animals you learned about.",
-      "referenceAnimal": null,
       "level": "starter",
       "source": "v203"
     },
@@ -343,7 +213,6 @@
       ],
       "explain": "Bamboo is a plant. Giant pandas spend much of their feeding time eating bamboo.",
       "hint": "Look for the animal from our bamboo example.",
-      "referenceAnimal": null,
       "level": "starter",
       "source": "v203"
     },
@@ -367,7 +236,6 @@
       ],
       "explain": "Forests provide trees and shelter. These are forest examples from our journal; some animals also use other habitats.",
       "hint": "Look at the forest scene and recall the animals beside it.",
-      "referenceAnimal": null,
       "level": "starter",
       "source": "v203"
     },
@@ -393,7 +261,6 @@
       ],
       "explain": "Ponds and rivers contain fresh water. Some animals live in it; others spend time at its edges. This is different from an ocean coast.",
       "hint": "Match the pond or river to our examples.",
-      "referenceAnimal": null,
       "level": "starter",
       "source": "v203"
     },
@@ -417,7 +284,6 @@
       ],
       "explain": "Open grassy places can support very different animals. Sharing a habitat does not make animals one family.",
       "hint": "Look at the open grass, not a zoo gate.",
-      "referenceAnimal": null,
       "level": "starter",
       "source": "v203"
     },
@@ -447,7 +313,6 @@
       ],
       "explain": "A garden can be a place to notice insects, birds, and other small animals. Observe them gently without disturbing them.",
       "hint": "Look for animals you might notice around flowers and leaves.",
-      "referenceAnimal": null,
       "level": "starter",
       "source": "v203"
     },
@@ -509,7 +374,6 @@
       ],
       "explain": "Cats, lions, and tigers belong to the cat family. Relatives can have different sizes and markings.",
       "hint": "Look at the example relatives. Similar colors alone do not make a family.",
-      "referenceAnimal": null,
       "level": "relationships",
       "source": "families"
     },
@@ -571,7 +435,6 @@
       ],
       "explain": "Dogs and coyotes belong to the dog family. Being related does not make a wild animal a pet.",
       "hint": "Look at the example relatives. Similar colors alone do not make a family.",
-      "referenceAnimal": null,
       "level": "relationships",
       "source": "families"
     },
@@ -633,7 +496,6 @@
       ],
       "explain": "Horses, donkeys, and zebras belong to the horse family. Stripes are not needed to be in this family.",
       "hint": "Look at the example relatives. Similar colors alone do not make a family.",
-      "referenceAnimal": null,
       "level": "relationships",
       "source": "families"
     },
@@ -695,7 +557,6 @@
       ],
       "explain": "Our pet rabbit and wild rabbit cards represent related rabbit kinds. Rabbits are not rodents.",
       "hint": "Look at the example relatives. Similar colors alone do not make a family.",
-      "referenceAnimal": null,
       "level": "relationships",
       "source": "families"
     },
@@ -757,7 +618,6 @@
       ],
       "explain": "Hamsters, guinea pigs, squirrels, and capybaras are rodents. This is a broader group, not one close biological family.",
       "hint": "Look at the example relatives. Similar colors alone do not make a family.",
-      "referenceAnimal": null,
       "level": "relationships",
       "source": "families"
     },
@@ -819,7 +679,6 @@
       ],
       "explain": "Giant pandas and polar bears are bears, even though their foods and homes are very different.",
       "hint": "Look at the example relatives. Similar colors alone do not make a family.",
-      "referenceAnimal": null,
       "level": "relationships",
       "source": "families"
     },
@@ -836,7 +695,9 @@
         "pigeon",
         "hummingbird",
         "crow",
-        "penguin"
+        "penguin",
+        "seagull",
+        "pelican"
       ],
       "contrasts": [
         "dog",
@@ -881,7 +742,6 @@
       ],
       "explain": "Birds have feathers and lay eggs. Some birds swim; not every bird can fly.",
       "hint": "Look closely at the feature and the animal examples.",
-      "referenceAnimal": null,
       "level": "starter",
       "source": "groups"
     },
@@ -943,7 +803,6 @@
       ],
       "explain": "Mammals have hair or fur at some stage. Mothers make milk for their babies. They can have very different sizes and homes.",
       "hint": "Look closely at the feature and the animal examples.",
-      "referenceAnimal": null,
       "level": "starter",
       "source": "groups"
     },
@@ -1005,7 +864,6 @@
       ],
       "explain": "Our turtle, lizard, and crocodile are reptiles. Look at their scaly skin; a turtle also has a shell. Fish have scales too, so scales alone are not the whole rule.",
       "hint": "Look closely at the feature and the animal examples.",
-      "referenceAnimal": null,
       "level": "starter",
       "source": "groups"
     },
@@ -1067,9 +925,326 @@
       ],
       "explain": "Adult insects have six legs. Antennae are not legs. Spiders have eight legs and belong to a different group.",
       "hint": "Look closely at the feature and the animal examples.",
-      "referenceAnimal": null,
       "level": "starter",
       "source": "groups"
+    },
+    {
+      "id": "size-tiny",
+      "topic": "size",
+      "title": "Tiny animals",
+      "question": "Which animals belong in the tiny size group?",
+      "icon": "topic-size",
+      "sizeBand": "tiny",
+      "compareBand": "small",
+      "matches": [
+        "ant",
+        "bee",
+        "butterfly",
+        "ladybug",
+        "cricket",
+        "pill-bug"
+      ],
+      "contrasts": [
+        "rabbit",
+        "wild-rabbit",
+        "hamster",
+        "guinea-pig",
+        "squirrel",
+        "pigeon",
+        "parakeet",
+        "hummingbird",
+        "chicken",
+        "duck"
+      ],
+      "explain": "These are our tiny grown-up examples. The explorer stays the same size in every diagram. Animal stickers are enlarged so you can tap them.",
+      "hint": "Compare the size beside the explorer, then find animals in that group.",
+      "level": "starter",
+      "source": "v304-curated-journal-bands"
+    },
+    {
+      "id": "size-small",
+      "topic": "size",
+      "title": "Small animals",
+      "question": "Which animals belong in the small size group?",
+      "icon": "topic-size",
+      "sizeBand": "small",
+      "compareBand": "tiny",
+      "matches": [
+        "rabbit",
+        "wild-rabbit",
+        "hamster",
+        "guinea-pig",
+        "squirrel",
+        "pigeon",
+        "parakeet",
+        "hummingbird",
+        "chicken",
+        "duck"
+      ],
+      "contrasts": [
+        "ant",
+        "bee",
+        "butterfly",
+        "ladybug",
+        "cricket",
+        "pill-bug"
+      ],
+      "explain": "These are our small grown-up examples. The explorer stays the same size in every diagram. Animal stickers are enlarged so you can tap them.",
+      "hint": "Compare the size beside the explorer, then find animals in that group.",
+      "level": "starter",
+      "source": "v304-curated-journal-bands"
+    },
+    {
+      "id": "size-medium",
+      "topic": "size",
+      "title": "Medium animals",
+      "question": "Which animals belong in the medium size group?",
+      "icon": "topic-size",
+      "sizeBand": "medium",
+      "compareBand": "small",
+      "matches": [
+        "goat",
+        "sheep",
+        "capybara",
+        "coyote",
+        "raccoon",
+        "seagull",
+        "pelican"
+      ],
+      "contrasts": [
+        "rabbit",
+        "wild-rabbit",
+        "hamster",
+        "guinea-pig",
+        "squirrel",
+        "pigeon",
+        "parakeet",
+        "hummingbird",
+        "chicken",
+        "duck"
+      ],
+      "explain": "These are our medium grown-up examples. The explorer stays the same size in every diagram. Animal stickers are enlarged so you can tap them.",
+      "hint": "Compare the size beside the explorer, then find animals in that group.",
+      "level": "starter",
+      "source": "v304-curated-journal-bands"
+    },
+    {
+      "id": "size-big",
+      "topic": "size",
+      "title": "Big animals",
+      "question": "Which animals belong in the big size group?",
+      "icon": "topic-size",
+      "sizeBand": "big",
+      "compareBand": "medium",
+      "matches": [
+        "cow",
+        "horse",
+        "donkey",
+        "deer",
+        "lion",
+        "tiger",
+        "panda-bear",
+        "zebra",
+        "polar-bear"
+      ],
+      "contrasts": [
+        "goat",
+        "sheep",
+        "capybara",
+        "coyote",
+        "raccoon",
+        "seagull",
+        "pelican"
+      ],
+      "explain": "These are our big grown-up examples. The explorer stays the same size in every diagram. Animal stickers are enlarged so you can tap them.",
+      "hint": "Compare the size beside the explorer, then find animals in that group.",
+      "level": "starter",
+      "source": "v304-curated-journal-bands"
+    },
+    {
+      "id": "size-huge",
+      "topic": "size",
+      "title": "Huge animals",
+      "question": "Which animals belong in the huge size group?",
+      "icon": "topic-size",
+      "sizeBand": "huge",
+      "compareBand": "big",
+      "matches": [
+        "elephant",
+        "giraffe"
+      ],
+      "contrasts": [
+        "cow",
+        "horse",
+        "donkey",
+        "deer",
+        "lion",
+        "tiger",
+        "panda-bear",
+        "zebra",
+        "polar-bear"
+      ],
+      "explain": "These are our huge grown-up examples. The explorer stays the same size in every diagram. Animal stickers are enlarged so you can tap them.",
+      "hint": "Compare the size beside the explorer, then find animals in that group.",
+      "level": "starter",
+      "source": "v304-curated-journal-bands"
+    },
+    {
+      "id": "coast-habitat",
+      "topic": "habitat",
+      "title": "By the sea",
+      "question": "Which animals can live along the sea shore?",
+      "icon": "habitat-coast",
+      "matches": [
+        "seagull",
+        "pelican",
+        "crab"
+      ],
+      "contrasts": [
+        "rabbit",
+        "cow",
+        "horse",
+        "goat",
+        "hamster",
+        "guinea-pig",
+        "giraffe",
+        "panda-bear"
+      ],
+      "explain": "Gulls, pelicans, and shore crabs find food near the coast. Observe shore animals with a grown-up.",
+      "hint": "Look for animals that live by the salty sea.",
+      "source": "v304-new-coastal"
+    }
+  ],
+  "sizeNotes": "Journal bands are broad teaching examples, not a ranking or exact adult measurements. Generic or variable cards are excluded from scored size rounds. Child reference artwork is schematic, not a life-size ruler.",
+  "legacyConcepts": [
+    {
+      "id": "bigger-rabbit",
+      "topic": "size",
+      "title": "Bigger than a rabbit (earlier activity)",
+      "question": "Which grown-up animals are much bigger than a rabbit?",
+      "icon": "topic-size",
+      "matches": [
+        "cow",
+        "horse",
+        "donkey",
+        "deer",
+        "capybara",
+        "lion",
+        "elephant",
+        "giraffe",
+        "polar-bear",
+        "tiger",
+        "panda-bear",
+        "zebra",
+        "crocodile"
+      ],
+      "contrasts": [
+        "ant",
+        "bee",
+        "butterfly",
+        "ladybug",
+        "worm",
+        "spider",
+        "snail",
+        "cricket",
+        "pill-bug",
+        "hamster",
+        "hummingbird",
+        "small-lizard",
+        "parakeet"
+      ],
+      "explain": "A grown-up rabbit is much smaller than these large animals. Card pictures are stickers, not life-size measurements.",
+      "hint": "Compare the real animals, not the size of their stickers.",
+      "referenceAnimal": "rabbit",
+      "level": "starter",
+      "source": "v203",
+      "retired": true
+    },
+    {
+      "id": "smaller-cat",
+      "topic": "size",
+      "title": "Smaller than a cat (earlier activity)",
+      "question": "Which grown-up animals are much smaller than a house cat?",
+      "icon": "topic-size",
+      "matches": [
+        "ant",
+        "bee",
+        "butterfly",
+        "ladybug",
+        "worm",
+        "spider",
+        "snail",
+        "cricket",
+        "pill-bug",
+        "hamster",
+        "hummingbird",
+        "small-lizard",
+        "parakeet"
+      ],
+      "contrasts": [
+        "cow",
+        "horse",
+        "donkey",
+        "deer",
+        "capybara",
+        "lion",
+        "elephant",
+        "giraffe",
+        "polar-bear",
+        "tiger",
+        "panda-bear",
+        "zebra",
+        "crocodile"
+      ],
+      "explain": "Tiny insects and small animals can be much smaller than an adult house cat. These are clear comparisons, not exact measurements.",
+      "hint": "Think of a real house cat beside a tiny animal.",
+      "referenceAnimal": "cat",
+      "level": "starter",
+      "source": "v203",
+      "retired": true
+    },
+    {
+      "id": "heavier-rabbit",
+      "topic": "size",
+      "title": "Heavier than a rabbit (earlier activity)",
+      "question": "Which grown-up animals are much heavier than a rabbit?",
+      "icon": "measure-weight",
+      "matches": [
+        "cow",
+        "horse",
+        "donkey",
+        "deer",
+        "capybara",
+        "lion",
+        "elephant",
+        "giraffe",
+        "polar-bear",
+        "tiger",
+        "panda-bear",
+        "zebra",
+        "crocodile"
+      ],
+      "contrasts": [
+        "ant",
+        "bee",
+        "butterfly",
+        "ladybug",
+        "worm",
+        "spider",
+        "snail",
+        "cricket",
+        "pill-bug",
+        "hamster",
+        "hummingbird",
+        "small-lizard",
+        "parakeet"
+      ],
+      "explain": "Heavier means more weight. The heavier side of a balance goes down. Here we compare clearly different adult animals.",
+      "hint": "Imagine a big animal and a rabbit on a balance.",
+      "referenceAnimal": "rabbit",
+      "level": "starter",
+      "source": "v203",
+      "retired": true
     }
   ]
 }

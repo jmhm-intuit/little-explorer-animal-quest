@@ -1,0 +1,72 @@
+[
+  {
+    "id": "seagull",
+    "sourceCrop": [
+      30,
+      50,
+      445,
+      465
+    ],
+    "masterSize": [
+      409,
+      413
+    ],
+    "alphaZeroBorder": true
+  },
+  {
+    "id": "pelican",
+    "sourceCrop": [
+      545,
+      2,
+      990,
+      470
+    ],
+    "masterSize": [
+      444,
+      467
+    ],
+    "alphaZeroBorder": true
+  },
+  {
+    "id": "crab",
+    "sourceCrop": [
+      1040,
+      125,
+      1510,
+      453
+    ],
+    "masterSize": [
+      465,
+      320
+    ],
+    "alphaZeroBorder": true
+  },
+  {
+    "id": "explorer-boy",
+    "sourceCrop": [
+      60,
+      469,
+      450,
+      1024
+    ],
+    "masterSize": [
+      384,
+      566
+    ],
+    "alphaZeroBorder": true
+  },
+  {
+    "id": "explorer-girl",
+    "sourceCrop": [
+      508,
+      477,
+      898,
+      1024
+    ],
+    "masterSize": [
+      390,
+      556
+    ],
+    "alphaZeroBorder": true
+  }
+]

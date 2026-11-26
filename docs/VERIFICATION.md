@@ -1,3 +1,5 @@
+Historical v3.03 report. For this release see TEST-REPORT-v3.04.md.
+
 # Baseline verification and v3.03 release
 
 Checked on 2026-11-26. The source of truth for this check is your uploaded

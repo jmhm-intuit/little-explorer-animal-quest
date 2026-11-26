@@ -1,6 +1,6 @@
 {
   "name": "little-explorer-animal-quest",
-  "version": "3.0.3",
+  "version": "3.0.4",
   "private": true,
   "description": "GitHub-ready offline animal discovery and learning PWA.",
   "scripts": {

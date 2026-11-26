@@ -58,7 +58,7 @@ def go(page, route, **params):
 def ready(page, url):
     page.goto(url, wait_until='networkidle')
     expect(page.locator('.v3-topbar')).to_be_visible()
-    page.wait_for_function('Array.isArray(animals) && animals.length === 46 && db instanceof IDBDatabase')
+    page.wait_for_function('Array.isArray(animals) && animals.length === 49 && db instanceof IDBDatabase')
     page.wait_for_function('navigator.serviceWorker.controller !== null', timeout=60000)
 
 def open_parent(page, tab='settings'):
@@ -79,7 +79,7 @@ def run_case(browser, site, base, prefix):
     page.on('response', lambda r: bad.append((r.status,r.url)) if r.status >=400 else None)
     url=base+prefix
     ready(page,url)
-    record(prefix+' loads actual app code, 46 animals and real IndexedDB')
+    record(prefix+' loads actual app code, 49 animals and real IndexedDB')
     manifest=page.evaluate('async () => (await fetch("./manifest.webmanifest")).json()')
     assert manifest['id']=='./' and manifest['start_url']=='./'
     registration=page.evaluate('async () => (await navigator.serviceWorker.ready).scope')
@@ -149,10 +149,9 @@ def run_case(browser, site, base, prefix):
         assert before==state(page,'JSON.stringify({s:learningRound.selected,a:learningRound.attempts,c:learningRound.conceptId})')
         record('Multi-animal board and Picture/Reading toggle preserve selections and attempts', {'choices':count})
         page.locator('[data-v3="check-round"]').click()
-        expect(page.locator('[data-v3="retry-round"]')).to_be_visible()
+        expect(page.locator('[data-v3="check-round"]')).to_be_disabled()
         assert state(page,'learningRound.attempts === 1 && learningRound.wrong.length === 0 && !learningRound.final')
         assert page.locator('[data-v3="answer"].missed').count()==0
-        page.locator('[data-v3="retry-round"]').click()
         expect(page.locator('[data-v3="check-round"]')).to_be_disabled()
         missing=state(page,'learningRound.answers.filter(id=>!learningRound.selected.includes(id))')
         for aid in missing:
@@ -161,7 +160,7 @@ def run_case(browser, site, base, prefix):
         expect(page.locator('[data-v3="next-round"]')).to_be_visible()
         assert state(page,'learningRound.final && learningRound.success && learningRound.attempts===2')
         wait_saved(page)
-        record('Partial answer, explicit retry and second-attempt success; no premature missed-answer reveal')
+        record('Partial answer, direct retry and second-attempt success; no premature missed-answer reveal')
         go(page,'home')
         go(page,'journal',category='Pets')
         assert page.locator('.v3-album-grid button').count()==8

@@ -291,6 +291,7 @@ function shell(content) { return v3Shell(content); }
 
 function setRoute(route, params = {}) {
   const changed = currentRoute !== route;
+  if(currentRoute==='photoChoice' && route!=='photoChoice' && !window.aqUnlockBusy) photoDecision=null;
   if(changed)document.querySelector('.toast')?.remove();
   currentRoute = route; routeParams = params;
   renderRoute();
@@ -302,6 +303,7 @@ function renderRoute() {
     case 'home': return renderHome();
     case 'discover': return renderDiscover();
     case 'picker': return renderPicker(routeParams);
+    case 'photoChoice': return renderPhotoChoice();
     case 'confirmAnimal': return renderConfirmAnimal(routeParams);
     case 'unlock': return renderUnlock(routeParams);
     case 'journal': return renderJournal(routeParams.category || 'All');
@@ -680,23 +682,6 @@ function formatDate(value) {
   try { return new Date(value).toLocaleDateString(); } catch (_) { return String(value); }
 }
 
-async function unlockAnimal(animalId, photo = pendingPhoto, source = 'photo') {
-  if(window.aqUnlockBusy)return;
-  const animal=getAnimal(animalId);if(!animal)return;
-  if(source==='photo'&&!photo)return toast('Take or choose a photo first.');
-  window.aqUnlockBusy=true;
-  const existing=appState.discoveries[animalId], now=new Date().toISOString();
-  try {
-    appState.discoveries[animalId]={animalId,timesFound:(existing?.timesFound||0)+1,firstDiscoveredAt:existing?.firstDiscoveredAt||now,lastDiscoveredAt:now,latestPhoto:photo||existing?.latestPhoto||null,source};
-    await saveState(); pendingPhoto=null;
-    setRoute('unlock',{id:animalId,already:Boolean(existing)});
-  } catch(error) {
-    if(existing)appState.discoveries[animalId]=existing;else delete appState.discoveries[animalId];
-    toast('Discovery was not saved. Free some device space and try again.');
-    console.error(error);
-  } finally {window.aqUnlockBusy=false;}
-}
-
 function renderConfirmAnimal(params = {}) {
   const animal = getAnimal(params.selectedId || params.animalId || params.id);
   if (!animal) return setRoute('picker', params);
@@ -947,7 +932,7 @@ document.addEventListener('click', async event => {
   const id = actionEl.dataset.id;
   if (action === 'install') return installApp();
   if (action === 'chooseAnimal') return setRoute('picker', { mode: 'discover' });
-  if (action === 'clearPhoto') { pendingPhoto = null; return renderRoute(); }
+  if (action === 'clearPhoto') { pendingPhoto = null; pendingPhotoCapturedAt=null; return renderRoute(); }
   if (action === 'mystery') return saveMystery();
   if (action === 'detail') return setRoute('detail', { id });
   if (action === 'selectAnimal') return selectAnimal(id);
@@ -995,7 +980,7 @@ async function confirmAnimalSelection(id) {
     setRoute('parentArea', { tab: 'mysteries' });
     return;
   }
-  await unlockAnimal(id, pendingPhoto, routeParams.mode === 'manual' ? 'manual' : 'photo');
+  await unlockAnimal(id, routeParams.mode === 'manual' ? null : pendingPhoto, routeParams.mode === 'manual' ? 'manual' : 'photo');
 }
 
 
@@ -1015,7 +1000,8 @@ document.addEventListener('change', async event => {
   if (event.target.id === 'discoverPhotoInput') {
     const file = event.target.files?.[0];
     if (!file) return;
-    pendingPhoto = await compressImage(file, 640, 0.64);
+    pendingPhoto = await compressImage(file, 960, 0.72);
+    pendingPhotoCapturedAt = new Date().toISOString();
     renderRoute();
   }
   if (event.target.id === 'profileAvatarInput') {
@@ -1195,13 +1181,6 @@ async function submitHandmade(form, formData) {
   await saveState();
   toast('Handmade card is ready to reveal.');
   setRoute('parentArea', { tab: 'handmade' });
-}
-
-async function openReveal(revealId) {
-  const index = appState.readyReveals.findIndex(r => r.id === revealId);
-  if (index < 0) return setRoute('home');
-  const [reveal] = appState.readyReveals.splice(index, 1);
-  await unlockAnimal(reveal.animalId, reveal.photo, reveal.source || 'reveal');
 }
 
 async function deleteDiscovery(id) {

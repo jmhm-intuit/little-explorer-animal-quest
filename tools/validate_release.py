@@ -24,14 +24,20 @@ def main():
     PUBLIC = (ROOT / args.site).resolve()
     assert (PUBLIC / 'index.html').is_file(), 'No deployable index.html at site root'
     animals = json.loads((PUBLIC / 'data/animals.json').read_text(encoding='utf-8'))
-    assert len(animals) == 46 and len({a['id'] for a in animals}) == 46
-    assert Counter(a['category'] for a in animals) == Counter(Pets=8, Farm=8, Bugs=9, City=7, Wild=4, Zoo=10)
+    assert len(animals) == 49 and len({a['id'] for a in animals}) == 49
+    assert Counter(a['category'] for a in animals) == Counter(Pets=8, Farm=8, Bugs=9, City=8, Wild=6, Zoo=10)
     assert animals == embedded(PUBLIC / 'src/animals-data.js', 'window.ANIMALS_DATA =')
     assert all(len(a['funFacts']) == 2 for a in animals)
     content = json.loads((PUBLIC / 'data/learning-content.json').read_text())
     assert content == embedded(PUBLIC / 'src/learning-data.js', 'window.LEARNING_CONTENT =')
-    assert len(content['concepts']) == 24
+    assert len(content['concepts']) == 27
     ids = {a['id'] for a in animals}
+    assert {'seagull','pelican','crab'} <= ids
+    for c in content['concepts']:
+        assert not c.get('referenceAnimal'), 'No discovered reference prerequisite'
+    assert len([c for c in content['concepts'] if c.get('sizeBand')]) == 5
+    assert (PUBLIC/'src/photo-review.js').is_file()
+    assert (PUBLIC/'src/v304.css').is_file()
     for c in content['concepts']:
         assert set(c['matches']).isdisjoint(c['contrasts']), c['id']
         assert (set(c['matches']) | set(c['contrasts'])) <= ids, c['id']
@@ -83,7 +89,7 @@ def main():
     if node:
         for path in PUBLIC.rglob('*.js'):
             subprocess.run([node, '--check', str(path)], check=True, capture_output=True)
-    print('PASS: 46 stable animals; 92 fact entries; 24 concepts; 48 reviewed assets.')
+    print('PASS: 49 stable animals; 98 fact entries; 27 concepts; 48 reviewed assets.')
     print('PASS: %d precached runtime URLs and all entry-point references exist.' % len(cached))
     print('PASS: JavaScript syntax.' if node else 'NOTE: Node.js absent; JavaScript syntax check skipped.')
     print('PASS: relative URLs, manifest identity, version metadata and existing database keys.')

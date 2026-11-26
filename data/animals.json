@@ -20,7 +20,12 @@
     "funFacts": [
       "Dogs have amazing noses and can smell things people cannot.",
       "Dogs wag their tails to show feelings like excitement or friendliness."
-    ]
+    ],
+    "sizeLearning": {
+      "band": null,
+      "eligible": false,
+      "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    }
   },
   {
     "id": "cat",
@@ -42,7 +47,12 @@
     "funFacts": [
       "Cats can jump many times higher than their own body.",
       "Cats use their whiskers to feel spaces around them."
-    ]
+    ],
+    "sizeLearning": {
+      "band": null,
+      "eligible": false,
+      "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    }
   },
   {
     "id": "rabbit",
@@ -65,14 +75,19 @@
     "funFacts": [
       "Rabbits use their big ears to listen for tiny sounds.",
       "Rabbits hop with strong back legs and can turn quickly."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "small",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "hamster",
     "name": "Hamster",
     "category": "Pets",
     "image": "assets/animals/Animals-pets/hamster.webp",
-    "size": "Tiny",
+    "size": "Small",
     "animalClass": "Mammal",
     "familyGroup": "Rodent",
     "explorerSkill": "Tiny Crawler",
@@ -88,7 +103,12 @@
     "funFacts": [
       "Hamsters can store food in cheek pouches.",
       "Hamsters are most active when it is quiet and dark."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "small",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "guinea-pig",
@@ -111,7 +131,12 @@
     "funFacts": [
       "Guinea pigs make happy squeaks when they are excited.",
       "Guinea pigs like to stay close to their group."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "small",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "goldfish",
@@ -134,7 +159,12 @@
     "funFacts": [
       "Goldfish use fins to steer through the water.",
       "Goldfish can see colors in the water around them."
-    ]
+    ],
+    "sizeLearning": {
+      "band": null,
+      "eligible": false,
+      "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    }
   },
   {
     "id": "turtle",
@@ -158,14 +188,19 @@
     "funFacts": [
       "A turtle carries its shell wherever it goes.",
       "Some turtles can pull their head and legs into their shell."
-    ]
+    ],
+    "sizeLearning": {
+      "band": null,
+      "eligible": false,
+      "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    }
   },
   {
     "id": "parakeet",
     "name": "Parakeet",
     "category": "Pets",
     "image": "assets/animals/Animals-pets/parakeet.webp",
-    "size": "Tiny",
+    "size": "Small",
     "animalClass": "Bird",
     "familyGroup": "Bird",
     "explorerSkill": "Sky Explorer",
@@ -182,14 +217,19 @@
     "funFacts": [
       "Parakeets are small birds that can make cheerful chirps.",
       "Parakeets use their beaks to climb and nibble seeds."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "small",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "cow",
     "name": "Cow",
     "category": "Farm",
     "image": "assets/animals/Animals-farm/cow.webp",
-    "size": "Huge",
+    "size": "Large",
     "animalClass": "Mammal",
     "familyGroup": "Bovine",
     "explorerSkill": "Ground Explorer",
@@ -205,14 +245,19 @@
     "funFacts": [
       "Cows spend lots of time chewing grass.",
       "Cows have a strong sense of smell and can recognize herd friends."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "big",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "horse",
     "name": "Horse",
     "category": "Farm",
     "image": "assets/animals/Animals-farm/horse.webp",
-    "size": "Huge",
+    "size": "Large",
     "animalClass": "Mammal",
     "familyGroup": "Equine",
     "explorerSkill": "Ground Explorer",
@@ -229,7 +274,12 @@
     "funFacts": [
       "Horses can sleep standing up.",
       "Horses use their ears to show where they are listening."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "big",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "pig",
@@ -252,7 +302,12 @@
     "funFacts": [
       "Pigs use their snouts to sniff and dig.",
       "Pigs are smart animals that can learn routines."
-    ]
+    ],
+    "sizeLearning": {
+      "band": null,
+      "eligible": false,
+      "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    }
   },
   {
     "id": "sheep",
@@ -275,7 +330,12 @@
     "funFacts": [
       "Sheep grow soft wool coats.",
       "Sheep like to stay together in a group called a flock."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "medium",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "goat",
@@ -299,7 +359,12 @@
     "funFacts": [
       "Goats are great climbers and like to explore.",
       "Goats use their lips to pick tasty leaves and grasses."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "medium",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "chicken",
@@ -322,7 +387,12 @@
     "funFacts": [
       "Chickens scratch the ground to look for food.",
       "Chickens talk to each other with many different clucks."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "small",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "duck",
@@ -346,7 +416,12 @@
     "funFacts": [
       "Ducks have webbed feet that help them swim.",
       "Ducks use oily feathers to help water roll off their backs."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "small",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "donkey",
@@ -369,7 +444,12 @@
     "funFacts": [
       "Donkeys have long ears that help them hear far away sounds.",
       "Donkeys can carry loads and remember safe paths."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "big",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "ant",
@@ -393,7 +473,12 @@
     "funFacts": [
       "Ants work together in big teams.",
       "Ants leave scent trails to help other ants find food."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "tiny",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "bee",
@@ -416,7 +501,12 @@
     "funFacts": [
       "Bees carry pollen between flowers, helping many plants make seeds.",
       "Honeybees live together and share jobs inside their hive."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "tiny",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "butterfly",
@@ -439,7 +529,12 @@
     "funFacts": [
       "Butterflies taste with their feet.",
       "A butterfly begins as an egg, then hatches into a caterpillar."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "tiny",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "ladybug",
@@ -462,7 +557,12 @@
     "funFacts": [
       "Ladybugs can help gardens by eating tiny pests.",
       "A ladybug can open hidden wings under its spotted shell."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "tiny",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "worm",
@@ -485,7 +585,12 @@
     "funFacts": [
       "Worms help make soil healthy for plants.",
       "Worms wiggle through soil and make tiny tunnels."
-    ]
+    ],
+    "sizeLearning": {
+      "band": null,
+      "eligible": false,
+      "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    }
   },
   {
     "id": "spider",
@@ -508,7 +613,12 @@
     "funFacts": [
       "Spiders have eight legs.",
       "Many spiders spin silk to build webs or safe homes."
-    ]
+    ],
+    "sizeLearning": {
+      "band": null,
+      "eligible": false,
+      "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    }
   },
   {
     "id": "snail",
@@ -531,7 +641,12 @@
     "funFacts": [
       "Snails carry their homes on their backs.",
       "Snails move on one soft foot and leave a shiny trail."
-    ]
+    ],
+    "sizeLearning": {
+      "band": null,
+      "eligible": false,
+      "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    }
   },
   {
     "id": "cricket",
@@ -555,7 +670,12 @@
     "funFacts": [
       "Crickets can make chirping sounds with their wings.",
       "Crickets can hear sounds with tiny parts on their legs."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "tiny",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "pill-bug",
@@ -579,7 +699,12 @@
     "funFacts": [
       "Pill bugs can roll into a tiny ball.",
       "Pill bugs like damp places under rocks, pots, or leaves."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "tiny",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "squirrel",
@@ -603,7 +728,12 @@
     "funFacts": [
       "Squirrels hide food to eat later.",
       "Squirrels use their big tails for balance when they climb."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "small",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "pigeon",
@@ -627,14 +757,19 @@
     "funFacts": [
       "Pigeons can find their way home from far away.",
       "Pigeons bob their heads as they walk to help them see."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "small",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "hummingbird",
     "name": "Hummingbird",
     "category": "City",
     "image": "assets/animals/Animals-city/hummingbird.webp",
-    "size": "Tiny",
+    "size": "Small",
     "animalClass": "Bird",
     "familyGroup": "Bird",
     "explorerSkill": "Sky Explorer",
@@ -650,7 +785,12 @@
     "funFacts": [
       "Hummingbirds flap their wings very fast.",
       "Hummingbirds can hover in one place while they drink nectar."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "small",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "small-lizard",
@@ -674,7 +814,12 @@
     "funFacts": [
       "Many lizards use their tails for balance.",
       "Some lizards can drop their tail to escape danger."
-    ]
+    ],
+    "sizeLearning": {
+      "band": null,
+      "eligible": false,
+      "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    }
   },
   {
     "id": "frog",
@@ -697,7 +842,12 @@
     "funFacts": [
       "Frogs can jump using their strong back legs.",
       "Many frogs grow from tadpoles that live in water."
-    ]
+    ],
+    "sizeLearning": {
+      "band": null,
+      "eligible": false,
+      "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    }
   },
   {
     "id": "wild-rabbit",
@@ -721,7 +871,12 @@
     "funFacts": [
       "Wild rabbits stay alert and listen with their long ears.",
       "Wild rabbits hide in grass and use speed to stay safe."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "small",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "crow",
@@ -746,7 +901,12 @@
     "funFacts": [
       "Crows are clever birds that can remember faces.",
       "Crows can use tools and solve simple problems."
-    ]
+    ],
+    "sizeLearning": {
+      "band": null,
+      "eligible": false,
+      "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    }
   },
   {
     "id": "deer",
@@ -770,7 +930,12 @@
     "funFacts": [
       "Deer can run fast and move quietly.",
       "Deer have big ears that turn to listen in many directions."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "big",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "raccoon",
@@ -795,14 +960,19 @@
     "funFacts": [
       "Raccoons use their paws to feel and explore objects.",
       "Raccoons often look for food at night."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "medium",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "capybara",
     "name": "Capybara",
     "category": "Wild",
     "image": "assets/animals/Animals-wild/capybara.webp",
-    "size": "Large",
+    "size": "Medium",
     "animalClass": "Mammal",
     "familyGroup": "Rodent",
     "explorerSkill": "Water and Ground Explorer",
@@ -819,7 +989,12 @@
     "funFacts": [
       "Capybaras are the largest rodents in the world.",
       "Capybaras love water and can swim very well."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "medium",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "coyote",
@@ -843,7 +1018,12 @@
     "funFacts": [
       "Coyotes are canines, just like dogs and wolves.",
       "Coyotes use howls and yips to talk with each other."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "medium",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "lion",
@@ -866,7 +1046,12 @@
     "funFacts": [
       "Lions are big cats with powerful roars.",
       "Lions often live in family groups called prides."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "big",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "elephant",
@@ -890,7 +1075,12 @@
     "funFacts": [
       "Elephants use their trunks like a nose and a hand.",
       "Elephants can use their trunks to drink, smell, touch, and grab."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "huge",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "giraffe",
@@ -913,7 +1103,12 @@
     "funFacts": [
       "Giraffes use long necks to reach tall leaves.",
       "A giraffe has a long tongue that helps grab leaves."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "huge",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "penguin",
@@ -936,7 +1131,12 @@
     "funFacts": [
       "Penguins are birds that swim instead of fly.",
       "Penguins waddle on land but move quickly underwater."
-    ]
+    ],
+    "sizeLearning": {
+      "band": null,
+      "eligible": false,
+      "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    }
   },
   {
     "id": "monkey",
@@ -960,14 +1160,19 @@
     "funFacts": [
       "Monkeys use their hands to climb and explore.",
       "Monkeys can use tails, hands, or feet to balance while climbing."
-    ]
+    ],
+    "sizeLearning": {
+      "band": null,
+      "eligible": false,
+      "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    }
   },
   {
     "id": "polar-bear",
     "name": "Polar Bear",
     "category": "Zoo",
     "image": "assets/animals/Animals-zoo/polar-bear.webp",
-    "size": "Huge",
+    "size": "Large",
     "animalClass": "Mammal",
     "familyGroup": "Bear",
     "explorerSkill": "Ice and Water Explorer",
@@ -984,7 +1189,12 @@
     "funFacts": [
       "Polar bears have thick fur that helps keep them warm.",
       "Polar bears have wide paws that help them walk on snow."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "big",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "tiger",
@@ -1007,7 +1217,12 @@
     "funFacts": [
       "Every tiger has a unique stripe pattern.",
       "Tigers are strong swimmers and can move quietly."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "big",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "panda-bear",
@@ -1031,7 +1246,12 @@
     "funFacts": [
       "Pandas eat lots and lots of bamboo.",
       "Pandas have a special wrist bone that helps hold bamboo."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "big",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "zebra",
@@ -1054,7 +1274,12 @@
     "funFacts": [
       "Zebras have black and white stripes.",
       "Each zebra has its own stripe pattern."
-    ]
+    ],
+    "sizeLearning": {
+      "band": "big",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    }
   },
   {
     "id": "crocodile",
@@ -1079,6 +1304,121 @@
     "funFacts": [
       "Crocodiles are reptiles with strong tails for swimming.",
       "Crocodiles can float with only their eyes and nose above water."
-    ]
+    ],
+    "sizeLearning": {
+      "band": null,
+      "eligible": false,
+      "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    }
+  },
+  {
+    "id": "seagull",
+    "name": "Seagull",
+    "category": "City",
+    "animalClass": "Bird",
+    "familyGroup": "Gull",
+    "size": "Medium",
+    "explorerSkill": "Sky + Water Explorer",
+    "eats": [
+      "Fish",
+      "Small sea animals"
+    ],
+    "livesIn": [
+      "Coasts",
+      "Shorelines"
+    ],
+    "funFact": "Gulls look for food while walking, swimming, or flying.",
+    "funFacts": [
+      "Gulls look for food while walking, swimming, or flying.",
+      "Western gulls eat fish and small sea animals along the coast."
+    ],
+    "image": "./assets/animals/Coastal/seagull.webp",
+    "isBaseline": true,
+    "aliases": [
+      "gull",
+      "sea gull",
+      "western gull"
+    ],
+    "sources": [
+      "https://www.allaboutbirds.org/guide/Western_Gull/lifehistory"
+    ],
+    "sizeLearning": {
+      "band": "medium",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "exampleSpecies": "Western Gull"
+  },
+  {
+    "id": "pelican",
+    "name": "Pelican",
+    "category": "Wild",
+    "animalClass": "Bird",
+    "familyGroup": "Pelican",
+    "size": "Medium",
+    "explorerSkill": "Sky + Water Explorer",
+    "eats": [
+      "Fish"
+    ],
+    "livesIn": [
+      "Coasts",
+      "Estuaries"
+    ],
+    "funFact": "A pelican scoops up fish in the stretchy pouch beneath its bill.",
+    "funFacts": [
+      "A pelican scoops up fish in the stretchy pouch beneath its bill.",
+      "It drains water from its pouch before swallowing the fish."
+    ],
+    "image": "./assets/animals/Coastal/pelican.webp",
+    "isBaseline": true,
+    "aliases": [
+      "brown pelican"
+    ],
+    "sources": [
+      "https://www.allaboutbirds.org/guide/Brown_pelican/lifehistory"
+    ],
+    "sizeLearning": {
+      "band": "medium",
+      "eligible": true,
+      "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "exampleSpecies": "Brown Pelican"
+  },
+  {
+    "id": "crab",
+    "name": "Crab",
+    "category": "Wild",
+    "animalClass": "Crustacean",
+    "familyGroup": "Crab",
+    "size": "Small",
+    "explorerSkill": "Sideways Explorer",
+    "eats": [
+      "Small sea animals"
+    ],
+    "livesIn": [
+      "Rocky shores",
+      "Tide pools"
+    ],
+    "funFact": "Crabs use their claws to pick up food.",
+    "funFacts": [
+      "Crabs use their claws to pick up food.",
+      "A crab sheds its old outer shell to make room to grow."
+    ],
+    "image": "./assets/animals/Coastal/crab.webp",
+    "isBaseline": true,
+    "aliases": [
+      "shore crab",
+      "rock crab"
+    ],
+    "sources": [
+      "https://cdfwmarine.wordpress.com/2015/11/18/creature-feature-red-rock-crab/",
+      "https://wsgcrabteam.uw.edu/protocol-in-focus-is-it-a-molt-or-a-dead-crab/"
+    ],
+    "sizeLearning": {
+      "band": null,
+      "eligible": false,
+      "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    },
+    "exampleSpecies": "Illustrative shore crab; not a species-identification image."
   }
 ]
