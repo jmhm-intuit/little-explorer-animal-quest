@@ -1,96 +1,93 @@
-# Little Explorer: Animal Quest v3.04
+# Little Explorer: Animal Quest v3.05
 
 Discover real animals. Unlock your animal journal.
 
-## This is the complete editable application
+## Full editable, prebuilt web application
 
-This release extends the supplied v3.03 source. It is a prebuilt, dependency-free,
-root-level static web app for the existing GitHub Pages site. No npm build is needed.
-The 46 existing animal IDs and the original IndexedDB database/store/key are retained.
+This release extends the supplied **v3.04 root website**, not the old public/ prototype.
+HTML, CSS, JavaScript, local animal data, artwork, tests, and build tools are included.
+There is no npm build or remote database dependency. Existing animal IDs and the
+IndexedDB database/store/key are retained. No test discoveries are shipped.
 
-### New in v3.04
+## New in this release
 
-- 49 animals: Seagull (City), Pelican (Wild), Crab (Wild), all initially locked.
-- Approved cartoon artwork, cut cleanly from the approved sheet. The boy has blond
-  hair/blue-green eyes; the girl has brown hair/brown eyes. No new mascot replaces them.
-- One Play action; Next opens another question directly. Optional topic selection.
-- Four or six choices when suitable discoveries permit; three-choice fallback.
-- Five broad size bands, with the same explorer reference within each comparison.
-- Teaching examples are never in the current answer board. Examples can be unseen
-  without unlocking a journal card. Scored choices use discovered animals only.
-- Two attempts on the same screen. Selected correct answers stay green. Missed
-  answers stay hidden on attempt one. Changed selections are required before retry.
-- Picture/Reading mode retains the current question and selections.
-- Large saved photo with an enlarge action and aspect-ratio-preserving rendering.
-- First photo: existing animal confirmation -> immediate save, no extra photo step.
-- Repeat photo: choose Current or New, then confirm. Cancel changes nothing.
-- Failed saves restore the previous image/count. A mystery reveal is consumed only
-  after successful saving. The retained photo date is separate from encounter date.
-- Favorites, companion, parent tools, full backup/restore and offline PWA support remain.
+- One visual-first learning interface. Short questions stay visible; no Picture/Aa toggle.
+  Existing presentation preferences remain in old backups without changing past results.
+- Whole-card selection with a prominent bottom strip. Blue means selected; green/check
+  and red/X are used only after checking. The answer tray shows every selected animal.
+- Family prompts show real, relevant example animals. Examples never overlap the current
+  answer board; unseen examples do not unlock cards. Four/six choices remain supported.
+- Size cues retain an equal-sized explorer, show a clearer extent bracket, connect the
+  tiny magnifier to its object, and distinguish the target without a dropdown arrow.
+- Home Play resumes an unfinished question. Topic choice is optional. Two attempts,
+  same-screen retry, final explanation, and direct Next are preserved.
+- A visible Home feedback card leads through the grown-up check to the new Feedback tab.
+  The guide and parent overview link there too. The existing mailto action is retained,
+  not replaced with an anonymous form; nothing is sent without the parent's email action.
+- Adult tools relock when navigating back to child screens. This is casual friction,
+  not identity verification. Background timeout/PIN changes are not included.
+- Owl joins Wild: **50 animals**, all 100 existing/new fact entries, and 27 concepts.
+- Resolved mysteries disappear from the pending queue immediately after a successful
+  link/publication; their photo, history, and child surprise reveal are preserved.
+  Duplicate activations are guarded; failed saves roll back pending state.
+- Existing large photo preview, first-photo instant save, conditional Current/New choice,
+  favorites, companion, full backup/restore, install help, and offline cache are preserved.
 
-## Run locally
+## Deploy
 
-Use `python3 start-local.py` or the existing Mac/Windows launcher.
-Use the same host and port as your existing local installation to access that journal.
-The application is at `index.html` in the repository root, NOT a second app in public/.
-
-## Deploy to the existing repository
-
-Use the separately supplied quiet helper, run through **bash** (no chmod needed):
+Keep the separately supplied ZIP compressed and use the separately supplied helper:
 
 ```bash
-cd little-explorer-animal-quest
-bash deploy-little-explorer-v3.04.sh little-explorer-v3.04-deploy.zip
+bash deploy-little-explorer-v3.05.sh little-explorer-v3.05-deploy.zip
 ```
 
-This command commits and pushes; it never force-pushes, clears site data, or uses
-`git add .`. Run with `--dry-run` first to validate without copying/committing/pushing.
-Keep both downloaded files in the local repository folder. Do not unzip the ZIP for
-this scripted method. It verifies and extracts the archive locally.
+This creates a commit and pushes to origin/main. No chmod, npm install, or Git pager is
+needed. The script checks a clean main branch and origin state, validates checksums,
+creates a safety branch, and stages only release paths. It never force-pushes or deletes
+unrelated files. --dry-run checks without copying, committing, or pushing.
 
-Alternative: unzip and commit the contents directly at the repository root.
-Do not combine the two methods. Preserve .git and unrelated repository files.
+For your Codespace, after uploading both files through the GitHub website:
 
-GitHub Pages must already publish **main / (root)** for this package. The script does
-not change Pages settings. A successful push is NOT confirmation of a successful
-Pages deployment. Existing custom workflows that publish another folder need review.
+```bash
+cd /workspaces/little-explorer-animal-quest && git pull --rebase --quiet origin main && bash deploy-little-explorer-v3.05.sh little-explorer-v3.05-deploy.zip
+```
 
-## Preserve your journal
+Do not use the helper after manually copying uncommitted app files. The alternative
+manual method is to unzip and commit the CONTENTS directly at repository root.
+GitHub Pages should continue to publish main / (root). No settings change is required
+if that was already working. A push is not proof of a completed Pages deployment.
 
-Make a full backup in Parent Settings before updating; keep it private and outside GitHub.
-Keep the existing public URL and browser profile. Do not uninstall or clear site data.
-Open online to download the update; use Check for updates / Save & update, or close
-all old app windows and reopen. Confirm v3.04 in the footer. Real-device update tests
-are still required. A v3.03 backup without the new cards remains valid in this release.
+## Keep the journal safe
 
-## Size and educational scope
+Make a **Full backup** in Parent Settings before updating. Keep it out of GitHub.
+Use the same site URL and browser profile. Do not uninstall or clear storage to update.
+Open online, use Check for updates / Save & update, or close all old windows and reopen.
+Confirm v3.05 in the footer. A pre-update backup can still be restored after this update.
 
-These are deliberately broad, illustrative journal groups, NOT scientific size classes
-or exact measurements. The child artwork and neutral shapes are schematic. Generic or
-highly variable cards are excluded from scored size questions. See docs/CONTENT-v3.04.md.
-The app does not infer that sharing a size, diet, or habitat means biological relatedness.
-Guided answers and independent answers remain separate observations, not proof of mastery.
-All earlier facts are retained except the new material documented in the content notes.
+## Feedback privacy
 
-## Source structure
+Feedback is the existing email method, with the existing owner address unchanged.
+The Home link itself does not expose or open email. The parent screen explains that
+sending email identifies the sender's address; no journal photos, names, or backups are
+automatically attached. Device information is an optional field, not collected here.
+The recipient address remains in public source code. A hidden support alias or hosted
+feedback form needs a separately configured destination and is NOT claimed by this build.
 
-- src/app.js: discovery data, parent tools, routing, legacy-compatible persistence.
-- src/v3-learning.js: current learning engine and interface.
-- src/v3-ui.js: home, journal, cards, favorites, backups.
-- src/photo-review.js: conditional photo choice, transactional save and reveal handling.
-- src/v304.css: current quiz, person-reference size cues and photo layout.
-- data/animals.json: 49 animals, 98 fact entries, new aliases and size eligibility.
-- data/learning-content.json: 27 current concepts; 3 retired labels retained for history.
-- assets/v304/characters/: approved transparent explorer cutouts.
-- assets/animals/Coastal/: three new animal illustrations.
-- artwork-source/v3.04/: five transparent PNG masters (not cached by the app).
-- tools/build_site.py: regenerates embedded data and versioned offline manifest.
-- tests/: reproducible checks; simulated and native-origin tests are clearly distinguished.
+## Run / maintain
 
-## Testing and limitations
+```bash
+python3 start-local.py
+python3 tools/build_site.py --no-dist
+python3 tools/validate_release.py --site .
+python3 tests/v305_interactions.py
+python3 tests/browser_smoke.py --site .
+```
 
-See docs/TEST-REPORT-v3.04.md. The build is tested in isolated Chromium with a simulated
-store. This environment blocks browser URL navigation, so native IndexedDB, physical
-camera, installation/reinstallation and installed-app updates have not been tested here.
-Synthetic test discoveries are only in temporary test fixtures, never in the release.
-No new app has been pushed, deployed, or submitted to Google Play on your behalf.
+The application entry is ./index.html. ./public/index.html only redirects old bookmarks.
+Source files: src/app.js (state/parent/discovery), src/v3-learning.js (learning),
+src/v3-ui.js (journal/home), src/photo-review.js, src/v305.css (new styles).
+Data: data/animals.json and data/learning-content.json. Existing artwork remains; the
+approved Owl is in assets/animals/Wild/owl.webp and assets/animal-stickers/owl.webp.
+
+See docs/CONTENT-v3.05.md and docs/TEST-REPORT-v3.05.md for exact scope and limitations.
+Older docs labeled v3.04 are historical, not the specification for this release.

@@ -289,7 +289,14 @@ function navButton(route, label, icon) {
 
 function shell(content) { return v3Shell(content); }
 
+// Adult tools remain unlocked only within one parent workflow. Child navigation relocks.
+function isParentWorkflow(route, params={}) {
+ return ['parent','parentArea','handmade'].includes(route) ||
+   ['picker','confirmAnimal','photoChoice'].includes(route)&&['manual','linkMystery'].includes(params.mode);
+}
+function pendingMysteries() { return appState.mysteries.filter(m=>!m.status||m.status==='pending'); }
 function setRoute(route, params = {}) {
+  if(parentUnlocked&&!isParentWorkflow(route,params)) { parentUnlocked=false;parentChallenge=null; }
   const changed = currentRoute !== route;
   if(currentRoute==='photoChoice' && route!=='photoChoice' && !window.aqUnlockBusy) photoDecision=null;
   if(changed)document.querySelector('.toast')?.remove();
@@ -772,10 +779,10 @@ function renderParentGate() {
     <section class="panel gate-panel">
       <p class="eyebrow">Grown-up area</p>
       <h1>Grown-up check</h1>
-      <p class="helper">Solve this to manage animal data, handmade cards, reset options, and exports.</p>
+      <p class="helper">${routeParams.tab==='feedback'?'A grown-up can share feedback about the child and parent experience. No message is sent by passing this check.':'Solve this to manage animal data, handmade cards, reset options, and exports.'}</p>
       <form class="form-card narrow" data-submit="parentGate">
         <label>What is ${a} + ${b}?<input name="answer" inputmode="numeric" autocomplete="off" required></label>
-        <button type="submit" class="btn green">Enter Parent Area</button>
+        <div class="actions"><button type="submit" class="btn green">${v3Icon('check')} ${routeParams.tab==='feedback'?'Continue to Feedback':'Enter Parent Area'}</button><button type="button" class="btn ghost" data-route="home">${v3Icon('back')} Back</button></div>
       </form>
     </section>
   `);
@@ -783,9 +790,9 @@ function renderParentGate() {
 
 function renderParentArea(tab = 'overview') {
   if(!parentUnlocked)return setRoute('parent',{tab});
-  const pending = appState.mysteries.filter(m => m.status === 'pending');
+  const pending = pendingMysteries();
   const c = completion();
-  const tabs = ['overview','guide','learning','mysteries','handmade','settings','data'];
+  const tabs = ['overview','feedback','guide','learning','mysteries','handmade','settings','data'];
   shell(`
     <section class="panel parent-panel-v203">
       <div class="section-head"><div><p class="eyebrow">Parent area</p><h1>Manage the local animal journal</h1></div><span class="version-pill">${APP_VERSION}</span></div>
@@ -798,7 +805,8 @@ function renderParentArea(tab = 'overview') {
         <div class="dash-card"><strong>${appState.customAnimals.length}</strong><span>Handmade animals</span></div>
         <div class="dash-card"><strong>${Object.keys(appState.discoveries).length}</strong><span>Discovered cards</span></div>
       </div>
-      <div class="actions"><button type="button" class="btn yellow icon-btn" data-route="parentArea" data-tab="guide"><span class="btn-icon">📘</span><span>How it Works</span></button><button type="button" class="btn yellow icon-btn" data-route="parentArea" data-tab="mysteries"><span class="btn-icon">❓</span><span>Review Mysteries</span></button><button type="button" class="btn purple icon-btn" data-route="handmade"><span class="btn-icon">🎨</span><span>Create Animal</span></button><button type="button" class="btn ghost icon-btn" data-action="manualUnlock"><span class="btn-icon">🔓</span><span>Manual Unlock</span></button></div>` : ''}
+      <div class="actions"><button type="button" class="btn blue icon-btn" data-route="parentArea" data-tab="feedback">${v3Icon('message')}<span>Share Feedback</span></button><button type="button" class="btn yellow icon-btn" data-route="parentArea" data-tab="guide"><span class="btn-icon">📘</span><span>How it Works</span></button><button type="button" class="btn yellow icon-btn" data-route="parentArea" data-tab="mysteries"><span class="btn-icon">❓</span><span>Review Mysteries</span></button><button type="button" class="btn purple icon-btn" data-route="handmade"><span class="btn-icon">🎨</span><span>Create Animal</span></button><button type="button" class="btn ghost icon-btn" data-action="manualUnlock"><span class="btn-icon">🔓</span><span>Manual Unlock</span></button></div>` : ''}
+      ${tab === 'feedback' ? parentFeedbackMarkup() : ''}
       ${tab === 'guide' ? parentGuideMarkup() : ''}
       ${tab === 'learning' ? learningSummaryMarkup() : ''}
       ${tab === 'mysteries' ? mysteryListMarkup() : ''}
@@ -823,14 +831,18 @@ function parentGuideMarkup() {
     <section class="guide-card"><span class="guide-icon">❓</span><div><h2>When the animal is not listed</h2><p>Tap the big question-mark card. The photo becomes a mystery for a grown-up to review. You can link it to an existing animal or create a new handmade creature.</p></div></section>
     <section class="guide-card"><span class="guide-icon">🎨</span><div><h2>Create new creatures</h2><p>In Handmade Animal, add the animal name, category, kind, food, habitat, and cartoon image. The card is not shown to the child until it is ready, so the reveal still feels special.</p></div></section>
     <section class="guide-card"><span class="guide-icon">🔒</span><div><h2>Local and private</h2><p>The MVP works locally. Photos and progress stay on the device. There are no accounts, no social sharing, no online database, and no external API calls in this version.</p></div></section>
-    <a class="btn blue icon-btn feedback-mail" href="mailto:josemariaherranmarco@gmail.com?subject=${mailSubject}&body=${mailBody}"><span class="btn-icon">✉️</span><span>Send Feedback</span></a>
+    <button class="btn blue icon-btn" data-route="parentArea" data-tab="feedback">${v3Icon('message')} Share Feedback</button>
   </div>`;
 }
 
+function parentFeedbackMarkup() {
+ return `<section class="v305-feedback-page"><div class="v305-feedback-heading"><span>${v3Icon('message')}</span><div><p class="eyebrow">For the grown-ups</p><h2>Help us make exploring better.</h2><p>Tell us what worked for your child and for you.</p></div></div><button type="button" class="btn blue icon-btn" data-action="feedbackEmail">${v3Icon('message')} Open feedback email</button><p class="helper">You review and send the message in your email app. Nothing is sent automatically.</p><div class="v305-feedback-prompts"><article><h3>Your child's experience</h3><p>Could they understand the question and the buttons? What did they learn or enjoy?</p></article><article><h3>Your experience as a parent</h3><p>What felt useful, confusing, or frustrating? What would make exploring easier?</p></article></div><details class="v305-feedback-privacy"><summary>What is included? Privacy &amp; email</summary><p>The existing feedback address, app version, and question prompts are prefilled. No journal photos, names, discoveries, or backups are attached. Device details are optional for you to enter.</p><p>Email is not anonymous: sending reveals the email address you use. Please leave out children's names, locations, and private photos. No hosted feedback form is connected yet.</p></details><p class="helper">${APP_VERSION} &middot; An email app is needed to send. Your journal continues to work offline.</p></section>`;
+}
+
 function mysteryListMarkup() {
-  const mysteries = appState.mysteries;
-  if (!mysteries.length) return `<div class="empty-state"><strong>No mystery discoveries yet.</strong><p>When a child finds an animal not in the list, it appears here.</p></div>`;
-  return `<div class="list">${mysteries.map(m => `<article class="mystery-row"><img src="${m.photo}" alt="Mystery photo"><div><strong>Mystery discovery</strong><p class="helper">${formatDate(m.createdAt)} • ${m.status}</p><div class="actions"><button type="button" class="btn green icon-btn" data-action="linkMystery" data-id="${m.id}"><span class="btn-icon">🔗</span><span>Link Existing</span></button><button type="button" class="btn purple icon-btn" data-route="handmade" data-mystery="${m.id}"><span class="btn-icon">🎨</span><span>Create</span></button><button type="button" class="btn danger icon-btn" data-action="deleteMystery" data-id="${m.id}"><span class="btn-icon">🗑️</span><span>Delete</span></button></div></div></article>`).join('')}</div>`;
+  const mysteries = pendingMysteries();
+  if (!mysteries.length) return `<div class="empty-state"><strong>No mysteries waiting for review.</strong><p>Linked and published discoveries leave this list. Their surprise reveals remain available on Home.</p></div>`;
+  return `<div class="list">${mysteries.map(m => `<article class="mystery-row"><img src="${m.photo}" alt="Mystery photo"><div><strong>Mystery discovery</strong><p class="helper">${formatDate(m.createdAt)} • ${escapeHtml(m.status||'pending')}</p><div class="actions"><button type="button" class="btn green icon-btn" data-action="linkMystery" data-id="${m.id}"><span class="btn-icon">🔗</span><span>Link Existing</span></button><button type="button" class="btn purple icon-btn" data-route="handmade" data-mystery="${m.id}"><span class="btn-icon">🎨</span><span>Create</span></button><button type="button" class="btn danger icon-btn" data-action="deleteMystery" data-id="${m.id}"><span class="btn-icon">🗑️</span><span>Delete</span></button></div></div></article>`).join('')}</div>`;
 }
 
 
@@ -919,6 +931,14 @@ async function handleRoute(el) {
   return true;
 }
 
+// A physical double click must not activate a different control after rerendering.
+// Keyboard/assistive clicks (detail 0) and ordinary taps are unaffected.
+document.addEventListener('click', event => {
+  if(event.detail>1&&event.target.closest('button,[data-action],[data-route]')) {
+    event.preventDefault();event.stopImmediatePropagation();
+  }
+}, true);
+
 document.addEventListener('click', async event => {
   const routeEl = event.target.closest('[data-route]');
   if (routeEl) {
@@ -971,29 +991,24 @@ async function confirmSelectedAnimal(id) {
 
 async function confirmAnimalSelection(id) {
   if (routeParams.mode === 'linkMystery') {
-    const mystery = appState.mysteries.find(m => m.id === routeParams.mysteryId);
-    if (!mystery) return toast('Mystery not found.');
-    mystery.status = 'ready_to_reveal';
-    appState.readyReveals.unshift({ id: uid('reveal'), animalId: id, photo: mystery.photo, createdAt: new Date().toISOString(), source: 'mystery-link' });
-    await saveState();
-    toast('Reveal is ready for the child.');
-    setRoute('parentArea', { tab: 'mysteries' });
+    if(!parentUnlocked)return setRoute('parent',{tab:'mysteries'});
+    if(window.aqResolveBusy)return;
+    const mystery=appState.mysteries.find(m=>m.id===routeParams.mysteryId);
+    if(!mystery||mystery.status&&mystery.status!=='pending'){toast('This mystery is already resolved.');return setRoute('parentArea',{tab:'mysteries'});}
+    if(!getAnimal(id))return toast('Choose an animal first.');
+    window.aqResolveBusy=true;
+    const old=JSON.parse(JSON.stringify(mystery)),oldReveals=[...appState.readyReveals];
+    try{
+      mystery.status='ready_to_reveal';mystery.animalId=id;mystery.resolvedAt=new Date().toISOString();
+      appState.readyReveals.unshift({id:uid('reveal'),animalId:id,mysteryId:mystery.id,photo:mystery.photo,createdAt:mystery.createdAt||mystery.resolvedAt,source:'mystery-link'});
+      await saveState();toast('Resolved! The surprise is ready on Home.');setRoute('parentArea',{tab:'mysteries'});
+    }catch(error){Object.keys(mystery).forEach(k=>delete mystery[k]);Object.assign(mystery,old);appState.readyReveals=oldReveals;console.error(error);toast('Not saved. The mystery is still waiting for review. Try again.');}
+    finally{window.aqResolveBusy=false;}
     return;
   }
-  await unlockAnimal(id, routeParams.mode === 'manual' ? null : pendingPhoto, routeParams.mode === 'manual' ? 'manual' : 'photo');
+  if(routeParams.mode==='manual'&&!parentUnlocked)return setRoute('parent');
+  await unlockAnimal(id,routeParams.mode==='manual'?null:pendingPhoto,routeParams.mode==='manual'?'manual':'photo');
 }
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 document.addEventListener('change', async event => {
@@ -1053,6 +1068,7 @@ document.addEventListener('submit', async event => {
 });
 
 function openFeedbackEmail() {
+  if(!parentUnlocked)return setRoute('parent',{tab:'feedback'});
   const subject = '[Little Explorer:Animal Quest App Feedback]';
   const body = [
     'Hi Jose,',
@@ -1070,7 +1086,7 @@ function openFeedbackEmail() {
     '- What would make it more useful for real-world exploration?',
     '',
     `App version: ${APP_VERSION}`,
-    `Device/browser: ${navigator.userAgent}`
+    'Device/browser (optional): '
   ].join('\n');
   window.location.href = `mailto:josemariaherranmarco@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
@@ -1152,10 +1168,14 @@ async function copyAiPrompt(button) {
 }
 
 async function submitHandmade(form, formData) {
+  if(!parentUnlocked)return setRoute('parent',{tab:'handmade'});
+  if(window.aqResolveBusy)return;
   if (!handmadeImageDraft) return toast('Upload a cartoon image before publishing.');
   const mysteryId = form.dataset.mystery || '';
   const mystery = mysteryId ? appState.mysteries.find(m => m.id === mysteryId) : null;
+  if(mysteryId&&(!mystery||(mystery.status&&mystery.status!=='pending'))){toast('This mystery is already resolved.');return setRoute('parentArea',{tab:'mysteries'});}
   const name = String(formData.get('name') || '').trim();
+  if(!name)return toast('Add an animal name.');
   const animal = {
     id: `custom-${slugify(name)}-${Date.now().toString(36).slice(-4)}`,
     name,
@@ -1174,13 +1194,19 @@ async function submitHandmade(form, formData) {
     published: true,
     createdAt: new Date().toISOString()
   };
-  appState.customAnimals.unshift(animal);
-  appState.readyReveals.unshift({ id: uid('reveal'), animalId: animal.id, photo: mystery?.photo || null, createdAt: new Date().toISOString(), source: 'custom' });
-  if (mystery) mystery.status = 'ready_to_reveal';
-  handmadeImageDraft = null;
-  await saveState();
-  toast('Handmade card is ready to reveal.');
-  setRoute('parentArea', { tab: 'handmade' });
+  const oldCustom=[...appState.customAnimals],oldReveals=[...appState.readyReveals],oldMystery=mystery?JSON.parse(JSON.stringify(mystery)):null;
+  window.aqResolveBusy=true;
+  try{
+    appState.customAnimals.unshift(animal);
+    appState.readyReveals.unshift({id:uid('reveal'),animalId:animal.id,mysteryId:mystery?.id||null,photo:mystery?.photo||null,createdAt:mystery?.createdAt||new Date().toISOString(),source:'custom'});
+    if(mystery){mystery.status='ready_to_reveal';mystery.animalId=animal.id;mystery.resolvedAt=new Date().toISOString();}
+    await saveState();handmadeImageDraft=null;
+    toast('Handmade card is ready to reveal.');setRoute('parentArea',{tab:mystery?'mysteries':'handmade'});
+  }catch(error){
+    appState.customAnimals=oldCustom;appState.readyReveals=oldReveals;
+    if(mystery){Object.keys(mystery).forEach(k=>delete mystery[k]);Object.assign(mystery,oldMystery);}
+    console.error(error);toast('Not saved. Your image and mystery are unchanged. Try publishing again.');
+  }finally{window.aqResolveBusy=false;}
 }
 
 async function deleteDiscovery(id) {

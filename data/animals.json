@@ -1420,5 +1420,42 @@
       "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
     },
     "exampleSpecies": "Illustrative shore crab; not a species-identification image."
+  },
+  {
+    "id": "owl",
+    "name": "Owl",
+    "category": "Wild",
+    "animalClass": "Bird",
+    "familyGroup": "Barn Owl",
+    "size": "Small",
+    "explorerSkill": "Sky Explorer",
+    "eats": [
+      "Small mammals"
+    ],
+    "livesIn": [
+      "Grasslands",
+      "Farm fields"
+    ],
+    "funFact": "An owl uses sharp hearing to find small animals in the dark.",
+    "funFacts": [
+      "An owl uses sharp hearing to find small animals in the dark.",
+      "The barn owl's heart-shaped face helps guide sounds toward its ears."
+    ],
+    "image": "./assets/animals/Wild/owl.webp",
+    "isBaseline": true,
+    "aliases": [
+      "barn owl",
+      "american barn owl"
+    ],
+    "sources": [
+      "https://www.allaboutbirds.org/guide/American_Barn_Owl/lifehistory",
+      "https://www.allaboutbirds.org/guide/American_Barn_Owl/id"
+    ],
+    "exampleSpecies": "American Barn Owl (illustrative cartoon)",
+    "sizeLearning": {
+      "band": null,
+      "eligible": false,
+      "note": "Owl is a broad child-facing name. Not used in scored size activities until a measured example is reviewed."
+    }
   }
 ]

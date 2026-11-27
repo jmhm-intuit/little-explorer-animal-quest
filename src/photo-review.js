@@ -7,7 +7,7 @@ async function unlockAnimal(animalId,photo=pendingPhoto,source='photo',options={
  if(!getAnimal(animalId))return;
  if(source==='photo'&&!photo)return toast('Take or choose a photo first.');
  const existing=appState.discoveries[animalId];
- const request={id:uid('photo-choice'),animalId,newPhoto:photo,source,revealId:options.revealId||null,photoAt:options.photoAt||pendingPhotoCapturedAt||new Date().toISOString(),returnRoute:currentRoute,returnParams:{...routeParams},selected:null};
+ const request={id:uid('photo-choice'),animalId,newPhoto:photo,source,revealId:options.revealId||null,mysteryId:options.mysteryId||null,photoAt:options.photoAt||pendingPhotoCapturedAt||new Date().toISOString(),returnRoute:currentRoute,returnParams:{...routeParams},selected:null};
  if(existing?.latestPhoto&&photo){photoDecision=request;setRoute('photoChoice');return;}
  // First photo, photo-less previous discovery, and manual unlocks save immediately.
  return commitDiscoveryPhoto(request,'new');
@@ -25,7 +25,7 @@ async function commitDiscoveryPhoto(request,choice) {
   appState.discoveries[id]={...(existing||{}),animalId:id,timesFound:(existing?.timesFound||0)+1,firstDiscoveredAt:existing?.firstDiscoveredAt||now,lastDiscoveredAt:now,latestPhoto:keep?(existing?.latestPhoto||null):request.newPhoto,photoCapturedAt:keep?(existing?.photoCapturedAt||existing?.lastDiscoveredAt||existing?.firstDiscoveredAt||null):request.photoAt,source:request.source};
   if(request.revealId){
    appState.readyReveals=appState.readyReveals.filter(r=>r.id!==request.revealId);
-   for(const m of appState.mysteries){if(m.status==='ready_to_reveal'&&m.photo===request.newPhoto)m.status='revealed';}
+   for(const m of appState.mysteries){if(m.status==='ready_to_reveal'&&(request.mysteryId?m.id===request.mysteryId:m.animalId===id&&m.photo===request.newPhoto))m.status='revealed';}
   }
   await saveState();
   photoDecision=null;pendingPhoto=null;pendingPhotoCapturedAt=null;
@@ -46,7 +46,7 @@ function renderPhotoChoice(){
 async function openReveal(revealId){
  const reveal=appState.readyReveals.find(r=>r.id===revealId);
  if(!reveal)return setRoute('home');
- return unlockAnimal(reveal.animalId,reveal.photo,reveal.source||'reveal',{revealId,photoAt:reveal.createdAt});
+ return unlockAnimal(reveal.animalId,reveal.photo,reveal.source||'reveal',{revealId,mysteryId:reveal.mysteryId,photoAt:reveal.createdAt});
 }
 document.addEventListener('click',async event=>{
  const b=event.target.closest('[data-photo-action]');if(!b||b.disabled||window.aqUnlockBusy)return;event.preventDefault();

@@ -1,5 +1,5 @@
 {
-  "version": "v3.04",
+  "version": "3.05",
   "note": "Baseline animal IDs are unchanged. Curated closed contrast lists avoid treating unknown/custom facts as false. Habitat activities teach representative examples, not exclusive homes.",
   "concepts": [
     {
@@ -34,7 +34,8 @@
       "explain": "These animals eat grass or hay. Some eat other plants too. This is a diet lesson, not an invitation to feed animals.",
       "hint": "Look at the grass and hay. Which animals graze or eat hay?",
       "level": "starter",
-      "source": "v203"
+      "source": "v203",
+      "cueLabel": "Grass and hay"
     },
     {
       "id": "seed-food",
@@ -65,7 +66,8 @@
       "explain": "Seeds and grains are plant foods. Different animal groups can share a food without being close relatives.",
       "hint": "Remember the seed pictures beside the examples.",
       "level": "starter",
-      "source": "v203"
+      "source": "v203",
+      "cueLabel": "Seeds and grains"
     },
     {
       "id": "insect-food",
@@ -95,7 +97,8 @@
       "explain": "Some birds, reptiles, frogs, and little creatures eat insects. Not all animals eat the same things.",
       "hint": "Think of the insect beside the animals we just explored.",
       "level": "starter",
-      "source": "v203"
+      "source": "v203",
+      "cueLabel": "Insects"
     },
     {
       "id": "nectar-food",
@@ -126,7 +129,8 @@
       "explain": "Nectar is a sweet liquid in flowers. A bee, a butterfly, and a hummingbird can share this food.",
       "hint": "The drop in the flower is nectar.",
       "level": "starter",
-      "source": "v203"
+      "source": "v203",
+      "cueLabel": "Flower nectar"
     },
     {
       "id": "fish-food",
@@ -159,7 +163,8 @@
       "explain": "These animals can eat fish. An animal can have more than one kind of food.",
       "hint": "Look at the fish picture and remember the examples.",
       "level": "starter",
-      "source": "v203"
+      "source": "v203",
+      "cueLabel": "Fish"
     },
     {
       "id": "fruit-food",
@@ -188,7 +193,8 @@
       "explain": "Fruit can be food for different kinds of animals. Some of these animals also eat other foods.",
       "hint": "Match the fruit to the animals you learned about.",
       "level": "starter",
-      "source": "v203"
+      "source": "v203",
+      "cueLabel": "Fruit"
     },
     {
       "id": "bamboo-food",
@@ -214,7 +220,8 @@
       "explain": "Bamboo is a plant. Giant pandas spend much of their feeding time eating bamboo.",
       "hint": "Look for the animal from our bamboo example.",
       "level": "starter",
-      "source": "v203"
+      "source": "v203",
+      "cueLabel": "Bamboo"
     },
     {
       "id": "forest-home",
@@ -237,7 +244,8 @@
       "explain": "Forests provide trees and shelter. These are forest examples from our journal; some animals also use other habitats.",
       "hint": "Look at the forest scene and recall the animals beside it.",
       "level": "starter",
-      "source": "v203"
+      "source": "v203",
+      "cueLabel": "Forests"
     },
     {
       "id": "freshwater-home",
@@ -262,7 +270,8 @@
       "explain": "Ponds and rivers contain fresh water. Some animals live in it; others spend time at its edges. This is different from an ocean coast.",
       "hint": "Match the pond or river to our examples.",
       "level": "starter",
-      "source": "v203"
+      "source": "v203",
+      "cueLabel": "Fresh water"
     },
     {
       "id": "grassland-home",
@@ -285,14 +294,15 @@
       "explain": "Open grassy places can support very different animals. Sharing a habitat does not make animals one family.",
       "hint": "Look at the open grass, not a zoo gate.",
       "level": "starter",
-      "source": "v203"
+      "source": "v203",
+      "cueLabel": "Grasslands"
     },
     {
       "id": "garden-home",
       "topic": "habitat",
       "title": "Garden visitors",
       "question": "Which animals match our garden examples?",
-      "icon": "habitat-home",
+      "icon": "topic-habitat",
       "matches": [
         "bee",
         "butterfly",
@@ -314,7 +324,8 @@
       "explain": "A garden can be a place to notice insects, birds, and other small animals. Observe them gently without disturbing them.",
       "hint": "Look for animals you might notice around flowers and leaves.",
       "level": "starter",
-      "source": "v203"
+      "source": "v203",
+      "cueLabel": "Gardens"
     },
     {
       "id": "relatives-cats",
@@ -375,7 +386,8 @@
       "explain": "Cats, lions, and tigers belong to the cat family. Relatives can have different sizes and markings.",
       "hint": "Look at the example relatives. Similar colors alone do not make a family.",
       "level": "relationships",
-      "source": "families"
+      "source": "families",
+      "cueLabel": "Cat relatives"
     },
     {
       "id": "relatives-dogs",
@@ -436,7 +448,8 @@
       "explain": "Dogs and coyotes belong to the dog family. Being related does not make a wild animal a pet.",
       "hint": "Look at the example relatives. Similar colors alone do not make a family.",
       "level": "relationships",
-      "source": "families"
+      "source": "families",
+      "cueLabel": "Dog relatives"
     },
     {
       "id": "relatives-horses",
@@ -497,7 +510,8 @@
       "explain": "Horses, donkeys, and zebras belong to the horse family. Stripes are not needed to be in this family.",
       "hint": "Look at the example relatives. Similar colors alone do not make a family.",
       "level": "relationships",
-      "source": "families"
+      "source": "families",
+      "cueLabel": "Horse relatives"
     },
     {
       "id": "relatives-rabbits",
@@ -558,7 +572,8 @@
       "explain": "Our pet rabbit and wild rabbit cards represent related rabbit kinds. Rabbits are not rodents.",
       "hint": "Look at the example relatives. Similar colors alone do not make a family.",
       "level": "relationships",
-      "source": "families"
+      "source": "families",
+      "cueLabel": "Rabbit relatives"
     },
     {
       "id": "relatives-rodents",
@@ -619,7 +634,8 @@
       "explain": "Hamsters, guinea pigs, squirrels, and capybaras are rodents. This is a broader group, not one close biological family.",
       "hint": "Look at the example relatives. Similar colors alone do not make a family.",
       "level": "relationships",
-      "source": "families"
+      "source": "families",
+      "cueLabel": "Rodents"
     },
     {
       "id": "relatives-bears",
@@ -680,7 +696,8 @@
       "explain": "Giant pandas and polar bears are bears, even though their foods and homes are very different.",
       "hint": "Look at the example relatives. Similar colors alone do not make a family.",
       "level": "relationships",
-      "source": "families"
+      "source": "families",
+      "cueLabel": "Bear relatives"
     },
     {
       "id": "group-birds",
@@ -697,7 +714,8 @@
         "crow",
         "penguin",
         "seagull",
-        "pelican"
+        "pelican",
+        "owl"
       ],
       "contrasts": [
         "dog",
@@ -743,7 +761,8 @@
       "explain": "Birds have feathers and lay eggs. Some birds swim; not every bird can fly.",
       "hint": "Look closely at the feature and the animal examples.",
       "level": "starter",
-      "source": "groups"
+      "source": "groups",
+      "cueLabel": "Feathers"
     },
     {
       "id": "group-mammals",
@@ -799,12 +818,14 @@
         "frog",
         "crow",
         "penguin",
-        "crocodile"
+        "crocodile",
+        "owl"
       ],
       "explain": "Mammals have hair or fur at some stage. Mothers make milk for their babies. They can have very different sizes and homes.",
       "hint": "Look closely at the feature and the animal examples.",
       "level": "starter",
-      "source": "groups"
+      "source": "groups",
+      "cueLabel": "Hair or fur"
     },
     {
       "id": "group-reptiles",
@@ -860,12 +881,14 @@
         "polar-bear",
         "tiger",
         "panda-bear",
-        "zebra"
+        "zebra",
+        "owl"
       ],
       "explain": "Our turtle, lizard, and crocodile are reptiles. Look at their scaly skin; a turtle also has a shell. Fish have scales too, so scales alone are not the whole rule.",
       "hint": "Look closely at the feature and the animal examples.",
       "level": "starter",
-      "source": "groups"
+      "source": "groups",
+      "cueLabel": "Scales"
     },
     {
       "id": "group-insects",
@@ -921,12 +944,14 @@
         "tiger",
         "panda-bear",
         "zebra",
-        "crocodile"
+        "crocodile",
+        "owl"
       ],
       "explain": "Adult insects have six legs. Antennae are not legs. Spiders have eight legs and belong to a different group.",
       "hint": "Look closely at the feature and the animal examples.",
       "level": "starter",
-      "source": "groups"
+      "source": "groups",
+      "cueLabel": "Six legs (adult)"
     },
     {
       "id": "size-tiny",
@@ -959,7 +984,8 @@
       "explain": "These are our tiny grown-up examples. The explorer stays the same size in every diagram. Animal stickers are enlarged so you can tap them.",
       "hint": "Compare the size beside the explorer, then find animals in that group.",
       "level": "starter",
-      "source": "v304-curated-journal-bands"
+      "source": "v304-curated-journal-bands",
+      "cueLabel": "Tiny animals"
     },
     {
       "id": "size-small",
@@ -992,7 +1018,8 @@
       "explain": "These are our small grown-up examples. The explorer stays the same size in every diagram. Animal stickers are enlarged so you can tap them.",
       "hint": "Compare the size beside the explorer, then find animals in that group.",
       "level": "starter",
-      "source": "v304-curated-journal-bands"
+      "source": "v304-curated-journal-bands",
+      "cueLabel": "Small animals"
     },
     {
       "id": "size-medium",
@@ -1026,7 +1053,8 @@
       "explain": "These are our medium grown-up examples. The explorer stays the same size in every diagram. Animal stickers are enlarged so you can tap them.",
       "hint": "Compare the size beside the explorer, then find animals in that group.",
       "level": "starter",
-      "source": "v304-curated-journal-bands"
+      "source": "v304-curated-journal-bands",
+      "cueLabel": "Medium animals"
     },
     {
       "id": "size-big",
@@ -1059,7 +1087,8 @@
       "explain": "These are our big grown-up examples. The explorer stays the same size in every diagram. Animal stickers are enlarged so you can tap them.",
       "hint": "Compare the size beside the explorer, then find animals in that group.",
       "level": "starter",
-      "source": "v304-curated-journal-bands"
+      "source": "v304-curated-journal-bands",
+      "cueLabel": "Big animals"
     },
     {
       "id": "size-huge",
@@ -1087,7 +1116,8 @@
       "explain": "These are our huge grown-up examples. The explorer stays the same size in every diagram. Animal stickers are enlarged so you can tap them.",
       "hint": "Compare the size beside the explorer, then find animals in that group.",
       "level": "starter",
-      "source": "v304-curated-journal-bands"
+      "source": "v304-curated-journal-bands",
+      "cueLabel": "Huge animals"
     },
     {
       "id": "coast-habitat",
@@ -1112,7 +1142,8 @@
       ],
       "explain": "Gulls, pelicans, and shore crabs find food near the coast. Observe shore animals with a grown-up.",
       "hint": "Look for animals that live by the salty sea.",
-      "source": "v304-new-coastal"
+      "source": "v304-new-coastal",
+      "cueLabel": "Coasts and shores"
     }
   ],
   "sizeNotes": "Journal bands are broad teaching examples, not a ranking or exact adult measurements. Generic or variable cards are excluded from scored size rounds. Child reference artwork is schematic, not a life-size ruler.",

@@ -1,10 +1,10 @@
 # One deployment method at a time
 
-Recommended: save the ZIP and the separately supplied deploy-little-explorer-v3.04.sh
+Recommended: save the ZIP and the separately supplied deploy-little-explorer-v3.05.sh
 inside your existing little-explorer-animal-quest clone. Keep the ZIP compressed.
 
 ```bash
-bash deploy-little-explorer-v3.04.sh little-explorer-v3.04-deploy.zip
+bash deploy-little-explorer-v3.05.sh little-explorer-v3.05-deploy.zip
 ```
 
 No chmod is needed. The script verifies the archive, checks a clean main branch,

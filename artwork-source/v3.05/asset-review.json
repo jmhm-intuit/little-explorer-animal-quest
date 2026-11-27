@@ -1,0 +1,41 @@
+{
+  "source": "a_cute_cartoon_watercolor_watercolor_style_owl_ill.png",
+  "sourceSHA256": "2c28f3c5d0be6982bdc7c1138fa4e16f0f67263bdda0384bd509d1301cf9208e",
+  "processed": "Connected character crop; external alpha noise suppressed; original watercolor retained; padded PNG/WebP derivatives. No redrawing.",
+  "exports": {
+    "assets/animals/Wild/owl.webp": {
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bbox": [
+        153,
+        64,
+        871,
+        960
+      ],
+      "bytes": 179418
+    },
+    "assets/animal-stickers/owl.webp": {
+      "dimensions": [
+        640,
+        640
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bbox": [
+        79,
+        20,
+        560,
+        620
+      ],
+      "bytes": 89246
+    }
+  }
+}

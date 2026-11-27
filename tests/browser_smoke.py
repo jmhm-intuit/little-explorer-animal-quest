@@ -58,7 +58,7 @@ def go(page, route, **params):
 def ready(page, url):
     page.goto(url, wait_until='networkidle')
     expect(page.locator('.v3-topbar')).to_be_visible()
-    page.wait_for_function('Array.isArray(animals) && animals.length === 49 && db instanceof IDBDatabase')
+    page.wait_for_function('Array.isArray(animals) && animals.length === 50 && db instanceof IDBDatabase')
     page.wait_for_function('navigator.serviceWorker.controller !== null', timeout=60000)
 
 def open_parent(page, tab='settings'):
@@ -79,7 +79,7 @@ def run_case(browser, site, base, prefix):
     page.on('response', lambda r: bad.append((r.status,r.url)) if r.status >=400 else None)
     url=base+prefix
     ready(page,url)
-    record(prefix+' loads actual app code, 49 animals and real IndexedDB')
+    record(prefix+' loads actual app code, 50 animals and real IndexedDB')
     manifest=page.evaluate('async () => (await fetch("./manifest.webmanifest")).json()')
     assert manifest['id']=='./' and manifest['start_url']=='./'
     registration=page.evaluate('async () => (await navigator.serviceWorker.ready).scope')
@@ -137,25 +137,23 @@ def run_case(browser, site, base, prefix):
           if(!c)throw Error('No eligible test concept');
           await startLearning('',c.id,false);
         }''')
-        expect(page.locator('[data-v3="answer"]').first).to_be_visible()
-        count=page.locator('[data-v3="answer"]').count()
+        expect(page.locator('.v3-options [data-v3="answer"]').first).to_be_visible()
+        count=page.locator('.v3-options [data-v3="answer"]').count()
         assert count in (4,6),count
         correct=state(page,'learningRound.answers[0]')
-        page.locator('[data-v3="answer"][data-id="'+correct+'"]').click()
-        before=state(page,'JSON.stringify({s:learningRound.selected,a:learningRound.attempts,c:learningRound.conceptId})')
-        page.locator('[data-v3="mode"][data-value="reading"]').click()
-        assert before==state(page,'JSON.stringify({s:learningRound.selected,a:learningRound.attempts,c:learningRound.conceptId})')
-        page.locator('[data-v3="mode"][data-value="picture"]').click()
-        assert before==state(page,'JSON.stringify({s:learningRound.selected,a:learningRound.attempts,c:learningRound.conceptId})')
-        record('Multi-animal board and Picture/Reading toggle preserve selections and attempts', {'choices':count})
+        page.locator('.v3-options [data-v3="answer"][data-id="'+correct+'"]').click()
+        assert page.locator('[data-v3="mode"]').count()==0
+        assert page.locator('.v304-question h1').is_visible()
+        assert page.locator('.v305-picks [data-v3="answer"]').count()==1
+        record('Unified visual-text board shows the selected animal in the tray', {'choices':count})
         page.locator('[data-v3="check-round"]').click()
         expect(page.locator('[data-v3="check-round"]')).to_be_disabled()
         assert state(page,'learningRound.attempts === 1 && learningRound.wrong.length === 0 && !learningRound.final')
-        assert page.locator('[data-v3="answer"].missed').count()==0
+        assert page.locator('.v3-options [data-v3="answer"].missed').count()==0
         expect(page.locator('[data-v3="check-round"]')).to_be_disabled()
         missing=state(page,'learningRound.answers.filter(id=>!learningRound.selected.includes(id))')
         for aid in missing:
-            page.locator('[data-v3="answer"][data-id="'+aid+'"]').click()
+            page.locator('.v3-options [data-v3="answer"][data-id="'+aid+'"]').click()
         page.locator('[data-v3="check-round"]').click()
         expect(page.locator('[data-v3="next-round"]')).to_be_visible()
         assert state(page,'learningRound.final && learningRound.success && learningRound.attempts===2')
@@ -247,7 +245,7 @@ def main():
     report={'checks':CHECKS,'storage':'native IndexedDB; no adapter','browser':'Chromium','physicalDevicesTested':False}
     try:
         with tempfile.TemporaryDirectory(prefix='animal-quest-test-') as tmp:
-            site=Path(tmp)/'site';shutil.copytree(source,site)
+            site=Path(tmp)/'site';shutil.copytree(source,site,ignore=shutil.ignore_patterns('test-results','dist','.git','__pycache__'))
             Handler.site=site
             server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
             thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()

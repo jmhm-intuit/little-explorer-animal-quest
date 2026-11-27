@@ -26,19 +26,16 @@ function v3Icon(name, cls='') {
     download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',
     camera:'<path d="M8 5 10 2h4l2 3h5v16H3V5Z"/><circle cx="12" cy="13" r="4"/>',
     hand:'<path d="M8 12V5a2 2 0 0 1 4 0v6l2-1 2 1 2-1 3 3-2 8H9l-6-7a2 2 0 0 1 3-2l2 2"/>',
+    message:'<path d="M4 3h16v13H9l-5 5V3Z"/><path d="M8 7h8M8 11h5"/>',
+    target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
     copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/>',
     share:'<circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10 7-4M8 14l7 4"/>'
   };
   return `<svg class="v3-svg ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.star}</svg>`;
 }
-function pictureMode() { return appState.preferences?.mode !== 'reading'; }
-function modeSwitch(compact = false) {
-  const picture = pictureMode();
-  return `<div class="v3-mode-switch ${compact ? 'compact-mode' : ''}" role="group" aria-label="Learning presentation mode">
-    <button type="button" data-v3="mode" data-value="picture" class="${picture?'active':''}" aria-pressed="${picture}" aria-label="Picture mode">${v3Asset('mode-picture')}<span>Pictures</span></button>
-    <button type="button" data-v3="mode" data-value="reading" class="${!picture?'active':''}" aria-pressed="${!picture}" aria-label="Reading mode"><b class="aa">Aa</b><span>Reading</span></button>
-  </div>`;
-}
+// v3.05: one visual-first presentation. Legacy preferences remain in backups.
+function pictureMode() { return false; }
+function modeSwitch() { return ''; }
 
 /* v3.04: one board, continuous questions, disjoint examples, no answer leakage. */
 const SIZE_BANDS = ['tiny','small','medium','big','huge'];
@@ -47,7 +44,13 @@ function conceptPool(c) {
   const found=new Set(allAnimals().filter(a=>isUnlocked(a.id)&&a.isBaseline!==false).map(a=>a.id));
   return {positive:c.matches.filter(id=>found.has(id)),negative:c.contrasts.filter(id=>found.has(id)),referenceReady:true};
 }
-function conceptEligible(c) { const p=conceptPool(c);return p.positive.length>0&&p.negative.length>0&&p.positive.length+p.negative.length>=3; }
+function conceptEligible(c) {
+ const p=conceptPool(c);
+ if(!p.positive.length||!p.negative.length||p.positive.length+p.negative.length<3)return false;
+ // A family question must have a meaningful example outside the answer board.
+ if(c.topic==='family'&&!c.matches.some(id=>getAnimal(id)&&(!p.positive.includes(id)||(p.positive.length>1&&p.positive.length+p.negative.length>=4))))return false;
+ return true;
+}
 function eligibleConcepts(topic) { return window.LEARNING_CONTENT.concepts.filter(c=>(!topic||c.topic===topic)&&conceptEligible(c)); }
 function topicInfo(id) { return V3_TOPICS.find(t=>t.id===id)||V3_TOPICS[0]; }
 function randomize(list) { const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a; }
@@ -55,7 +58,7 @@ function miniAnimal(id,cls='') { const a=getAnimal(id);return a?`<span class="v3
 function sizeBandFor(a) { return a?.sizeLearning?.band || ({Tiny:'tiny',Small:'small',Medium:'medium',Large:'big',Huge:'huge'}[a?.size]) || null; }
 function sizeScene(band,active=true,guide='boy') {
  const label=band?band[0].toUpperCase()+band.slice(1):'Varies';
- return `<div class="v304-size-scene ${active?'target':'contrast'} band-${E(band||'medium')}" aria-label="${E(label)} size next to the same explorer; schematic, not an exact measurement"><div class="v304-size-ground"><img src="./assets/v304/characters/explorer-${guide==='girl'?'girl':'boy'}.webp" alt="Same explorer reference"><span class="v304-size-shape" aria-hidden="true"></span>${band==='tiny'?'<span class="v304-tiny-lens" aria-hidden="true"><i></i></span>':''}</div><strong>${E(label)}</strong>${active?'<span class="v304-target-pointer" aria-hidden="true">&#9660;</span>':''}</div>`;
+ return `<div class="v304-size-scene ${active?'target':'contrast'} band-${E(band||'medium')}" aria-label="${E(label)}: ${active?'target size':'comparison size'}, beside the same explorer. Illustrated groups, not exact measurements."><span class="v305-size-role">${active?v3Icon('target')+' Find this size':'Compare'}</span><div class="v304-size-ground"><img src="./assets/v304/characters/explorer-${guide==='girl'?'girl':'boy'}.webp" alt="Same explorer reference"><span class="v304-size-shape" aria-hidden="true"></span><span class="v305-size-extent" aria-hidden="true"></span>${band==='tiny'?'<svg class="v305-magnify-line" viewBox="0 0 150 100" aria-hidden="true"><path d="M64 96 L102 60"/></svg><span class="v304-tiny-lens" aria-label="Enlarged view of the tiny shape"><i></i></span>':''}</div><strong>${E(label)}</strong></div>`;
 }
 function sizeCardMarkup(a) {
  const band=sizeBandFor(a);
@@ -65,7 +68,7 @@ function topicVisual(t) { return `<div class="v3-topic-art">${v3Asset(t.icon)}</
 function renderLearningHub() {
  if(routeParams.tab==='badges')return shell(`<section class="v3-page-head"><h1>Explorer badges</h1><button class="btn" data-route="explorerClub">${v3Icon('back')} Play</button></section><div class="badge-album badge-album-v203">${earnedBadges().map(badgeCard).join('')}</div>`);
  const available=eligibleConcepts();
- shell(`<section class="v304-play-home"><header class="v3-page-head"><div><p class="eyebrow">Explorer club</p><h1>Find the connection.</h1></div>${modeSwitch()}</header><button class="v304-start-play" data-v3="start" aria-label="Play mixed learning questions">${v3Asset('activity-multi-select')}<span>${v3Icon('arrow')} Play</span></button>${!available.length?'<p>Discover three or more animals with different characteristics to start a game. No animals are unlocked by playing.</p>':''}<div class="v3-section-title"><h2>Or choose an adventure</h2><button class="v3-text-button" data-route="explorerClub" data-tab="badges">${v3Icon('star')} Badges</button></div><div class="v3-topic-grid">${V3_TOPICS.map(t=>`<button class="v3-topic-tile tone-${t.color}" data-v3="start" data-topic="${t.id}" aria-label="Play ${E(t.title)}">${topicVisual(t)}<strong>${E(t.short)}</strong>${v3Icon('arrow')}</button>`).join('')}</div>${learningRound&&!learningRound.final?'<button class="btn green" data-route="learning">Continue current question</button>':''}<p class="v3-footnote">Picture and Reading modes use the same questions. Examples may show unseen animals without unlocking their cards. No timers or streaks.</p></section>`);
+ shell(`<section class="v304-play-home"><header class="v3-page-head"><div><p class="eyebrow">Explorer club</p><h1>Find the connection.</h1></div>${modeSwitch()}</header><button class="v304-start-play" data-v3="start" aria-label="Play mixed learning questions">${v3Asset('activity-multi-select')}<span>${v3Icon('arrow')} Play</span></button>${!available.length?'<p>Discover three or more animals with different characteristics to start a game. No animals are unlocked by playing.</p>':''}<div class="v3-section-title"><h2>Or choose an adventure</h2><button class="v3-text-button" data-route="explorerClub" data-tab="badges">${v3Icon('star')} Badges</button></div><div class="v3-topic-grid">${V3_TOPICS.map(t=>`<button class="v3-topic-tile tone-${t.color}" data-v3="start" data-topic="${t.id}" aria-label="Play ${E(t.title)}">${topicVisual(t)}<strong>${E(t.short)}</strong>${v3Icon('arrow')}</button>`).join('')}</div>${learningRound&&!learningRound.final?'<button class="btn green" data-route="learning">Continue current question</button>':''}<p class="v3-footnote">Pictures and short questions work together. Examples may show unseen animals without unlocking their cards. No timers or streaks.</p></section>`);
 }
 function showConceptRequirements(c) {
  const proposed=(c?[...c.matches,...c.contrasts]:['cat','rabbit','pigeon','ant']).filter(id=>!isUnlocked(id)).slice(0,4);
@@ -83,50 +86,77 @@ async function startLearning(topic='',id='',guided=false) {
  }
  if(!c||c.retired||!conceptEligible(c))return showConceptRequirements(c);
  const p=conceptPool(c);
- // Prefer an undiscovered catalog example. Otherwise reserve a discovered example
- // only when three answer choices still remain. Never put it in the answer board.
- const reserve=c.matches.find(id=>getAnimal(id)&&!p.positive.includes(id)) || (p.positive.length>1&&p.positive.length+p.negative.length>3?randomize(p.positive)[0]:null);
- const positive=p.positive.filter(id=>id!==reserve),total=positive.length+p.negative.length;
+ // Reserve meaningful catalog examples BEFORE constructing the board. Family cues
+ // prefer two relatives and never repeat any answer-board animal (even a distractor).
+ const reserve=[];
+ const desired=c.topic==='family'?2:1;
+ const candidates=[...randomize(c.matches.filter(id=>getAnimal(id)&&!p.positive.includes(id))),...randomize(p.positive)];
+ for(const id of candidates){
+   if(reserve.length>=desired)break;
+   const remaining=p.positive.filter(x=>!reserve.includes(x)&&x!==id);
+   if(!p.positive.includes(id)||(remaining.length>=1&&remaining.length+p.negative.length>=3))reserve.push(id);
+ }
+ const positive=p.positive.filter(id=>!reserve.includes(id)),total=positive.length+p.negative.length;
  const maxChoices=innerHeight<735||innerWidth<360?4:6;
  const count=Math.min(maxChoices,total>=6?6:total>=4?4:3);
  let n=Math.min(positive.length,count===6?3:2);n=Math.max(n,count-p.negative.length);n=Math.min(n,count-1);
  const answers=randomize(positive).slice(0,n),options=randomize([...answers,...randomize(p.negative).slice(0,count-n)]);
- const examples=[reserve,...randomize(c.matches)].filter((id,i,arr)=>id&&arr.indexOf(id)===i&&!options.includes(id)&&getAnimal(id)).slice(0,2);
+ const examples=[...reserve,...randomize(c.matches)].filter((id,i,arr)=>id&&arr.indexOf(id)===i&&!options.includes(id)&&getAnimal(id)).slice(0,2);
  const intro=guided||!(appState.learning.concepts[c.id]?.exposures>0);
- learningRound={id:uid('round'),conceptId:c.id,topic:c.topic,topicFilter:topic,guide:learningSession.completed%2?'girl':'boy',options,answers,exampleIds:examples,selected:[],secured:[],wrong:[],attempts:0,revision:0,lastCheckedRevision:-1,phase:'play',final:false,success:false,needsRetry:false,usedHint:false,hadDemonstration:intro,showHint:intro,recorded:false,startedAt:new Date().toISOString()};
+ learningRound={id:uid('round'),conceptId:c.id,topic:c.topic,topicFilter:topic,guide:learningSession.completed%2?'girl':'boy',options,answers,exampleIds:examples,selected:[],secured:[],wrong:[],attempts:0,revision:0,lastCheckedRevision:-1,phase:'play',final:false,success:false,needsRetry:false,usedHint:false,hadDemonstration:intro||c.topic==='family',showHint:false,recorded:false,startedAt:new Date().toISOString()};
  if(intro)await markExposure(c.id);
  setRoute('learning');
 }
 function roundPrompt(c) {
- if(c.topic==='size')return `<div class="v304-size-target">${sizeScene(c.sizeBand,true,learningRound.guide)}${sizeScene(c.compareBand,false,learningRound.guide)}</div>`;
- return `<div class="v304-concept-target">${v3Asset(c.icon)}<span class="v304-target-link" aria-hidden="true">&#8594;</span><div class="v304-target-cards" aria-hidden="true"><span>?</span><span>?</span><span>?</span></div></div>`;
+ const r=learningRound;
+ if(c.topic==='size')return `<div class="v304-size-target">${sizeScene(c.sizeBand,true,r.guide)}${sizeScene(c.compareBand,false,r.guide)}</div>`;
+ if(c.topic==='family'){
+   const broad=c.id.startsWith('group-');
+   return `<div class="v305-family-cue ${broad?'broad-group':''}" aria-label="Examples of ${E(c.title)}; these animals are not on the answer board">
+    ${broad?`<div class="v305-group-feature">${v3Asset(c.icon)}<small>${E(c.cueLabel||'Look closely')}</small></div>`:''}
+    <div class="v305-reference-group"><div class="v305-reference-animals">${r.exampleIds.map(id=>miniAnimal(id)).join('')}</div><span class="v305-family-bracket" aria-hidden="true"></span><small>${broad?'Same animal group':'Related kinds of animals'}</small></div>
+    <span class="v305-find-others">${v3Icon('eye')}<small>Find others below</small></span></div>`;
+ }
+ return `<div class="v305-topic-cue"><div class="v305-cue-art">${v3Asset(c.icon)}</div><div class="v305-cue-caption"><strong>${E(c.cueLabel||c.title)}</strong><span>${c.topic==='food'?'Who eats this?':'Who lives here?'}</span></div><span class="v305-cue-direction" aria-hidden="true">${v3Icon('hand')}</span></div>`;
 }
 function lessonExamples(c,final=false) {
  const r=learningRound,ids=final?r.answers:r.exampleIds;
- return `<div class="v304-inline-examples"><span class="v304-example-feature">${v3Asset(c.icon)}</span><span class="v304-target-link" aria-hidden="true">&#8596;</span>${ids.map(id=>miniAnimal(id)).join('')}${!ids.length?`<span class="v304-demonstrate-tap">${v3Icon('hand')}${v3Icon('check')}</span>`:''}<span class="v304-example-note">${final?'These belong':'Examples, not answers'}</span></div>`;
+ return `<div class="v304-inline-examples"><span class="v304-example-feature">${v3Asset(c.icon)}</span><span class="v304-target-link" aria-hidden="true">&#8596;</span>${ids.map(id=>miniAnimal(id)).join('')}${!ids.length?`<span class="v304-demonstrate-tap">${v3Icon('hand')}${v3Icon('check')}</span>`:''}<span class="v304-example-note">${final?'These belong':'Different examples'}</span></div>`;
 }
 function answerSlots(r) {
- const shown=r.final?r.answers:r.secured;
- return `<div class="v3-answer-slots" aria-label="${shown.length} of ${r.answers.length} answer slots filled">${r.answers.map((_,i)=>`<span class="${i<shown.length?'filled':''}">${i<shown.length?imgMarkup(getAnimal(shown[i])):'<i aria-hidden="true">?</i>'}</span>`).join('')}</div>`;
+ const ids=r.final?r.answers:r.selected;
+ const missing=r.attempts&&!r.final?Math.max(0,r.answers.length-r.secured.length-r.selected.filter(id=>!r.secured.includes(id)&&!r.wrong.includes(id)).length):0;
+ const label=r.final?'The matching animals':r.attempts?'Your choices and remaining answers':'Your choices, not checked yet';
+ return `<div class="v3-answer-slots v305-picks" role="group" aria-label="${label}">${ids.map(id=>{
+   const correct=r.final||r.secured.includes(id),wrong=!r.final&&r.wrong.includes(id);
+   const state=correct?'correct':wrong?'incorrect':'picked';
+   const art=imgMarkup(getAnimal(id));
+   const content=`${art}<span class="v305-pick-mark" aria-hidden="true">${correct?v3Icon('check'):wrong?v3Icon('close'):'<i></i>'}</span>`;
+   return !r.final&&!correct?`<button class="v305-pick ${state}" data-v3="answer" data-id="${id}" aria-label="Deselect ${E(getAnimal(id).name)}">${content}</button>`:`<span class="v305-pick ${state}" aria-label="${E(getAnimal(id).name)}, correct">${content}</span>`;
+ }).join('')}${Array.from({length:missing},()=>'<span class="v305-empty-pick" aria-label="Another matching animal is needed">?</span>').join('')}${!ids.length?`<span class="v305-picks-empty">${v3Icon('hand')}<span>Your picks appear here</span></span>`:''}</div>`;
 }
 function renderLearning() {
  if(!learningRound)return setRoute('explorerClub');
  const r=learningRound,c=conceptById(r.conceptId);
  if(!c||r.options.some(id=>!isUnlocked(id))){learningRound=null;return setRoute('explorerClub');}
  const feedback=r.final?(r.success?'success':'reveal'):r.attempts?'almost':'';
- const status=r.final?(r.success?'You found the connection!':'Look at all the animals that belong.'):r.attempts?(r.wrong.length?'Change the red choices.':'Great find. There are more!'):'Choose all that belong.';
- shell(`<section class="v3-playboard v304-board ${pictureMode()?'is-picture':'is-reading'} ${feedback}" aria-label="Learning activity">
- <div class="v3-learning-top"><button class="v3-circle" data-v3="exit-round" aria-label="Pause and choose learning topics">${v3Icon('back')}</button><div class="v3-session-dots" aria-label="${learningSession.completed} questions completed">${Array.from({length:5},(_,i)=>`<i class="${i<(learningSession.completed%5)?'done':''}"></i>`).join('')}</div>${modeSwitch(true)}</div>
- <div class="v304-question" aria-label="${E(c.question)}"><div class="v304-question-copy"><h1>${E(pictureMode()?c.title:c.question)}</h1><button class="v3-circle" data-v3="round-hint" aria-label="Show or hide an example">${v3Icon('eye')}</button></div>${roundPrompt(c)}${r.showHint?lessonExamples(c):''}${!pictureMode()?`<p>${E(r.showHint?c.hint:'Select all matching animals, then press the check.')}</p>`:''}</div>
+ const status=r.final?(r.success?'You found them!':'Here are the matches.'):r.attempts?(r.wrong.length?'Change the red choices.':'Good find. Look for more!'):(r.selected.length?'Your picks. Ready to check?':'Tap all that belong.');
+ const focused=document.activeElement?.closest('[data-v3]');
+ const focusKey=focused?{action:focused.dataset.v3,id:focused.dataset.id}:null;
+ shell(`<section class="v3-playboard v304-board v305-board ${feedback}" aria-label="Learning activity">
+ <div class="v3-learning-top"><button class="v3-circle" data-v3="exit-round" aria-label="Pause and choose learning topics">${v3Icon('back')}</button><div class="v3-session-dots" aria-label="${learningSession.completed} questions completed">${Array.from({length:5},(_,i)=>`<i class="${i<(learningSession.completed%5)?'done':''}"></i>`).join('')}</div><span class="v305-play-label">Learn & Play</span></div>
+ <div class="v304-question" aria-label="${E(c.question)}"><div class="v304-question-copy"><h1 tabindex="-1">${E(c.question)}</h1><button class="v3-circle" data-v3="round-hint" aria-label="See an example and explanation">${v3Icon('eye')}</button></div>${roundPrompt(c)}</div>
  <div class="v3-options count-${r.options.length}" role="group" aria-label="Animal answer choices">${r.options.map(id=>{
   const selected=r.selected.includes(id),correct=r.answers.includes(id),secured=r.secured.includes(id);
   let state=secured?'correct secured':r.wrong.includes(id)&&selected?'incorrect':selected?'selected':'';
   if(r.final)state=correct?(selected?'correct':'missed'):selected?'incorrect':'';
-  const mark=state==='incorrect'?'close':state.includes('correct')||state==='missed'?'check':selected?'check':null;
-  return `<button class="v3-answer ${state}" data-v3="answer" data-id="${id}" aria-pressed="${selected}" aria-label="${E(getAnimal(id).name)}${secured?', correct':state==='incorrect'?', choose again':''}" ${r.final||secured?'disabled':''}>${imgMarkup(getAnimal(id))}<strong>${E(getAnimal(id).name)}</strong><span class="v3-answer-marker">${mark?v3Icon(mark):''}</span></button>`;
+  const mark=state==='incorrect'?'close':state.includes('correct')||state==='missed'?'check':null;
+  const verbal=secured?'correct':state==='incorrect'?'change this choice':state==='missed'?'correct answer revealed':selected?'selected, not checked':'not selected';
+  return `<button type="button" class="v3-answer ${state}" data-v3="answer" data-id="${id}" aria-pressed="${selected}" aria-label="${E(getAnimal(id).name)}, ${verbal}" ${r.final||secured?'disabled':''}><span class="v305-animal-window">${imgMarkup(getAnimal(id))}</span><span class="v305-selection-strip"><strong>${E(getAnimal(id).name)}</strong><span class="v3-answer-marker">${mark?v3Icon(mark):selected?'<i class="v305-selected-dot"></i>':''}</span></span></button>`;
  }).join('')}</div>
- <div class="v3-round-footer ${feedback}" aria-live="polite"><div class="v3-feedback">${answerSlots(r)}<span class="v304-feedback-symbol" aria-hidden="true">${v3Icon(r.final?(r.success?'star':'eye'):r.attempts?'retry':'hand')}</span><div class="v304-feedback-copy"><strong>${E(status)}</strong>${!pictureMode()?`<small>${E(r.final?c.explain:r.attempts?'Keep the green answers. Tap to change or add another.':'You have two tries.')}</small>`:''}</div></div><div class="v3-board-actions">${r.final?`<button class="v3-circle" data-v3="explain" aria-label="Look at the connection">${v3Icon('eye')}</button><button class="v3-check-button next" data-v3="next-round" aria-label="Next question">${v3Icon('arrow')}<span>Next</span></button>`:`<div class="v3-tries" aria-label="${2-r.attempts} tries remaining"><i class="${r.attempts<1?'available':''}"></i><i class="${r.attempts<2?'available':''}"></i></div><button class="v3-check-button" data-v3="check-round" aria-label="Check selected animals" ${!r.selected.length||r.revision===r.lastCheckedRevision?'disabled':''}>${v3Icon('check')}<span>Check</span></button>`}</div></div>
- ${r.final?`<div class="v304-final-connection">${v3Asset(c.icon)}<span aria-hidden="true">&#8596;</span>${r.answers.map(id=>miniAnimal(id)).join('')}${learningSession.completed%5===0?'<button class="v3-text-button" data-route="home">&#8962; Take a break</button>':''}</div>`:''}</section>`);
+ <div class="v3-round-footer ${feedback}"><div class="v3-feedback"><strong class="v305-feedback-status" role="status" aria-live="polite">${E(status)}</strong>${answerSlots(r)}</div><div class="v3-board-actions">${r.final?`<button class="v3-circle" data-v3="explain" aria-label="Look at the connection">${v3Icon('eye')}</button><button class="v3-check-button next" data-v3="next-round" aria-label="Next question">${v3Icon('arrow')}<span>Next</span></button>`:`<div class="v3-tries" aria-label="${2-r.attempts} tries remaining"><i class="${r.attempts<1?'available':''}"></i><i class="${r.attempts<2?'available':''}"></i></div><button class="v3-check-button" data-v3="check-round" aria-label="Check selected animals" ${!r.selected.length||r.revision===r.lastCheckedRevision?'disabled':''}>${v3Icon('check')}<span>Check</span></button>`}</div></div>
+ ${r.final?`<div class="v305-explanation"><p>${E(c.explain)}</p>${learningSession.completed%5===0?'<button class="v3-text-button" data-route="home">Take a break</button>':''}</div>`:''}</section>`);
+ if(focusKey){const btn=[...document.querySelectorAll('[data-v3]')].find(el=>el.dataset.v3===focusKey.action&&el.dataset.id===focusKey.id&&!el.disabled);(btn||document.querySelector('[data-v3="next-round"]')||document.querySelector('[data-v3="check-round"]:not(:disabled)')||document.querySelector('.v304-question h1'))?.focus({preventScroll:true});}
 }
 async function checkLearningRound(){
  const r=learningRound;if(!r||r.final||learningBusy||!r.selected.length||r.lastCheckedRevision===r.revision)return;
@@ -147,7 +177,7 @@ async function recordLearningResult(r){
  const independent=r.success&&r.attempts===1&&!r.hadDemonstration&&!r.usedHint;
  const outcome=independent?'independent':r.success?'supported':'reviewed';
  appState.learning.concepts[key]={...old,rounds:(old.rounds||0)+1,independent:(old.independent||0)+(independent?1:0),supported:(old.supported||0)+(outcome==='supported'?1:0),reviewed:(old.reviewed||0)+(outcome==='reviewed'?1:0),lastSeen:now,lastOutcome:outcome};
- appState.learning.history=[...(appState.learning.history||[]),{id:r.id,conceptId:key,at:now,attempts:r.attempts,outcome,optionIds:r.options,exampleIds:r.exampleIds,mode:appState.preferences.mode}].slice(-120);
+ appState.learning.history=[...(appState.learning.history||[]),{id:r.id,conceptId:key,at:now,attempts:r.attempts,outcome,optionIds:r.options,exampleIds:r.exampleIds,mode:'visual-text'}].slice(-120);
  if(r.success)appState.quizWins=(appState.quizWins||0)+1;
  try{await saveState();r.recorded=true;learningSession.completed++;learningSession.concepts.push(key);}catch(e){appState.learning=previous.learning;appState.quizWins=previous.quizWins;r.recorded=false;throw e;}
 }
@@ -164,8 +194,7 @@ document.addEventListener('click',async event=>{
  const b=event.target.closest('[data-v3]');if(!b||b.disabled)return;event.preventDefault();
  const action=b.dataset.v3;
  try{
-  if(action==='mode'){appState.preferences.mode=b.dataset.value;await saveState();renderRoute();return;}
-  if(action==='start'||action==='more-play'){learningSession={completed:0,concepts:[]};return await startLearning(b.dataset.topic||'','',false);}
+    if(action==='start'||action==='more-play'){if(action==='start'&&!b.dataset.topic&&learningRound&&!learningRound.final)return setRoute('learning');learningSession={completed:0,concepts:[]};return await startLearning(b.dataset.topic||'','',false);}
   if(action==='topic')return setRoute('explorerClub',{topic:b.dataset.topic});
   if(action==='concept'){learningSession={completed:0,concepts:[]};return await startLearning('',b.dataset.id,false);}
   if(action==='exit-round')return setRoute('explorerClub');
@@ -175,8 +204,10 @@ document.addEventListener('click',async event=>{
   }
   if(action==='check-round')return await checkLearningRound();
   if(action==='round-hint'){
-   const r=learningRound;if(!r)return;r.showHint=!r.showHint;
-   if(r.showHint){r.usedHint=true;r.hadDemonstration=true;await markExposure(r.conceptId);}return renderLearning();
+   const r=learningRound;if(!r)return;
+   r.usedHint=true;r.hadDemonstration=true;await markExposure(r.conceptId);
+   const c=conceptById(r.conceptId);
+   openV3Dialog(`<h2>${E(c.title)}</h2>${c.topic==='size'?roundPrompt(c):''}${lessonExamples(c)}<p>${E(c.hint)}</p><p>Tap all animals that belong, then press the check. Examples here are not choices on your board.</p><button class="btn green" data-v3="close-dialog">${v3Icon('back')} Keep playing</button>`,'An example, not the answer');return;
   }
   if(action==='explain'){const c=conceptById(learningRound.conceptId);openV3Dialog(`<h2>${E(c.title)}</h2>${lessonExamples(c,true)}<p>${E(c.explain)}</p><button class="btn green" data-v3="close-dialog">${v3Icon('check')}</button>`,'Why these animals belong');return;}
   if(action==='next-round'){if(learningRound&&!learningRound.recorded)await recordLearningResult(learningRound);return await startLearning(learningRound?.topicFilter||'','',false);}

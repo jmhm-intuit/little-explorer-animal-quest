@@ -47,5 +47,6 @@ window.ANIMAL_STICKERS = {
   "crocodile": "./assets/animal-stickers/crocodile.webp",
   "seagull": "./assets/animal-stickers/seagull.webp",
   "pelican": "./assets/animal-stickers/pelican.webp",
-  "crab": "./assets/animal-stickers/crab.webp"
+  "crab": "./assets/animal-stickers/crab.webp",
+  "owl": "./assets/animal-stickers/owl.webp"
 };
