@@ -31,6 +31,19 @@ def main():
     content = json.loads((PUBLIC / 'data/learning-content.json').read_text())
     assert content == embedded(PUBLIC / 'src/learning-data.js', 'window.LEARNING_CONTENT =')
     assert len(content['concepts']) == 27
+    new_ids = {'seagull','pelican','crab','owl'}
+    animal_map = {a['id']:a for a in animals}
+    assert animal_map['seagull']['size'] == 'Small'
+    assert all(not animal_map[i]['sizeLearning']['eligible'] for i in new_ids | {'duck','chicken'})
+    for c in content['concepts']:
+        if c['topic'] == 'size':
+            for animal_id in c['matches'] + c['contrasts']:
+                assert animal_map[animal_id].get('sizeLearning',{}).get('eligible') is True, (c['id'],animal_id)
+            assert all(animal_map[i]['sizeLearning']['band'] == c['sizeBand'] for i in c['matches'])
+            assert all(animal_map[i]['sizeLearning']['band'] != c['sizeBand'] for i in c['contrasts'])
+    for asset in ['feeding-bowl','mammal-babies-milk','bird-feather-eggs','reptile-scales-egg','food-shellfish']:
+        assert (PUBLIC/'assets/v306'/str(asset+'.webp')).is_file(), asset
+    assert (PUBLIC/'data/content-review-v306.json').is_file()
     ids = {a['id'] for a in animals}
     assert {'seagull','pelican','crab','owl'} <= ids
     for c in content['concepts']:
@@ -89,7 +102,7 @@ def main():
     if node:
         for path in PUBLIC.rglob('*.js'):
             subprocess.run([node, '--check', str(path)], check=True, capture_output=True)
-    print('PASS: 50 stable animals; 100 fact entries; 27 concepts; 48 reviewed assets.')
+    print('PASS: 50 stable animals; 100 fact entries; 27 concepts; 48 retained + 5 new cue/diet assets.')
     print('PASS: %d precached runtime URLs and all entry-point references exist.' % len(cached))
     print('PASS: JavaScript syntax.' if node else 'NOTE: Node.js absent; JavaScript syntax check skipped.')
     print('PASS: relative URLs, manifest identity, version metadata and existing database keys.')

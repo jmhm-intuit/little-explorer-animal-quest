@@ -1,0 +1,62 @@
+{
+  "source": "a_clean_transparent_png_illustration_sheet_with_fo.png",
+  "assets": [
+    {
+      "id": "feeding-bowl",
+      "src": "./assets/v306/feeding-bowl.webp",
+      "width": 632,
+      "height": 381,
+      "bytes": 233270,
+      "alphaBorderTransparent": true,
+      "sourceBox": [
+        25,
+        105,
+        755,
+        515
+      ]
+    },
+    {
+      "id": "mammal-babies-milk",
+      "src": "./assets/v306/mammal-babies-milk.webp",
+      "width": 650,
+      "height": 467,
+      "bytes": 232638,
+      "alphaBorderTransparent": true,
+      "sourceBox": [
+        795,
+        20,
+        1525,
+        510
+      ]
+    },
+    {
+      "id": "bird-feather-eggs",
+      "src": "./assets/v306/bird-feather-eggs.webp",
+      "width": 612,
+      "height": 456,
+      "bytes": 226982,
+      "alphaBorderTransparent": true,
+      "sourceBox": [
+        75,
+        535,
+        735,
+        1015
+      ]
+    },
+    {
+      "id": "reptile-scales-egg",
+      "src": "./assets/v306/reptile-scales-egg.webp",
+      "width": 616,
+      "height": 441,
+      "bytes": 257228,
+      "alphaBorderTransparent": true,
+      "sourceBox": [
+        790,
+        540,
+        1505,
+        1015
+      ]
+    }
+  ],
+  "notes": "True alpha verified. Removed detached tiny speckles; preserved shading inside artwork. Reptile egg is a supporting example, not a universal classifier."
+}

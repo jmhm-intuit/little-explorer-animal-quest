@@ -1,0 +1,120 @@
+/* v3.06: one size picture; clear food/group relationships; expected-answer spaces.
+   These cues are schematic, not measured animal silhouettes. */
+.v306-size-overview{margin:2px 0 3px;padding:0;width:100%;}
+.v306-size-landscape{--size-ground-height:104px;position:relative;display:grid;grid-template-columns:.82fr repeat(5,1fr);gap:3px;align-items:end;width:100%;max-width:680px;margin:auto;}
+.v306-size-landscape:after{content:"";position:absolute;left:3%;right:3%;bottom:25px;height:2px;background:#9b9678;pointer-events:none;}
+.v306-size-cell,.v306-person-reference{position:relative;min-width:0;padding:1px 3px 3px;border:2px solid transparent;border-radius:12px;text-align:center;}
+.v306-size-cell{background:#eeeee4;color:#5b6352;}
+.v306-size-cell.is-target{background:#fff0b4;border-color:#b58a28;box-shadow:0 2px 0 #c6ac67;color:#46360e;}
+.v306-size-column{height:var(--size-ground-height);position:relative;display:flex;align-items:flex-end;justify-content:center;}
+.v306-person-reference img{height:85px;width:100%;object-fit:contain;object-position:bottom;}
+.v306-person-reference small,.v306-size-cell strong{display:block;white-space:nowrap;height:22px;line-height:22px;font-size:12px;}
+.v306-person-reference small{font-size:10px;color:#667058;}
+.v306-size-pointer{position:absolute;top:1px;right:3px;font-size:16px;line-height:17px;color:#745211;z-index:2;}
+.v306-size-block{display:block;position:relative;z-index:1;border:1px solid #a57e3c;border-radius:7px;background:linear-gradient(128deg,#f9da91,#c59b51);box-shadow:inset 2px 2px 3px #fff2ce8f,inset -1px -1px 2px #92682c44;}
+.v306-size-cell:not(.is-target) .v306-size-block{background:linear-gradient(128deg,#dfd4b3,#c4b89b);border-color:#afa386;box-shadow:inset 1px 1px 2px #fff7de8a;}
+.v306-size-cell.band-tiny .v306-size-block{width:5px;height:4px;border-radius:2px;}
+.v306-size-cell.band-small .v306-size-block{width:27%;height:18%;border-radius:4px;}
+.v306-size-cell.band-medium .v306-size-block{width:45%;height:39%;}
+.v306-size-cell.band-big .v306-size-block{width:66%;height:66%;}
+.v306-size-cell.band-huge .v306-size-block{width:86%;height:92%;}
+.v306-tiny-inset{position:absolute;top:34px;left:calc(50% - 17px);width:34px;height:34px;border:3px solid #608e98;border-radius:50%;background:#e4f2f1;display:grid;place-items:center;z-index:1;}
+.v306-tiny-inset i{height:9px;width:11px;background:#c49b56;border-radius:3px;}
+.v306-tiny-link{position:absolute;bottom:6px;left:50%;height:calc(var(--size-ground-height) - 72px);border-left:2px dotted #608e98;}
+.v306-data-note{margin-top:12px;padding:10px 12px;border:1px solid #d8dac7;background:#f5f3e6;border-radius:12px;font-size:13px;}
+.v306-data-note summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-weight:700;}.v306-data-note p{font-size:13px;line-height:1.5;}
+/* Reusable bowl + specific food. The flower/nectar cue remains a drink. */
+.v306-feeding-cue{position:relative;display:block;flex:0 0 140px;width:140px;height:110px;}
+.v306-feeding-cue .v306-bowl{position:absolute;left:0;bottom:0;width:100%;height:78%;object-fit:contain;}
+.v306-food-in-bowl{position:absolute;z-index:1;left:20%;right:20%;top:0;bottom:42%;display:grid;place-items:center;}
+.v306-food-in-bowl>.v3-art{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1px 0 #fff9e7);}
+.v306-nectar-cue{display:grid;place-items:center;flex:0 0 124px;width:124px;height:106px;}
+.v306-nectar-cue img{height:100%;width:100%;object-fit:contain;}
+.v306-food-question{gap:18px;}
+.v306-food-tokens>div{min-width:105px;align-items:center;}.v306-food-tokens .v306-feeding-cue{flex-basis:auto;width:120px;height:104px;}.v306-food-tokens .v306-nectar-cue{flex-basis:auto;width:115px;height:104px;}
+.v306-food-tokens .v306-feeding-cue img.v306-bowl{width:100%;height:78%;}.v306-food-tokens .v306-food-in-bowl img{width:100%;height:100%;}
+.v306-broad-group{gap:14px;}
+.v306-group-clue{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 130px;gap:3px;width:130px;max-width:45%;text-align:center;}
+.v306-group-clue>.v3-art{width:124px;height:80px;object-fit:contain;}
+.v306-group-clue>strong{font-size:12px;line-height:1.15;color:#466147;max-width:135px;}
+.v306-broad-group .v305-find-others{width:43px;}.v306-broad-group .v305-find-others small{font-size:10px;}.v306-broad-group .v305-find-others svg{width:25px;height:25px;}
+.v306-broad-group .v305-reference-animals{gap:8px;}.v306-broad-group .v305-reference-animals img{height:65px;width:62px;}
+.v306-broad-group .v305-reference-group>small{font-size:10px;}
+.v3-dialog .v306-help-examples{flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;}
+.v3-dialog .v306-help-examples .v304-example-feature{display:block;}.v3-dialog .v306-help-examples .v306-group-clue{max-width:none;width:150px;}.v3-dialog .v306-help-examples .v306-group-clue img{width:140px;height:95px;}
+.v3-dialog .v306-help-examples .v306-feeding-cue .v306-bowl{width:100%;height:78%;}.v3-dialog .v306-help-examples .v306-food-in-bowl img{width:100%;height:100%;}
+/* Count guidance is public from the start, correctness is not. */
+.v306-answer-guide{min-width:0;max-width:100%;}
+.v306-board .v306-slots{display:flex;flex-wrap:wrap;gap:5px;min-height:43px;}
+.v306-board .v306-slots>.v305-empty-pick,.v306-board .v306-slots>.v305-pick{flex:0 0 40px;width:40px;height:43px;border-radius:12px;}
+.v306-board .v306-slots>.v305-empty-pick{border:2px dashed #9a8c60;background:#fffbee;color:#8b7943;font-size:22px;}
+.v306-board .v306-slots>.v305-pick.extra{outline:2px solid #be8b27;outline-offset:1px;}
+.v306-overflow{display:block;color:#79521c;font-size:11px;line-height:1.2;margin:5px 0 0;font-weight:700;}
+.v306-board .v3-round-footer{min-height:96px;}.v306-board .v305-feedback-status{font-size:13px;}
+.v306-board .v3-tries{align-self:center;}
+.v306-board.choices-3 .v3-options{flex:0 1 auto;min-height:200px;height:clamp(200px,43dvh,345px);}
+.v306-board.choices-3 .v3-round-footer{margin-top:auto;}
+.v306-board .v304-question-copy>.v3-circle{width:44px;height:44px;}
+@media(max-width:600px){
+ .v306-board .v304-question h1{font-size:16px!important;line-height:1.2!important;}
+ .v306-board .v304-question{padding:5px 8px;}
+ .v306-board .v306-size-landscape{--size-ground-height:94px;gap:2px;}
+ .v306-board .v306-person-reference img{height:77px;}
+ .v306-board .v306-size-cell,.v306-board .v306-person-reference{padding-left:1px;padding-right:1px;}
+ .v306-board .v306-size-cell strong{font-size:11px;}.v306-board .v306-person-reference small{font-size:8px;}
+ .v306-board .v306-size-pointer{font-size:13px;right:2px;}
+ .v306-board .v306-tiny-inset{width:27px;height:27px;left:calc(50% - 13.5px);top:30px;border-width:2px;}
+ .v306-board .v306-tiny-link{height:calc(var(--size-ground-height) - 62px);}
+ .v306-board .v306-food-question{gap:13px;min-height:104px;}
+ .v306-board .v306-feeding-cue{flex-basis:124px;width:124px;height:104px;}
+ .v306-board .v305-cue-caption strong{font-size:17px;}
+ .v306-board .v305-cue-caption span{font-size:12px;}
+ .v306-board .v305-cue-direction{display:none;}
+ .v306-board .v306-broad-group{height:112px;gap:8px;}
+ .v306-board .v306-group-clue{flex-basis:112px;width:112px;}
+ .v306-board .v306-group-clue>.v3-art{width:108px;height:76px;}
+ .v306-board .v306-group-clue>strong{font-size:11px;}
+ .v306-board .v306-broad-group .v305-reference-animals img{height:61px;width:56px;}
+ .v306-board .v306-broad-group .v305-reference-animals small{font-size:10px;}
+ .v306-board .v3-round-footer{min-height:94px;padding:8px 10px;}
+ .v306-board .v306-slots>.v305-empty-pick,.v306-board .v306-slots>.v305-pick{flex-basis:38px;width:38px;height:41px;}
+ .v306-board .v306-overflow{font-size:10px;}
+}
+@media(max-height:730px) and (orientation:portrait){
+ .v306-board .v3-learning-top{min-height:40px;}
+ .v306-board .v306-size-landscape{--size-ground-height:78px;}
+ .v306-board .v306-person-reference img{height:63px;}
+ .v306-board .v306-tiny-inset{top:21px;}
+ .v306-board .v306-tiny-link{height:calc(var(--size-ground-height) - 54px);}
+ .v306-board .v306-broad-group{height:94px;}
+ .v306-board .v306-group-clue>.v3-art{height:60px;}
+ .v306-board .v306-food-question{min-height:88px;}
+ .v306-board .v306-feeding-cue{height:85px;flex-basis:107px;width:107px;}
+ .v306-board .v3-options{min-height:174px;}
+ .v306-board .v3-round-footer{min-height:84px;}
+ .v306-board .v305-explanation p{font-size:11px;}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .v306-board .v306-size-landscape{--size-ground-height:70px;max-width:500px;}
+ .v306-board .v306-person-reference img{height:57px;}
+ .v306-board .v306-tiny-inset{top:16px;width:25px;height:25px;left:calc(50% - 12.5px);}
+ .v306-board .v306-tiny-link{height:23px;}
+ .v306-board .v306-group-clue{flex-basis:120px;}
+ .v306-board .v306-group-clue>.v3-art{height:65px;}
+ .v306-board .v306-broad-group{height:90px;}
+ .v306-board .v306-food-question{min-height:86px;}
+ .v306-board .v306-feeding-cue{height:83px;flex-basis:115px;width:115px;}
+ .v306-board .v3-round-footer{min-height:80px;}
+ .v306-board.choices-3 .v3-options{height:auto;min-height:0;flex:1;}
+ .v306-board .v305-picks{flex-wrap:wrap;}
+ .v306-board .v3-feedback{gap:8px;}
+ .v306-board .v306-slots>.v305-empty-pick,.v306-board .v306-slots>.v305-pick{flex-basis:35px;width:35px;height:36px;}
+}
+@media(prefers-reduced-motion:reduce){.v306-board *{animation:none!important;transition:none!important;}}
+/* Long names must never push the selection marker outside its card. */
+.v306-board .v305-selection-strip>strong{flex:1;min-width:0;overflow-wrap:anywhere;}
+@media(max-width:600px){
+ .v306-board .v305-selection-strip{padding:5px 6px;gap:4px;}
+ .v306-board .v305-selection-strip>strong{font-size:11px;}
+ .v306-board .v3-answer-marker{flex:0 0 26px;width:26px;height:26px;}
+}

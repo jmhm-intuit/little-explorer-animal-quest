@@ -1,5 +1,5 @@
 window.LEARNING_CONTENT = {
-  "version": "3.05",
+  "version": "3.06",
   "note": "Baseline animal IDs are unchanged. Curated closed contrast lists avoid treating unknown/custom facts as false. Habitat activities teach representative examples, not exclusive homes.",
   "concepts": [
     {
@@ -32,7 +32,7 @@ window.LEARNING_CONTENT = {
         "polar-bear"
       ],
       "explain": "These animals eat grass or hay. Some eat other plants too. This is a diet lesson, not an invitation to feed animals.",
-      "hint": "Look at the grass and hay. Which animals graze or eat hay?",
+      "hint": "The picture is in a food bowl: find animals that EAT it, not animals that look like it.",
       "level": "starter",
       "source": "v203",
       "cueLabel": "Grass and hay"
@@ -64,7 +64,7 @@ window.LEARNING_CONTENT = {
         "polar-bear"
       ],
       "explain": "Seeds and grains are plant foods. Different animal groups can share a food without being close relatives.",
-      "hint": "Remember the seed pictures beside the examples.",
+      "hint": "The picture is in a food bowl: find animals that EAT it, not animals that look like it.",
       "level": "starter",
       "source": "v203",
       "cueLabel": "Seeds and grains"
@@ -95,7 +95,7 @@ window.LEARNING_CONTENT = {
         "zebra"
       ],
       "explain": "Some birds, reptiles, frogs, and little creatures eat insects. Not all animals eat the same things.",
-      "hint": "Think of the insect beside the animals we just explored.",
+      "hint": "The picture is in a food bowl: find animals that EAT it, not animals that look like it.",
       "level": "starter",
       "source": "v203",
       "cueLabel": "Insects"
@@ -127,7 +127,7 @@ window.LEARNING_CONTENT = {
         "penguin"
       ],
       "explain": "Nectar is a sweet liquid in flowers. A bee, a butterfly, and a hummingbird can share this food.",
-      "hint": "The drop in the flower is nectar.",
+      "hint": "Nectar is a liquid in flowers. Which animals drink it?",
       "level": "starter",
       "source": "v203",
       "cueLabel": "Flower nectar"
@@ -161,10 +161,14 @@ window.LEARNING_CONTENT = {
         "butterfly"
       ],
       "explain": "These animals can eat fish. An animal can have more than one kind of food.",
-      "hint": "Look at the fish picture and remember the examples.",
+      "hint": "The picture is in a food bowl: find animals that EAT it, not animals that look like it.",
       "level": "starter",
       "source": "v203",
-      "cueLabel": "Fish"
+      "cueLabel": "Fish",
+      "sources": [
+        "https://www.allaboutbirds.org/guide/Western_Gull/lifehistory",
+        "https://www.allaboutbirds.org/guide/Brown_Pelican/lifehistory"
+      ]
     },
     {
       "id": "fruit-food",
@@ -191,7 +195,7 @@ window.LEARNING_CONTENT = {
         "polar-bear"
       ],
       "explain": "Fruit can be food for different kinds of animals. Some of these animals also eat other foods.",
-      "hint": "Match the fruit to the animals you learned about.",
+      "hint": "The picture is in a food bowl: find animals that EAT it, not animals that look like it.",
       "level": "starter",
       "source": "v203",
       "cueLabel": "Fruit"
@@ -218,7 +222,7 @@ window.LEARNING_CONTENT = {
         "spider"
       ],
       "explain": "Bamboo is a plant. Giant pandas spend much of their feeding time eating bamboo.",
-      "hint": "Look for the animal from our bamboo example.",
+      "hint": "The picture is in a food bowl: find animals that EAT it, not animals that look like it.",
       "level": "starter",
       "source": "v203",
       "cueLabel": "Bamboo"
@@ -381,7 +385,11 @@ window.LEARNING_CONTENT = {
         "polar-bear",
         "panda-bear",
         "zebra",
-        "crocodile"
+        "crocodile",
+        "seagull",
+        "pelican",
+        "crab",
+        "owl"
       ],
       "explain": "Cats, lions, and tigers belong to the cat family. Relatives can have different sizes and markings.",
       "hint": "Look at the example relatives. Similar colors alone do not make a family.",
@@ -443,7 +451,11 @@ window.LEARNING_CONTENT = {
         "tiger",
         "panda-bear",
         "zebra",
-        "crocodile"
+        "crocodile",
+        "seagull",
+        "pelican",
+        "crab",
+        "owl"
       ],
       "explain": "Dogs and coyotes belong to the dog family. Being related does not make a wild animal a pet.",
       "hint": "Look at the example relatives. Similar colors alone do not make a family.",
@@ -505,7 +517,11 @@ window.LEARNING_CONTENT = {
         "polar-bear",
         "tiger",
         "panda-bear",
-        "crocodile"
+        "crocodile",
+        "seagull",
+        "pelican",
+        "crab",
+        "owl"
       ],
       "explain": "Horses, donkeys, and zebras belong to the horse family. Stripes are not needed to be in this family.",
       "hint": "Look at the example relatives. Similar colors alone do not make a family.",
@@ -567,7 +583,11 @@ window.LEARNING_CONTENT = {
         "tiger",
         "panda-bear",
         "zebra",
-        "crocodile"
+        "crocodile",
+        "seagull",
+        "pelican",
+        "crab",
+        "owl"
       ],
       "explain": "Our pet rabbit and wild rabbit cards represent related rabbit kinds. Rabbits are not rodents.",
       "hint": "Look at the example relatives. Similar colors alone do not make a family.",
@@ -629,7 +649,11 @@ window.LEARNING_CONTENT = {
         "tiger",
         "panda-bear",
         "zebra",
-        "crocodile"
+        "crocodile",
+        "seagull",
+        "pelican",
+        "crab",
+        "owl"
       ],
       "explain": "Hamsters, guinea pigs, squirrels, and capybaras are rodents. This is a broader group, not one close biological family.",
       "hint": "Look at the example relatives. Similar colors alone do not make a family.",
@@ -691,7 +715,11 @@ window.LEARNING_CONTENT = {
         "monkey",
         "tiger",
         "zebra",
-        "crocodile"
+        "crocodile",
+        "seagull",
+        "pelican",
+        "crab",
+        "owl"
       ],
       "explain": "Giant pandas and polar bears are bears, even though their foods and homes are very different.",
       "hint": "Look at the example relatives. Similar colors alone do not make a family.",
@@ -756,19 +784,24 @@ window.LEARNING_CONTENT = {
         "tiger",
         "panda-bear",
         "zebra",
-        "crocodile"
+        "crocodile",
+        "crab"
       ],
-      "explain": "Birds have feathers and lay eggs. Some birds swim; not every bird can fly.",
-      "hint": "Look closely at the feature and the animal examples.",
+      "explain": "Birds have feathers, and their babies hatch from eggs. Some birds do not fly. Other animal groups can lay eggs too, so an egg alone does not mean bird.",
+      "hint": "Look at the feather AND the eggs. Match the bird group, not every animal that can fly or lay eggs.",
       "level": "starter",
       "source": "groups",
-      "cueLabel": "Feathers"
+      "cueLabel": "Feathers + eggs",
+      "cueAsset": "bird-feather-eggs",
+      "sources": [
+        "https://animals.sandiegozoo.org/animals/birds"
+      ]
     },
     {
       "id": "group-mammals",
       "topic": "family",
       "title": "Mammals",
-      "question": "Which animals are mammals?",
+      "question": "Which animals feed their babies milk?",
       "icon": "feature-fur",
       "matches": [
         "dog",
@@ -819,13 +852,23 @@ window.LEARNING_CONTENT = {
         "crow",
         "penguin",
         "crocodile",
+        "seagull",
+        "pelican",
+        "crab",
         "owl"
       ],
-      "explain": "Mammals have hair or fur at some stage. Mothers make milk for their babies. They can have very different sizes and homes.",
-      "hint": "Look closely at the feature and the animal examples.",
+      "explain": "Mammal mothers make milk for their babies. They also have hair or fur at some stage of life. The bottle is a symbol for milk, not an instruction to bottle-feed wild animals.",
+      "hint": "Look at the baby beside the milk symbol. This question is about milk for babies, not what grown-up animals drink.",
       "level": "starter",
       "source": "groups",
-      "cueLabel": "Hair or fur"
+      "cueLabel": "Babies drink mother's milk",
+      "cueAsset": "mammal-babies-milk",
+      "cueAnimalIds": [
+        "deer"
+      ],
+      "sources": [
+        "https://australian.museum/learn/animals/mammals/"
+      ]
     },
     {
       "id": "group-reptiles",
@@ -882,13 +925,20 @@ window.LEARNING_CONTENT = {
         "tiger",
         "panda-bear",
         "zebra",
+        "seagull",
+        "pelican",
+        "crab",
         "owl"
       ],
-      "explain": "Our turtle, lizard, and crocodile are reptiles. Look at their scaly skin; a turtle also has a shell. Fish have scales too, so scales alone are not the whole rule.",
-      "hint": "Look closely at the feature and the animal examples.",
+      "explain": "Our turtle, lizard, and crocodile are reptiles. Reptiles have scales. Some lay eggs; others give birth to live young. Fish have scales too, so scales alone are not the whole rule.",
+      "hint": "The scaly skin and reptile examples go together. The egg is an extra clue for SOME reptiles, not a rule for all of them.",
       "level": "starter",
       "source": "groups",
-      "cueLabel": "Scales"
+      "cueLabel": "Scaly skin",
+      "helpAsset": "reptile-scales-egg",
+      "sources": [
+        "https://australian.museum/learn/animals/reptiles/"
+      ]
     },
     {
       "id": "group-insects",
@@ -945,6 +995,9 @@ window.LEARNING_CONTENT = {
         "panda-bear",
         "zebra",
         "crocodile",
+        "seagull",
+        "pelican",
+        "crab",
         "owl"
       ],
       "explain": "Adult insects have six legs. Antennae are not legs. Spiders have eight legs and belong to a different group.",
@@ -957,7 +1010,7 @@ window.LEARNING_CONTENT = {
       "id": "size-tiny",
       "topic": "size",
       "title": "Tiny animals",
-      "question": "Which animals belong in the tiny size group?",
+      "question": "Find the tiny animals.",
       "icon": "topic-size",
       "sizeBand": "tiny",
       "compareBand": "small",
@@ -977,21 +1030,20 @@ window.LEARNING_CONTENT = {
         "squirrel",
         "pigeon",
         "parakeet",
-        "hummingbird",
-        "chicken",
-        "duck"
+        "hummingbird"
       ],
-      "explain": "These are our tiny grown-up examples. The explorer stays the same size in every diagram. Animal stickers are enlarged so you can tap them.",
-      "hint": "Compare the size beside the explorer, then find animals in that group.",
+      "explain": "These are our tiny examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+      "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
       "level": "starter",
       "source": "v304-curated-journal-bands",
-      "cueLabel": "Tiny animals"
+      "cueLabel": "Tiny animals",
+      "contentRevision": "v3.06-size-safety"
     },
     {
       "id": "size-small",
       "topic": "size",
       "title": "Small animals",
-      "question": "Which animals belong in the small size group?",
+      "question": "Find the small animals.",
       "icon": "topic-size",
       "sizeBand": "small",
       "compareBand": "tiny",
@@ -1003,9 +1055,7 @@ window.LEARNING_CONTENT = {
         "squirrel",
         "pigeon",
         "parakeet",
-        "hummingbird",
-        "chicken",
-        "duck"
+        "hummingbird"
       ],
       "contrasts": [
         "ant",
@@ -1015,17 +1065,18 @@ window.LEARNING_CONTENT = {
         "cricket",
         "pill-bug"
       ],
-      "explain": "These are our small grown-up examples. The explorer stays the same size in every diagram. Animal stickers are enlarged so you can tap them.",
-      "hint": "Compare the size beside the explorer, then find animals in that group.",
+      "explain": "These are our small examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+      "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
       "level": "starter",
       "source": "v304-curated-journal-bands",
-      "cueLabel": "Small animals"
+      "cueLabel": "Small animals",
+      "contentRevision": "v3.06-size-safety"
     },
     {
       "id": "size-medium",
       "topic": "size",
       "title": "Medium animals",
-      "question": "Which animals belong in the medium size group?",
+      "question": "Find the medium animals.",
       "icon": "topic-size",
       "sizeBand": "medium",
       "compareBand": "small",
@@ -1034,9 +1085,7 @@ window.LEARNING_CONTENT = {
         "sheep",
         "capybara",
         "coyote",
-        "raccoon",
-        "seagull",
-        "pelican"
+        "raccoon"
       ],
       "contrasts": [
         "rabbit",
@@ -1046,21 +1095,20 @@ window.LEARNING_CONTENT = {
         "squirrel",
         "pigeon",
         "parakeet",
-        "hummingbird",
-        "chicken",
-        "duck"
+        "hummingbird"
       ],
-      "explain": "These are our medium grown-up examples. The explorer stays the same size in every diagram. Animal stickers are enlarged so you can tap them.",
-      "hint": "Compare the size beside the explorer, then find animals in that group.",
+      "explain": "These are our medium examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+      "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
       "level": "starter",
       "source": "v304-curated-journal-bands",
-      "cueLabel": "Medium animals"
+      "cueLabel": "Medium animals",
+      "contentRevision": "v3.06-size-safety"
     },
     {
       "id": "size-big",
       "topic": "size",
       "title": "Big animals",
-      "question": "Which animals belong in the big size group?",
+      "question": "Find the big animals.",
       "icon": "topic-size",
       "sizeBand": "big",
       "compareBand": "medium",
@@ -1080,21 +1128,20 @@ window.LEARNING_CONTENT = {
         "sheep",
         "capybara",
         "coyote",
-        "raccoon",
-        "seagull",
-        "pelican"
+        "raccoon"
       ],
-      "explain": "These are our big grown-up examples. The explorer stays the same size in every diagram. Animal stickers are enlarged so you can tap them.",
-      "hint": "Compare the size beside the explorer, then find animals in that group.",
+      "explain": "These are our big examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+      "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
       "level": "starter",
       "source": "v304-curated-journal-bands",
-      "cueLabel": "Big animals"
+      "cueLabel": "Big animals",
+      "contentRevision": "v3.06-size-safety"
     },
     {
       "id": "size-huge",
       "topic": "size",
       "title": "Huge animals",
-      "question": "Which animals belong in the huge size group?",
+      "question": "Find the huge animals.",
       "icon": "topic-size",
       "sizeBand": "huge",
       "compareBand": "big",
@@ -1113,11 +1160,12 @@ window.LEARNING_CONTENT = {
         "zebra",
         "polar-bear"
       ],
-      "explain": "These are our huge grown-up examples. The explorer stays the same size in every diagram. Animal stickers are enlarged so you can tap them.",
-      "hint": "Compare the size beside the explorer, then find animals in that group.",
+      "explain": "These are our huge examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+      "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
       "level": "starter",
       "source": "v304-curated-journal-bands",
-      "cueLabel": "Huge animals"
+      "cueLabel": "Huge animals",
+      "contentRevision": "v3.06-size-safety"
     },
     {
       "id": "coast-habitat",
@@ -1143,10 +1191,15 @@ window.LEARNING_CONTENT = {
       "explain": "Gulls, pelicans, and shore crabs find food near the coast. Observe shore animals with a grown-up.",
       "hint": "Look for animals that live by the salty sea.",
       "source": "v304-new-coastal",
-      "cueLabel": "Coasts and shores"
+      "cueLabel": "Coasts and shores",
+      "sources": [
+        "https://www.allaboutbirds.org/guide/Western_Gull/lifehistory",
+        "https://www.allaboutbirds.org/guide/Brown_Pelican/lifehistory",
+        "https://cdfwmarine.wordpress.com/2015/11/18/creature-feature-red-rock-crab/"
+      ]
     }
   ],
-  "sizeNotes": "Journal bands are broad teaching examples, not a ranking or exact adult measurements. Generic or variable cards are excluded from scored size rounds. Child reference artwork is schematic, not a life-size ruler.",
+  "sizeNotes": "Broad journal groups are not a scientific classification or a metric ranking. Scored rounds require explicit sizeLearning.eligible=true for matches AND contrasts. Seagull, Pelican, Crab, Owl, Duck and Chicken are excluded pending precise example/boundary review. One fixed explorer and the full five-band strip show only order, not measured dimensions.",
   "legacyConcepts": [
     {
       "id": "bigger-rabbit",

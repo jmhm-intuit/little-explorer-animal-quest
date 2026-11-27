@@ -1,13 +1,13 @@
 {
   "name": "little-explorer-animal-quest",
-  "version": "3.0.5",
+  "version": "3.0.6",
   "private": true,
   "description": "GitHub-ready offline animal discovery and learning PWA.",
   "scripts": {
     "start": "python3 start-local.py",
     "build": "python3 tools/build_site.py",
     "validate": "python3 tools/validate_release.py --site .",
-    "test:ui": "python3 tests/v305_interactions.py",
+    "test:ui": "python3 tests/v306_interactions.py",
     "test:browser": "python3 tests/browser_smoke.py --site .",
     "test:worker": "node tests/service-worker.test.cjs"
   },

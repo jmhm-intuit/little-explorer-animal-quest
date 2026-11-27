@@ -1,0 +1,267 @@
+{
+  "version": "v3.06",
+  "date": "2026-11-27",
+  "basis": "Actual v3.05 data/animals.json and data/learning-content.json. Private device-created animals were not provided and were not reviewed.",
+  "scope": "Four bundled v3 additions, all 27 concept memberships, and related size safety guards. Not a new fact-check of every original animal.",
+  "sources": {
+    "gull-size": "https://www.allaboutbirds.org/guide/Western_Gull/id",
+    "gull-diet": "https://www.allaboutbirds.org/guide/Western_Gull/lifehistory",
+    "mallard-size": "https://www.allaboutbirds.org/guide/Mallard/id",
+    "pelican-size": "https://www.allaboutbirds.org/guide/Brown_Pelican/id",
+    "pelican-diet": "https://www.allaboutbirds.org/guide/Brown_Pelican/lifehistory",
+    "owl-facts": "https://www.allaboutbirds.org/guide/American_Barn_Owl/lifehistory",
+    "owl-id": "https://www.allaboutbirds.org/guide/American_Barn_Owl/id",
+    "owl-taxonomy": "https://mdc.mo.gov/discover-nature/field-guide/american-barn-owl",
+    "crab-facts": "https://cdfwmarine.wordpress.com/2015/11/18/creature-feature-red-rock-crab/",
+    "crab-varies": "https://wdfw.wa.gov/fishing/basics/crab",
+    "crab-molt": "https://wildlife.ca.gov/Fishing/Ocean/Dungeness-Crab",
+    "mammals": "https://australian.museum/learn/animals/mammals/",
+    "birds": "https://animals.sandiegozoo.org/animals/birds",
+    "reptiles": "https://australian.museum/learn/animals/reptiles/"
+  },
+  "changes": [
+    {
+      "id": "chicken",
+      "changes": {
+        "sizeLearning": {
+          "before": {
+            "band": "small",
+            "eligible": true,
+            "note": "Broad grown-up example for this journal, not an exact measurement."
+          },
+          "after": {
+            "band": null,
+            "eligible": false,
+            "note": "Broad card covering different breeds/species and body sizes. Excluded from size grading until its exact adult example and band boundaries are reviewed; other learning activities remain available."
+          }
+        }
+      }
+    },
+    {
+      "id": "duck",
+      "changes": {
+        "sizeLearning": {
+          "before": {
+            "band": "small",
+            "eligible": true,
+            "note": "Broad grown-up example for this journal, not an exact measurement."
+          },
+          "after": {
+            "band": null,
+            "eligible": false,
+            "note": "Broad card covering different breeds/species and body sizes. Excluded from size grading until its exact adult example and band boundaries are reviewed; other learning activities remain available."
+          }
+        }
+      }
+    },
+    {
+      "id": "seagull",
+      "changes": {
+        "sizeLearning": {
+          "before": {
+            "band": "medium",
+            "eligible": true,
+            "note": "Broad grown-up example for this journal, not an exact measurement."
+          },
+          "after": {
+            "band": null,
+            "eligible": false,
+            "note": "Seagull is a broad name. Western Gull adult bill-to-tail length overlaps that of a Mallard. Small is a broad journal label, not a measured rule. Excluded from all scored size matches AND contrasts."
+          }
+        },
+        "dietNote": {
+          "before": null,
+          "after": "Examples only: Western Gulls have a varied diet. This is not a fish-only diet or permission to feed wildlife."
+        },
+        "size": {
+          "before": "Medium",
+          "after": "Small"
+        },
+        "adultMeasurement": {
+          "before": null,
+          "after": {
+            "example": "Western Gull",
+            "measure": "bill-to-tail length, not standing height or wingspan",
+            "minCm": 56,
+            "maxCm": 66,
+            "source": "https://www.allaboutbirds.org/guide/Western_Gull/id"
+          }
+        },
+        "contentReview": {
+          "before": null,
+          "after": {
+            "version": "v3.06",
+            "reviewedAt": "2026-11-27",
+            "scope": [
+              "example identity",
+              "collection vs habitat",
+              "animal group",
+              "diet wording",
+              "two fact entries",
+              "size-assessment eligibility",
+              "quiz membership"
+            ],
+            "status": "reviewed-with-size-exclusion",
+            "artwork": "Illustrative cartoon, not a species-identification diagram."
+          }
+        },
+        "sources": {
+          "before": [
+            "https://www.allaboutbirds.org/guide/Western_Gull/lifehistory"
+          ],
+          "after": [
+            "https://www.allaboutbirds.org/guide/Western_Gull/id",
+            "https://www.allaboutbirds.org/guide/Western_Gull/lifehistory",
+            "https://www.allaboutbirds.org/guide/Mallard/id"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pelican",
+      "changes": {
+        "sizeLearning": {
+          "before": {
+            "band": "medium",
+            "eligible": true,
+            "note": "Broad grown-up example for this journal, not an exact measurement."
+          },
+          "after": {
+            "band": null,
+            "eligible": false,
+            "note": "The Brown Pelican example has reviewed adult length, but the app bands do not have measured cross-species thresholds. Kept out of scored size questions rather than equating length, standing height, or mass."
+          }
+        },
+        "dietNote": {
+          "before": null,
+          "after": "Fish is the principal illustrated food. The pouch drains water before swallowing; it is not a long-term food-storage bag."
+        },
+        "adultMeasurement": {
+          "before": null,
+          "after": {
+            "example": "Brown Pelican",
+            "measure": "bill-to-tail length, including the long bill; not standing height",
+            "minCm": 100,
+            "maxCm": 137,
+            "source": "https://www.allaboutbirds.org/guide/Brown_Pelican/id"
+          }
+        },
+        "contentReview": {
+          "before": null,
+          "after": {
+            "version": "v3.06",
+            "reviewedAt": "2026-11-27",
+            "scope": [
+              "example identity",
+              "collection vs habitat",
+              "animal group",
+              "diet wording",
+              "two fact entries",
+              "size-assessment eligibility",
+              "quiz membership"
+            ],
+            "status": "reviewed-with-size-exclusion",
+            "artwork": "Illustrative cartoon, not a species-identification diagram."
+          }
+        },
+        "sources": {
+          "before": [
+            "https://www.allaboutbirds.org/guide/Brown_pelican/lifehistory"
+          ],
+          "after": [
+            "https://www.allaboutbirds.org/guide/Brown_Pelican/id",
+            "https://www.allaboutbirds.org/guide/Brown_Pelican/lifehistory"
+          ]
+        }
+      }
+    },
+    {
+      "id": "crab",
+      "changes": {
+        "sizeLearning": {
+          "before": {
+            "band": null,
+            "eligible": false,
+            "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+          },
+          "after": {
+            "band": null,
+            "eligible": false,
+            "note": "Illustrative coastal crab, not a measured species. Shore crabs can be very small and rock crabs larger. Excluded from scored size questions."
+          }
+        },
+        "dietNote": {
+          "before": null,
+          "after": "A general illustrated coastal crab, not an exact species identification. Small sea animals are a rock-crab example; diets and adult sizes differ among crabs."
+        },
+        "contentReview": {
+          "before": null,
+          "after": {
+            "version": "v3.06",
+            "reviewedAt": "2026-11-27",
+            "scope": [
+              "example identity",
+              "collection vs habitat",
+              "animal group",
+              "diet wording",
+              "two fact entries",
+              "size-assessment eligibility",
+              "quiz membership"
+            ],
+            "status": "reviewed-with-size-exclusion",
+            "artwork": "Illustrative cartoon, not a species-identification diagram."
+          }
+        },
+        "sources": {
+          "before": [
+            "https://cdfwmarine.wordpress.com/2015/11/18/creature-feature-red-rock-crab/",
+            "https://wsgcrabteam.uw.edu/protocol-in-focus-is-it-a-molt-or-a-dead-crab/"
+          ],
+          "after": [
+            "https://wdfw.wa.gov/fishing/basics/crab",
+            "https://cdfwmarine.wordpress.com/2015/11/18/creature-feature-red-rock-crab/",
+            "https://wildlife.ca.gov/Fishing/Ocean/Dungeness-Crab"
+          ]
+        }
+      }
+    },
+    {
+      "id": "owl",
+      "changes": {
+        "dietNote": {
+          "before": null,
+          "after": "The American Barn Owl example mainly hunts small mammals. The entry does not claim that every owl has the same diet."
+        },
+        "contentReview": {
+          "before": null,
+          "after": {
+            "version": "v3.06",
+            "reviewedAt": "2026-11-27",
+            "scope": [
+              "example identity",
+              "collection vs habitat",
+              "animal group",
+              "diet wording",
+              "two fact entries",
+              "size-assessment eligibility",
+              "quiz membership"
+            ],
+            "status": "reviewed-with-size-exclusion",
+            "artwork": "Illustrative cartoon, not a species-identification diagram."
+          }
+        },
+        "sources": {
+          "before": [
+            "https://www.allaboutbirds.org/guide/American_Barn_Owl/lifehistory",
+            "https://www.allaboutbirds.org/guide/American_Barn_Owl/id"
+          ],
+          "after": [
+            "https://www.allaboutbirds.org/guide/American_Barn_Owl/lifehistory",
+            "https://www.allaboutbirds.org/guide/American_Barn_Owl/id",
+            "https://mdc.mo.gov/discover-nature/field-guide/american-barn-owl"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -23,7 +23,7 @@ def main():
     except OSError as exc:
         raise SystemExit("Could not start the server: %s\nStop the previous server and try again. Do not change ports casually: saved progress belongs to the old origin." % exc)
     url = "http://localhost:%s" % args.port
-    print("Little Explorer: Animal Quest v3.03\nOpen " + url + "\nKeep this window open. Press Ctrl+C to stop.\nThis server is available only on this computer.", flush=True)
+    print("Little Explorer: Animal Quest v3.06\nOpen " + url + "\nKeep this window open. Press Ctrl+C to stop.\nThis server is available only on this computer.", flush=True)
     if not args.no_browser:
         opener = threading.Timer(0.6, lambda: webbrowser.open(url))
         opener.daemon = True

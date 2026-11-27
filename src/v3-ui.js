@@ -55,11 +55,11 @@ function renderV3Journal(category='All'){
 }
 function foodAsset(food){
   const s=food.toLowerCase();
-  if(/sea animals/.test(s))return 'feature-shell'; if(/fish food/.test(s))return 'food-fish-feed'; if(/bamboo/.test(s))return 'food-bamboo';
+  if(/sea animals|shellfish/.test(s))return 'food-shellfish'; if(/fish food/.test(s))return 'food-fish-feed'; if(/bamboo/.test(s))return 'food-bamboo';
   if(/nectar/.test(s))return 'food-nectar';if(/grass|hay/.test(s))return 'food-grass-hay';
   if(/seed|grain/.test(s))return 'food-seeds-grains';if(/nut/.test(s))return 'food-nuts';
   if(/fruit|berr/.test(s))return 'food-fruit';if(/insect|bug/.test(s))return 'food-insects';
-  if(/fish/.test(s))return 'food-fish';if(/meat|tiny animals/.test(s))return 'food-meat';
+  if(/fish/.test(s))return 'food-fish';if(/small mammals/.test(s))return 'food-small-mammals';if(/meat|tiny animals/.test(s))return 'food-meat';
   if(/soil matter|decay|plant matter/.test(s))return 'food-leaf-litter';
   if(/plant|leav|veget/.test(s))return 'food-plants';return 'topic-food';
 }
@@ -92,7 +92,7 @@ function renderV3Detail(id){
   const food=cardFoods(a),homes=cardHabitats(a);
   let panel='';
   if(unlocked){
-    if(tab==='food')panel=`<h2>What is on the menu?</h2>${visualTokens(food)}<p>These are examples of foods, not the animal's entire diet.</p><small>Observe wild animals. Do not feed them.</small>`;
+    if(tab==='food')panel=`<h2>What is on the menu?</h2>${reviewedFoodTokens(food)}<p>These are examples of foods, not the animal's entire diet.</p><small>Observe wild animals. Do not feed them.</small>${a.dietNote?`<details class="v306-data-note"><summary>Grown-up food note</summary><p>${E(a.dietNote)}</p></details>`:''}`;
     if(tab==='habitat')panel=`<h2>Places to explore</h2>${visualTokens(homes.length?homes:[{label:'Ask a grown-up',icon:'topic-habitat'}])}<p>These places can overlap. A zoo is where we might meet an animal, not its natural habitat.</p>`;
     if(tab==='family')panel=`<h2>${E(group.label)}</h2><div class="v3-relatives-strip">${miniAnimal(id)}<span class="v3-related-connector">${v3Asset('topic-family')}</span>${siblings.length?siblings.map(i=>miniAnimal(i)).join(''):'<span class="v3-relative-missing">?</span>'}</div><p>${group.relation?'Meet related kinds of animals, not just animals with similar colors.':group.label==='Rodents'?'Rodents are a broad group, not a single close family.':'This is a broad animal group, not a close family.'}</p><small>${siblings.length?'Your discovered relatives appear here.':'Discover related animals to see them beside this one.'}</small>`;
     if(tab==='size')panel=sizeCardMarkup(a);

@@ -41,8 +41,10 @@ function modeSwitch() { return ''; }
 const SIZE_BANDS = ['tiny','small','medium','big','huge'];
 function conceptById(id) { return [...window.LEARNING_CONTENT.concepts,...(window.LEARNING_CONTENT.legacyConcepts||[])].find(c=>c.id===id); }
 function conceptPool(c) {
-  const found=new Set(allAnimals().filter(a=>isUnlocked(a.id)&&a.isBaseline!==false).map(a=>a.id));
-  return {positive:c.matches.filter(id=>found.has(id)),negative:c.contrasts.filter(id=>found.has(id)),referenceReady:true};
+ const found=new Set(allAnimals().filter(a=>isUnlocked(a.id)&&a.isBaseline!==false).map(a=>a.id));
+ const cueIds=new Set(c.cueAnimalIds||[]);
+ const allowed=id=>found.has(id)&&!cueIds.has(id)&&(c.topic!=='size'||isSizeAssessmentAnimal(id));
+ return {positive:c.matches.filter(id=>allowed(id)&&(c.topic!=='size'||isSizeAssessmentAnimal(id,c.sizeBand))),negative:c.contrasts.filter(id=>allowed(id)&&(c.topic!=='size'||!isSizeAssessmentAnimal(id,c.sizeBand))),referenceReady:true};
 }
 function conceptEligible(c) {
  const p=conceptPool(c);
@@ -61,8 +63,8 @@ function sizeScene(band,active=true,guide='boy') {
  return `<div class="v304-size-scene ${active?'target':'contrast'} band-${E(band||'medium')}" aria-label="${E(label)}: ${active?'target size':'comparison size'}, beside the same explorer. Illustrated groups, not exact measurements."><span class="v305-size-role">${active?v3Icon('target')+' Find this size':'Compare'}</span><div class="v304-size-ground"><img src="./assets/v304/characters/explorer-${guide==='girl'?'girl':'boy'}.webp" alt="Same explorer reference"><span class="v304-size-shape" aria-hidden="true"></span><span class="v305-size-extent" aria-hidden="true"></span>${band==='tiny'?'<svg class="v305-magnify-line" viewBox="0 0 150 100" aria-hidden="true"><path d="M64 96 L102 60"/></svg><span class="v304-tiny-lens" aria-label="Enlarged view of the tiny shape"><i></i></span>':''}</div><strong>${E(label)}</strong></div>`;
 }
 function sizeCardMarkup(a) {
- const band=sizeBandFor(a);
- return `<h2>Beside an explorer</h2><div class="v304-size-strip">${SIZE_BANDS.map(b=>sizeScene(b,b===band)).join('')}</div><p>${a.sizeLearning?.eligible?'Our '+E(band)+' grown-up examples belong in this broad journal group.':'Grown-up sizes vary. This animal is not used in scored size questions.'}</p><small>The explorer stays the same size. This is a visual guide, not a measured scale. Animal stickers are enlarged for tapping.</small>`;
+ const eligible=a.sizeLearning?.eligible===true,band=eligible?sizeBandFor(a):null,m=a.adultMeasurement;
+ return `<h2>Size at a glance</h2>${sizeOverviewMarkup(band)}<p>${eligible?'Our '+E(band)+' examples belong in this broad journal group.':'Sizes vary. This animal is not graded in size questions.'}</p><small>One fixed explorer shows the order of our groups, not exact animal dimensions. Stickers are enlarged for tapping.</small>${!eligible||m?`<details class="v306-data-note"><summary>Grown-up size note</summary><p>${E(a.sizeLearning?.note||'This broad animal card does not have a reviewed size boundary.')}</p>${m?`<p>${E(m.example)}: ${m.minCm}-${m.maxCm} cm, ${E(m.measure)}. This is not a measurement of your discovery.</p>`:''}<p>Journal label: ${E(a.size)}. It is not a scientific size category.</p></details>`:''}`;
 }
 function topicVisual(t) { return `<div class="v3-topic-art">${v3Asset(t.icon)}</div>`; }
 function renderLearningHub() {
@@ -109,41 +111,45 @@ async function startLearning(topic='',id='',guided=false) {
 }
 function roundPrompt(c) {
  const r=learningRound;
- if(c.topic==='size')return `<div class="v304-size-target">${sizeScene(c.sizeBand,true,r.guide)}${sizeScene(c.compareBand,false,r.guide)}</div>`;
+ if(c.topic==='size')return sizeOverviewMarkup(c.sizeBand,r.guide);
  if(c.topic==='family'){
-   const broad=c.id.startsWith('group-');
-   return `<div class="v305-family-cue ${broad?'broad-group':''}" aria-label="Examples of ${E(c.title)}; these animals are not on the answer board">
-    ${broad?`<div class="v305-group-feature">${v3Asset(c.icon)}<small>${E(c.cueLabel||'Look closely')}</small></div>`:''}
-    <div class="v305-reference-group"><div class="v305-reference-animals">${r.exampleIds.map(id=>miniAnimal(id)).join('')}</div><span class="v305-family-bracket" aria-hidden="true"></span><small>${broad?'Same animal group':'Related kinds of animals'}</small></div>
-    <span class="v305-find-others">${v3Icon('eye')}<small>Find others below</small></span></div>`;
+  const broad=c.id.startsWith('group-');
+  return `<div class="v305-family-cue ${broad?'broad-group v306-broad-group':''}" aria-label="Examples of ${E(c.title)}; these animals are not on the answer board">
+  ${broad?reviewedGroupCue(c):''}
+  <div class="v305-reference-group"><div class="v305-reference-animals">${r.exampleIds.map(id=>miniAnimal(id)).join('')}</div><span class="v305-family-bracket" aria-hidden="true"></span><small>${broad?'Same animal group':'Related kinds of animals'}</small></div>
+  <span class="v305-find-others">${v3Icon('eye')}<small>Find others below</small></span></div>`;
  }
- return `<div class="v305-topic-cue"><div class="v305-cue-art">${v3Asset(c.icon)}</div><div class="v305-cue-caption"><strong>${E(c.cueLabel||c.title)}</strong><span>${c.topic==='food'?'Who eats this?':'Who lives here?'}</span></div><span class="v305-cue-direction" aria-hidden="true">${v3Icon('hand')}</span></div>`;
+ if(c.topic==='food')return `<div class="v305-topic-cue v306-food-question">${feedingCue(c.icon,c.cueLabel||c.title)}<div class="v305-cue-caption"><strong>${E(c.cueLabel||c.title)}</strong><span>${c.id==='nectar-food'?'Who drinks this?':'Who eats this?'}</span></div><span class="v305-cue-direction" aria-hidden="true">${v3Icon('hand')}</span></div>`;
+ return `<div class="v305-topic-cue"><div class="v305-cue-art">${v3Asset(c.icon)}</div><div class="v305-cue-caption"><strong>${E(c.cueLabel||c.title)}</strong><span>Who lives here?</span></div><span class="v305-cue-direction" aria-hidden="true">${v3Icon('hand')}</span></div>`;
 }
 function lessonExamples(c,final=false) {
  const r=learningRound,ids=final?r.answers:r.exampleIds;
- return `<div class="v304-inline-examples"><span class="v304-example-feature">${v3Asset(c.icon)}</span><span class="v304-target-link" aria-hidden="true">&#8596;</span>${ids.map(id=>miniAnimal(id)).join('')}${!ids.length?`<span class="v304-demonstrate-tap">${v3Icon('hand')}${v3Icon('check')}</span>`:''}<span class="v304-example-note">${final?'These belong':'Different examples'}</span></div>`;
+ const visual=c.topic==='food'?feedingCue(c.icon,c.cueLabel):c.id.startsWith('group-')?reviewedGroupCue(c,true):v3Asset(c.icon);
+ return `<div class="v304-inline-examples v306-help-examples"><span class="v304-example-feature">${visual}</span><span class="v304-target-link" aria-hidden="true">&#8596;</span>${ids.map(id=>miniAnimal(id)).join('')}${!ids.length?`<span class="v304-demonstrate-tap">${v3Icon('hand')}${v3Icon('check')}</span>`:''}<span class="v304-example-note">${final?'These belong':'Different examples'}</span></div>`;
 }
 function answerSlots(r) {
- const ids=r.final?r.answers:r.selected;
- const missing=r.attempts&&!r.final?Math.max(0,r.answers.length-r.secured.length-r.selected.filter(id=>!r.secured.includes(id)&&!r.wrong.includes(id)).length):0;
- const label=r.final?'The matching animals':r.attempts?'Your choices and remaining answers':'Your choices, not checked yet';
- return `<div class="v3-answer-slots v305-picks" role="group" aria-label="${label}">${ids.map(id=>{
-   const correct=r.final||r.secured.includes(id),wrong=!r.final&&r.wrong.includes(id);
-   const state=correct?'correct':wrong?'incorrect':'picked';
-   const art=imgMarkup(getAnimal(id));
-   const content=`${art}<span class="v305-pick-mark" aria-hidden="true">${correct?v3Icon('check'):wrong?v3Icon('close'):'<i></i>'}</span>`;
-   return !r.final&&!correct?`<button class="v305-pick ${state}" data-v3="answer" data-id="${id}" aria-label="Deselect ${E(getAnimal(id).name)}">${content}</button>`:`<span class="v305-pick ${state}" aria-label="${E(getAnimal(id).name)}, correct">${content}</span>`;
- }).join('')}${Array.from({length:missing},()=>'<span class="v305-empty-pick" aria-label="Another matching animal is needed">?</span>').join('')}${!ids.length?`<span class="v305-picks-empty">${v3Icon('hand')}<span>Your picks appear here</span></span>`:''}</div>`;
+ const ids=r.final?r.answers:r.selected,n=r.answers.length,overflow=Math.max(0,ids.length-n);
+ const label=r.final?`${n} matching animals`:`Find ${n} animals. ${ids.length} selected. ${overflow?'More selections than spaces.':''}`;
+ const pick=(id,i)=>{
+  const correct=r.final||r.secured.includes(id),wrong=!r.final&&r.wrong.includes(id);
+  const state=correct?'correct':wrong?'incorrect':'picked';
+  const content=`${imgMarkup(getAnimal(id))}<span class="v305-pick-mark" aria-hidden="true">${correct?v3Icon('check'):wrong?v3Icon('close'):'<i></i>'}</span>`;
+  const extra=i>=n?' extra':'';
+  return !r.final&&!correct?`<button class="v305-pick ${state}${extra}" data-v3="answer" data-id="${id}" aria-label="Deselect ${E(getAnimal(id).name)}">${content}</button>`:`<span class="v305-pick ${state}${extra}" aria-label="${E(getAnimal(id).name)}, correct">${content}</span>`;
+ };
+ // Only selection count affects empty spaces before Check. Never consult the answer IDs here.
+ const missing=Math.max(0,n-ids.length);
+ return `<div class="v306-answer-guide ${overflow?'has-overflow':''}" role="group" aria-label="${label}" data-expected="${n}"><div class="v3-answer-slots v305-picks v306-slots">${ids.map(pick).join('')}${Array.from({length:missing},(_,i)=>`<span class="v305-empty-pick" aria-label="Empty answer space ${ids.length+i+1} of ${n}">?</span>`).join('')}</div>${overflow?`<small class="v306-overflow" role="status">${overflow} extra ${overflow===1?'pick':'picks'} - tap to change</small>`:''}</div>`;
 }
 function renderLearning() {
  if(!learningRound)return setRoute('explorerClub');
  const r=learningRound,c=conceptById(r.conceptId);
  if(!c||r.options.some(id=>!isUnlocked(id))){learningRound=null;return setRoute('explorerClub');}
  const feedback=r.final?(r.success?'success':'reveal'):r.attempts?'almost':'';
- const status=r.final?(r.success?'You found them!':'Here are the matches.'):r.attempts?(r.wrong.length?'Change the red choices.':'Good find. Look for more!'):(r.selected.length?'Your picks. Ready to check?':'Tap all that belong.');
+ const status=r.final?(r.success?'You found them!':'Here are the matches.'):r.attempts?(r.wrong.length?'Change the red choices.':'Good find. Look for more!'):(r.selected.length?'Your picks. Ready to check?':`Find ${r.answers.length} ${r.answers.length===1?'animal':'animals'}.`);
  const focused=document.activeElement?.closest('[data-v3]');
  const focusKey=focused?{action:focused.dataset.v3,id:focused.dataset.id}:null;
- shell(`<section class="v3-playboard v304-board v305-board ${feedback}" aria-label="Learning activity">
+ shell(`<section class="v3-playboard v304-board v305-board v306-board choices-${r.options.length} topic-${c.topic} ${feedback}" aria-label="Learning activity">
  <div class="v3-learning-top"><button class="v3-circle" data-v3="exit-round" aria-label="Pause and choose learning topics">${v3Icon('back')}</button><div class="v3-session-dots" aria-label="${learningSession.completed} questions completed">${Array.from({length:5},(_,i)=>`<i class="${i<(learningSession.completed%5)?'done':''}"></i>`).join('')}</div><span class="v305-play-label">Learn & Play</span></div>
  <div class="v304-question" aria-label="${E(c.question)}"><div class="v304-question-copy"><h1 tabindex="-1">${E(c.question)}</h1><button class="v3-circle" data-v3="round-hint" aria-label="See an example and explanation">${v3Icon('eye')}</button></div>${roundPrompt(c)}</div>
  <div class="v3-options count-${r.options.length}" role="group" aria-label="Animal answer choices">${r.options.map(id=>{
@@ -177,7 +183,7 @@ async function recordLearningResult(r){
  const independent=r.success&&r.attempts===1&&!r.hadDemonstration&&!r.usedHint;
  const outcome=independent?'independent':r.success?'supported':'reviewed';
  appState.learning.concepts[key]={...old,rounds:(old.rounds||0)+1,independent:(old.independent||0)+(independent?1:0),supported:(old.supported||0)+(outcome==='supported'?1:0),reviewed:(old.reviewed||0)+(outcome==='reviewed'?1:0),lastSeen:now,lastOutcome:outcome};
- appState.learning.history=[...(appState.learning.history||[]),{id:r.id,conceptId:key,at:now,attempts:r.attempts,outcome,optionIds:r.options,exampleIds:r.exampleIds,mode:'visual-text'}].slice(-120);
+ appState.learning.history=[...(appState.learning.history||[]),{id:r.id,conceptId:key,at:now,attempts:r.attempts,outcome,optionIds:r.options,exampleIds:r.exampleIds,mode:'visual-text',appVersion:APP_VERSION,contentRevision:conceptById(key)?.contentRevision||'v3.06-cues'}].slice(-120);
  if(r.success)appState.quizWins=(appState.quizWins||0)+1;
  try{await saveState();r.recorded=true;learningSession.completed++;learningSession.concepts.push(key);}catch(e){appState.learning=previous.learning;appState.quizWins=previous.quizWins;r.recorded=false;throw e;}
 }

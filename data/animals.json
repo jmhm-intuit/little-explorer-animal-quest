@@ -389,9 +389,9 @@
       "Chickens talk to each other with many different clucks."
     ],
     "sizeLearning": {
-      "band": "small",
-      "eligible": true,
-      "note": "Broad grown-up example for this journal, not an exact measurement."
+      "band": null,
+      "eligible": false,
+      "note": "Broad card covering different breeds/species and body sizes. Excluded from size grading until its exact adult example and band boundaries are reviewed; other learning activities remain available."
     }
   },
   {
@@ -418,9 +418,9 @@
       "Ducks use oily feathers to help water roll off their backs."
     ],
     "sizeLearning": {
-      "band": "small",
-      "eligible": true,
-      "note": "Broad grown-up example for this journal, not an exact measurement."
+      "band": null,
+      "eligible": false,
+      "note": "Broad card covering different breeds/species and body sizes. Excluded from size grading until its exact adult example and band boundaries are reviewed; other learning activities remain available."
     }
   },
   {
@@ -1317,7 +1317,7 @@
     "category": "City",
     "animalClass": "Bird",
     "familyGroup": "Gull",
-    "size": "Medium",
+    "size": "Small",
     "explorerSkill": "Sky + Water Explorer",
     "eats": [
       "Fish",
@@ -1340,14 +1340,39 @@
       "western gull"
     ],
     "sources": [
-      "https://www.allaboutbirds.org/guide/Western_Gull/lifehistory"
+      "https://www.allaboutbirds.org/guide/Western_Gull/id",
+      "https://www.allaboutbirds.org/guide/Western_Gull/lifehistory",
+      "https://www.allaboutbirds.org/guide/Mallard/id"
     ],
     "sizeLearning": {
-      "band": "medium",
-      "eligible": true,
-      "note": "Broad grown-up example for this journal, not an exact measurement."
+      "band": null,
+      "eligible": false,
+      "note": "Seagull is a broad name. Western Gull adult bill-to-tail length overlaps that of a Mallard. Small is a broad journal label, not a measured rule. Excluded from all scored size matches AND contrasts."
     },
-    "exampleSpecies": "Western Gull"
+    "exampleSpecies": "Western Gull",
+    "adultMeasurement": {
+      "example": "Western Gull",
+      "measure": "bill-to-tail length, not standing height or wingspan",
+      "minCm": 56,
+      "maxCm": 66,
+      "source": "https://www.allaboutbirds.org/guide/Western_Gull/id"
+    },
+    "dietNote": "Examples only: Western Gulls have a varied diet. This is not a fish-only diet or permission to feed wildlife.",
+    "contentReview": {
+      "version": "v3.06",
+      "reviewedAt": "2026-11-27",
+      "scope": [
+        "example identity",
+        "collection vs habitat",
+        "animal group",
+        "diet wording",
+        "two fact entries",
+        "size-assessment eligibility",
+        "quiz membership"
+      ],
+      "status": "reviewed-with-size-exclusion",
+      "artwork": "Illustrative cartoon, not a species-identification diagram."
+    }
   },
   {
     "id": "pelican",
@@ -1375,14 +1400,38 @@
       "brown pelican"
     ],
     "sources": [
-      "https://www.allaboutbirds.org/guide/Brown_pelican/lifehistory"
+      "https://www.allaboutbirds.org/guide/Brown_Pelican/id",
+      "https://www.allaboutbirds.org/guide/Brown_Pelican/lifehistory"
     ],
     "sizeLearning": {
-      "band": "medium",
-      "eligible": true,
-      "note": "Broad grown-up example for this journal, not an exact measurement."
+      "band": null,
+      "eligible": false,
+      "note": "The Brown Pelican example has reviewed adult length, but the app bands do not have measured cross-species thresholds. Kept out of scored size questions rather than equating length, standing height, or mass."
     },
-    "exampleSpecies": "Brown Pelican"
+    "exampleSpecies": "Brown Pelican",
+    "adultMeasurement": {
+      "example": "Brown Pelican",
+      "measure": "bill-to-tail length, including the long bill; not standing height",
+      "minCm": 100,
+      "maxCm": 137,
+      "source": "https://www.allaboutbirds.org/guide/Brown_Pelican/id"
+    },
+    "dietNote": "Fish is the principal illustrated food. The pouch drains water before swallowing; it is not a long-term food-storage bag.",
+    "contentReview": {
+      "version": "v3.06",
+      "reviewedAt": "2026-11-27",
+      "scope": [
+        "example identity",
+        "collection vs habitat",
+        "animal group",
+        "diet wording",
+        "two fact entries",
+        "size-assessment eligibility",
+        "quiz membership"
+      ],
+      "status": "reviewed-with-size-exclusion",
+      "artwork": "Illustrative cartoon, not a species-identification diagram."
+    }
   },
   {
     "id": "crab",
@@ -1411,15 +1460,32 @@
       "rock crab"
     ],
     "sources": [
+      "https://wdfw.wa.gov/fishing/basics/crab",
       "https://cdfwmarine.wordpress.com/2015/11/18/creature-feature-red-rock-crab/",
-      "https://wsgcrabteam.uw.edu/protocol-in-focus-is-it-a-molt-or-a-dead-crab/"
+      "https://wildlife.ca.gov/Fishing/Ocean/Dungeness-Crab"
     ],
     "sizeLearning": {
       "band": null,
       "eligible": false,
-      "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+      "note": "Illustrative coastal crab, not a measured species. Shore crabs can be very small and rock crabs larger. Excluded from scored size questions."
     },
-    "exampleSpecies": "Illustrative shore crab; not a species-identification image."
+    "exampleSpecies": "Illustrative shore crab; not a species-identification image.",
+    "dietNote": "A general illustrated coastal crab, not an exact species identification. Small sea animals are a rock-crab example; diets and adult sizes differ among crabs.",
+    "contentReview": {
+      "version": "v3.06",
+      "reviewedAt": "2026-11-27",
+      "scope": [
+        "example identity",
+        "collection vs habitat",
+        "animal group",
+        "diet wording",
+        "two fact entries",
+        "size-assessment eligibility",
+        "quiz membership"
+      ],
+      "status": "reviewed-with-size-exclusion",
+      "artwork": "Illustrative cartoon, not a species-identification diagram."
+    }
   },
   {
     "id": "owl",
@@ -1449,13 +1515,30 @@
     ],
     "sources": [
       "https://www.allaboutbirds.org/guide/American_Barn_Owl/lifehistory",
-      "https://www.allaboutbirds.org/guide/American_Barn_Owl/id"
+      "https://www.allaboutbirds.org/guide/American_Barn_Owl/id",
+      "https://mdc.mo.gov/discover-nature/field-guide/american-barn-owl"
     ],
     "exampleSpecies": "American Barn Owl (illustrative cartoon)",
     "sizeLearning": {
       "band": null,
       "eligible": false,
       "note": "Owl is a broad child-facing name. Not used in scored size activities until a measured example is reviewed."
+    },
+    "dietNote": "The American Barn Owl example mainly hunts small mammals. The entry does not claim that every owl has the same diet.",
+    "contentReview": {
+      "version": "v3.06",
+      "reviewedAt": "2026-11-27",
+      "scope": [
+        "example identity",
+        "collection vs habitat",
+        "animal group",
+        "diet wording",
+        "two fact entries",
+        "size-assessment eligibility",
+        "quiz membership"
+      ],
+      "status": "reviewed-with-size-exclusion",
+      "artwork": "Illustrative cartoon, not a species-identification diagram."
     }
   }
 ]
