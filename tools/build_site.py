@@ -4,7 +4,7 @@ from pathlib import Path
 import argparse, hashlib, json, re, shutil
 ROOT=Path(__file__).resolve().parents[1]
 RUNTIME_DIRS=('src','data','assets','icons')
-ROOT_FILES=('index.html','manifest.webmanifest')
+ROOT_FILES=('index.html','manifest.webmanifest','privacy.html')
 GENERATED={'sw.js','src/app-build.js','build.json'}
 def runtime_paths():
     paths=[ROOT/n for n in ROOT_FILES]
@@ -13,6 +13,8 @@ def runtime_paths():
     paths.extend([ROOT/'public/index.html',ROOT/'public/sw.js'])
     return sorted(paths)
 def main():
+    from build_privacy import build
+    build()
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--no-dist',action='store_true',help='Only refresh the root website, without dist/')
     args=parser.parse_args()

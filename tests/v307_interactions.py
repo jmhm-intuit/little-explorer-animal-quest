@@ -16,7 +16,7 @@ def main():
   errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   page.on('dialog',lambda d:d.accept())
   bootstrap(page)
-  check('v3.07 boots with 50 animals',page.evaluate('APP_VERSION==="v3.07" && animals.length===50'))
+  check('Current release boots with the 50 v3.07 animal records',page.evaluate('APP_VERSION===window.APP_BUILD.version && animals.length===50'))
   page.evaluate('setRoute("journal",{category:"Pets"})')
   card=page.locator('[data-peek-id="dog"]');art=card.locator('.v3-sticker-art');rect=art.bounding_box()
   before=page.evaluate('JSON.stringify(appState)');page.mouse.move(rect['x']+rect['width']/2,rect['y']+rect['height']/2);page.mouse.down();page.wait_for_timeout(350)

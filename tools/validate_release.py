@@ -52,7 +52,7 @@ def main():
         assert (PUBLIC/'assets/v306'/str(asset+'.webp')).is_file(), asset
     assert (PUBLIC/'data/content-review-v306.json').is_file()
     assert (PUBLIC/'data/content-review-v307.json').is_file()
-    for f in ('quiz-engine.js','state-store.js','parent-drafts.js','peek.js','v307-ui.js'):
+    for f in ('quiz-engine.js','state-store.js','parent-drafts.js','peek.js','v307-ui.js','quiz-limits.js','play-controls.js'):
         assert (PUBLIC/'src'/f).is_file()
     ids = {a['id'] for a in animals}
     assert {'seagull','pelican','crab','owl'} <= ids
@@ -108,6 +108,14 @@ def main():
     if node:
         for path in PUBLIC.rglob('*.js'):
             subprocess.run([node, '--check', str(path)], check=True, capture_output=True)
+    assert './privacy.html' in cached
+    for f in ('privacy-controls.js','support-model.js','parent-security.js','publisher-config.js','privacy-content.js'):
+        assert (PUBLIC/'src'/f).is_file()
+    publisher=json.loads((PUBLIC/'data/publisher-config.json').read_text())
+    assert 'window.AQ_PUBLISHER' in (PUBLIC/'src/publisher-config.js').read_text()
+    assert 'josemariaherranmarco@gmail.com' not in all_js
+    assert 'Privacy policy' in (PUBLIC/'privacy.html').read_text()
+    print('PASS: new privacy dependencies and public/offline policy exist; no personal mailbox in active scripts.')
     print('PASS: 50 stable animals; 100 fact entries; 27 attribute-driven templates; complete retained artwork; 50 descriptive size states.')
     print('PASS: %d precached runtime URLs and all entry-point references exist.' % len(cached))
     print('PASS: JavaScript syntax.' if node else 'NOTE: Node.js absent; JavaScript syntax check skipped.')

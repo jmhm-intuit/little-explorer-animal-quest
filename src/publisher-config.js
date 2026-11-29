@@ -1,0 +1,2 @@
+/* Built from data/publisher-config.json. */
+window.AQ_PUBLISHER = Object.freeze({"publisherName": "", "supportEmail": "", "supportEnabled": false, "supportMailboxConfirmed": false, "supportRetentionDays": null, "publisherApproved": false, "policyDate": "2026-11-29", "releaseStage": "web-preparation", "notes": "Owner must supply a dedicated working mailbox, publisher identity and enforceable support retention period. Email handoff remains disabled until all fields are reviewed. This is not a Play submission."});

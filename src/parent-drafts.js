@@ -92,6 +92,7 @@ async function submitHandmade(form,formData){
  finally{window.aqResolveBusy=false;}
 }
 function beforeAppRoute(route,params){
+ if(typeof privacyBeforeRoute==='function')privacyBeforeRoute(route,params);
  if(typeof endAnimalPeek==='function')endAnimalPeek();
  if(currentRoute==='handmade'&&handmadeBuffer&&!window.aqResolveBusy){captureHandmadeForm();flushHandmadeDraft().catch(e=>{console.warn(e);toast('Draft not saved to storage. Keep this app open to retry.');});}
  if(!isParentWorkflow(route,params)&&route!=='parent')parentReturnRoute=null;
@@ -99,6 +100,7 @@ function beforeAppRoute(route,params){
 }
 function restartParentTimer(){clearTimeout(parentIdleTimer);if(parentUnlocked)parentIdleTimer=setTimeout(()=>relockParent('inactivity'),PARENT_IDLE_MS);}
 function relockParent(reason){
+ if(typeof privacyBeforeRelock==='function')privacyBeforeRelock();
  if(!parentUnlocked)return;
  const where={route:currentRoute,params:{...routeParams}};
  if(currentRoute==='handmade'){captureHandmadeForm();flushHandmadeDraft().catch(e=>console.warn('Draft save failed during relock',e));}

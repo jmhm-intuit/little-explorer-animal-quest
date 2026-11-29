@@ -209,7 +209,7 @@ function normalizeLoadedState(raw) {
     favorites, companionId: favorites.includes(clean.companionId)?clean.companionId:favorites[0]||null,
     preferences: { mode:'picture', ...(clean.preferences||{}), mode:clean.preferences?.mode==='reading'?'reading':'picture' },
     handmadeDraft: clean.handmadeDraft&&typeof clean.handmadeDraft==='object'?clean.handmadeDraft:null,
-    learning: { recentBoards:Array.isArray(clean.learning?.recentBoards)?clean.learning.recentBoards.slice(-24):[],currentRound:clean.learning?.currentRound||null,session:clean.learning?.session||{completed:0,concepts:[],guide:'boy'},concepts: clean.learning?.concepts && typeof clean.learning.concepts==='object' ? clean.learning.concepts : {}, history:Array.isArray(clean.learning?.history)?clean.learning.history.slice(-120):[] }
+    learning: { playControl:AQPlayLimits.normalize(clean.learning?.playControl), recentBoards:Array.isArray(clean.learning?.recentBoards)?clean.learning.recentBoards.slice(-24):[],currentRound:clean.learning?.currentRound||null,session:clean.learning?.session||{completed:0,concepts:[],guide:'boy'},concepts: clean.learning?.concepts && typeof clean.learning.concepts==='object' ? clean.learning.concepts : {}, history:Array.isArray(clean.learning?.history)?clean.learning.history.slice(-120):[] }
   };
 }
 
@@ -309,6 +309,7 @@ function setRoute(route, params = {}) {
 
 function renderRoute() {
   switch (currentRoute) {
+    case 'privacy': return renderPrivacyInformation();
     case 'home': return renderHome();
     case 'discover': return renderDiscover();
     case 'picker': return renderPicker(routeParams);
@@ -772,6 +773,7 @@ function shuffle(array) {
 }
 
 function renderParentGate() {
+  if (typeof privacyParentGate === 'function' && privacyParentGate()) return;
   if (parentUnlocked) return renderParentArea(routeParams.tab || 'overview');
   const a = Math.floor(Math.random() * 7) + 8;
   const b = Math.floor(Math.random() * 7) + 6;
@@ -780,10 +782,10 @@ function renderParentGate() {
     <section class="panel gate-panel">
       <p class="eyebrow">Grown-up area</p>
       <h1>Grown-up check</h1>
-      <p class="helper">${routeParams.tab==='feedback'?'A grown-up can share feedback about the child and parent experience. No message is sent by passing this check.':'Solve this to manage animal data, handmade cards, reset options, and exports.'}</p>
+      <p class="helper">${routeParams.tab==='play'?'A grown-up can set a question limit, add questions, or remove the cap. Passing this check does not change the limit.':routeParams.tab==='feedback'?'A grown-up can share feedback about the child and parent experience. No message is sent by passing this check.':'Solve this to manage animal data, handmade cards, reset options, and exports.'}</p>
       <form class="form-card narrow" data-submit="parentGate">
         <label>What is ${a} + ${b}?<input name="answer" inputmode="numeric" autocomplete="off" required></label>
-        <div class="actions"><button type="submit" class="btn green">${v3Icon('check')} ${routeParams.tab==='feedback'?'Continue to Feedback':'Enter Parent Area'}</button><button type="button" class="btn ghost" data-route="home">${v3Icon('back')} Back</button></div>
+        <div class="actions"><button type="submit" class="btn green">${v3Icon('check')} ${routeParams.tab==='play'?'Continue to Play limits':routeParams.tab==='feedback'?'Continue to Feedback':'Enter Parent Area'}</button><button type="button" class="btn ghost" data-route="home">${v3Icon('back')} Back</button></div>
       </form>
     </section>
   `);
@@ -793,14 +795,14 @@ function renderParentArea(tab = 'overview') {
   if(!parentUnlocked)return setRoute('parent',{tab});
   const pending = pendingMysteries();
   const c = completion();
-  const tabs = ['overview','feedback','guide','learning','mysteries','handmade','settings','data'];
+  const tabs = ['overview','play','feedback','privacy','security','guide','learning','mysteries','handmade','settings','data'];
   shell(`
     <section class="panel parent-panel-v203">
       <div class="section-head"><div><p class="eyebrow">Parent area</p><h1>Manage the local animal journal</h1></div><span class="version-pill">${APP_VERSION}</span></div>
       <div class="tabs parent-tabs-v203">
-        ${tabs.map(t => `<button type="button" class="tab ${tab === t ? 'active' : ''}" data-route="parentArea" data-tab="${t}">${t === 'guide' ? 'Guide' : t[0].toUpperCase() + t.slice(1)}</button>`).join('')}
+        ${tabs.map(t => `<button type="button" class="tab ${tab === t ? 'active' : ''}" data-route="parentArea" data-tab="${t}">${t === 'security' ? 'Parent PIN' : t === 'privacy' ? 'Privacy & storage' : t === 'feedback' ? 'Feedback & help' : t === 'play' ? 'Play limits' : t === 'guide' ? 'Guide' : t[0].toUpperCase() + t.slice(1)}</button>`).join('')}
       </div>
-      ${tab === 'overview' ? `<div class="dashboard-grid">
+      ${tab === 'overview' ? `${playLimitShortcutMarkup()}<div class="dashboard-grid">
         <div class="dash-card"><strong>${c.found}/${c.total}</strong><span>Journal progress</span></div>
         <div class="dash-card"><strong>${pending.length}</strong><span>Pending mysteries</span></div>
         <div class="dash-card"><strong>${appState.customAnimals.length}</strong><span>Handmade animals</span></div>
@@ -808,7 +810,10 @@ function renderParentArea(tab = 'overview') {
       </div>
       <div class="actions"><button type="button" class="btn blue icon-btn" data-route="parentArea" data-tab="feedback">${v3Icon('message')}<span>Share Feedback</span></button><button type="button" class="btn yellow icon-btn" data-route="parentArea" data-tab="guide"><span class="btn-icon">📘</span><span>How it Works</span></button><button type="button" class="btn yellow icon-btn" data-route="parentArea" data-tab="mysteries"><span class="btn-icon">❓</span><span>Review Mysteries</span></button><button type="button" class="btn purple icon-btn" data-route="handmade"><span class="btn-icon">🎨</span><span>Create Animal</span></button><button type="button" class="btn ghost icon-btn" data-action="manualUnlock"><span class="btn-icon">🔓</span><span>Manual Unlock</span></button></div>` : ''}
       ${tab === 'feedback' ? parentFeedbackMarkup() : ''}
+      ${tab === 'privacy' ? privacyStorageMarkup() : ''}
+      ${tab === 'security' ? parentSecurityMarkup() : ''}
       ${tab === 'guide' ? parentGuideMarkup() : ''}
+      ${tab === 'play' ? parentPlayControlsMarkup() : ''}
       ${tab === 'learning' ? learningSummaryMarkup() : ''}
       ${tab === 'mysteries' ? mysteryListMarkup() : ''}
       ${tab === 'handmade' ? handmadeListMarkup() : ''}
@@ -821,8 +826,6 @@ function renderParentArea(tab = 'overview') {
 
 
 function parentGuideMarkup() {
-  const mailSubject = encodeURIComponent('[Little Explorer:Animal Quest App Feedback]');
-  const mailBody = encodeURIComponent(`Hi Jose Maria,\n\nChild experience:\n- What did the child enjoy?\n- What confused them?\n- Did they want to explore outside?\n\nParent experience:\n- Was the purpose clear?\n- Was the app easy to use?\n- Any bugs or ideas?\n\nDevice/browser:\nApp version: ${APP_VERSION}\n`);
   return `<div class="parent-guide">
     <section class="guide-card purpose-card">
       <span class="guide-icon">🧭</span>
@@ -831,14 +834,12 @@ function parentGuideMarkup() {
     <section class="guide-card"><span class="guide-icon">📷</span><div><h2>How to use it</h2><p>Start with Discover. Let the child take or choose a photo. Then help them match the picture to an animal. The animal becomes a colorful sticker in the journal, while missing animals stay grey until found.</p></div></section>
     <section class="guide-card"><span class="guide-icon">❓</span><div><h2>When the animal is not listed</h2><p>Tap the big question-mark card. The photo becomes a mystery for a grown-up to review. You can link it to an existing animal or create a new handmade creature.</p></div></section>
     <section class="guide-card"><span class="guide-icon">🎨</span><div><h2>Create new creatures</h2><p>In Handmade Animal, add the animal name, category, kind, food, habitat, and cartoon image. The card is not shown to the child until it is ready, so the reveal still feels special.</p></div></section>
-    <section class="guide-card"><span class="guide-icon">🔒</span><div><h2>Local and private</h2><p>The MVP works locally. Photos and progress stay on the device. There are no accounts, no social sharing, no online database, and no external API calls in this version.</p></div></section>
+    <section class="guide-card"><span class="guide-icon">🔒</span><div><h2>Local and private</h2><p>The journal and learning records are saved in this browser on this device. They are not automatically uploaded by the app. A grown-up may export a backup or review a feedback report before copying or sending it. External email and hosting services have separate data practices.</p></div></section>
     <button class="btn blue icon-btn" data-route="parentArea" data-tab="feedback">${v3Icon('message')} Share Feedback</button>
   </div>`;
 }
 
-function parentFeedbackMarkup() {
- return `<section class="v305-feedback-page"><div class="v305-feedback-heading"><span>${v3Icon('message')}</span><div><p class="eyebrow">For the grown-ups</p><h2>Help us make exploring better.</h2><p>Tell us what worked for your child and for you.</p></div></div><button type="button" class="btn blue icon-btn" data-action="feedbackEmail">${v3Icon('message')} Open feedback email</button><p class="helper">You review and send the message in your email app. Nothing is sent automatically.</p><div class="v305-feedback-prompts"><article><h3>Your child's experience</h3><p>Could they understand the question and the buttons? What did they learn or enjoy?</p></article><article><h3>Your experience as a parent</h3><p>What felt useful, confusing, or frustrating? What would make exploring easier?</p></article></div><details class="v305-feedback-privacy"><summary>What is included? Privacy &amp; email</summary><p>The existing feedback address, app version, and question prompts are prefilled. No journal photos, names, discoveries, or backups are attached. Device details are optional for you to enter.</p><p>Email is not anonymous: sending reveals the email address you use. Please leave out children's names, locations, and private photos. No hosted feedback form is connected yet.</p></details><p class="helper">${APP_VERSION} &middot; An email app is needed to send. Your journal continues to work offline.</p></section>`;
-}
+function parentFeedbackMarkup() { return supportFormMarkup(); }
 
 function mysteryListMarkup() {
   const mysteries = pendingMysteries();
@@ -854,7 +855,7 @@ function handmadeListMarkup() {
 }
 
 function settingsMarkup() {
-  return `<div class="settings-list">${deploymentControls()}${fullBackupControls()}
+  return `${playLimitShortcutMarkup()}<div class="v401-status"><button class="btn ghost" data-route="parentArea" data-tab="privacy">Privacy &amp; storage</button> <button class="btn ghost" data-route="parentArea" data-tab="security">Parent PIN</button></div><div class="settings-list">${deploymentControls()}${fullBackupControls()}
     <div class="setting-row"><div><strong>Install App</strong><p>Add this deployed PWA to a device.</p></div><button type="button" class="btn blue icon-btn" data-action="install"><span class="btn-icon">⬇️</span><span>${isStandalone() ? 'Installed' : 'Install'}</span></button></div>
     <div class="setting-row"><div><strong>Export metadata</strong><p>Exports profile, discoveries, handmade animal records, and settings as JSON. Photos are excluded from export.</p></div><button type="button" class="btn green icon-btn" data-action="export"><span class="btn-icon">📦</span><span>Export</span></button></div>
     <div class="setting-row"><div><strong>Delete saved app photos</strong><p>Removes low-resolution discovery and mystery photos stored by this app.</p></div><button type="button" class="btn danger icon-btn" data-action="deletePhotos"><span class="btn-icon">🗑️</span><span>Photos</span></button></div>
@@ -1052,6 +1053,7 @@ document.addEventListener('submit', async event => {
     setRoute('home');
   }
   if (submitType === 'parentGate') {
+    if (typeof parentPINRecord !== 'undefined' && parentPINRecord) return renderParentGate();
     const answer = Number(formData.get('answer'));
     if (answer === parentChallenge?.answer) {
       parentUnlocked = true;
@@ -1068,29 +1070,7 @@ document.addEventListener('submit', async event => {
  }catch(error){console.error(error);toast('Not saved. The previous journal is unchanged. Try again.');}
 });
 
-function openFeedbackEmail() {
-  if(!parentUnlocked)return setRoute('parent',{tab:'feedback'});
-  const subject = '[Little Explorer:Animal Quest App Feedback]';
-  const body = [
-    'Hi Jose,',
-    '',
-    'Here is feedback on Little Explorer: Animal Quest.',
-    '',
-    'Child experience:',
-    '- What did the child enjoy?',
-    '- What confused the child?',
-    '- Could the child navigate without reading?',
-    '',
-    'Parent experience:',
-    '- Was the purpose clear?',
-    '- Was the app easy to use?',
-    '- What would make it more useful for real-world exploration?',
-    '',
-    `App version: ${APP_VERSION}`,
-    'Device/browser (optional): '
-  ].join('\n');
-  window.location.href = `mailto:josemariaherranmarco@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
+function openFeedbackEmail() { return showSupportPreview(); }
 
 function aiImagePromptFromForm(form) {
   const data = new FormData(form);
@@ -1317,6 +1297,7 @@ async function init() {
     }
     appState=normalizeLoadedState(previous);
     establishCommittedJournal(appState);
+    await initializePrivacyControls();
     const savedRound=appState.learning.currentRound;
     if(savedRound&&savedRound.options?.every(id=>!!getAnimal(id))&&savedRound.answers?.every(id=>savedRound.options.includes(id))&&savedRound.concept){learningRound=cloneJournal(savedRound);learningSession=cloneJournal(appState.learning.session);}
     renderRoute();

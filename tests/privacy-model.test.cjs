@@ -1,0 +1,41 @@
+'use strict';
+const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');
+const {webcrypto}=require('node:crypto');if(!globalThis.crypto)Object.defineProperty(globalThis,'crypto',{value:webcrypto});
+const S=require('../src/support-model.js'),P=require('../src/parent-security.js');
+let count=0;const results=[];const test=(name,fn)=>{fn();count++;results.push(name);};
+(async()=>{
+ const secret={profile:{name:'PRIVATE_CHILD'},photo:'data:image/png;base64,SECRET',history:['PRIVATE_HISTORY'],token:'DEVICE_ID'};
+ test('draft normalizer ignores unknown and private fields',()=>{const n=S.normalize({...secret,summary:'Problem',type:'bug'});assert(!JSON.stringify(n).includes('PRIVATE'));assert(!('token'in n));});
+ test('normalizer bounds text and removes control bytes',()=>{const d=S.normalize({summary:'x'.repeat(900)+'\0'});assert.equal(d.summary.length,500);assert(!d.summary.includes('\0'));});
+ test('invalid enums cannot enter report',()=>{const n=S.normalize({type:'<script>',area:'SECRET',errorCode:'raw stack: secret'});assert.equal(n.type,'bug');assert.equal(n.area,'Other');assert.equal(n.errorCode,'');});
+ for(const type of ['bug','suggestion','fact']){
+  const report=S.compile({type,summary:'A parent typed this',includeTechnical:false},{...secret,version:'v4.01',buildId:'BUILD_SECRET',animalName:'Owl'});
+  test(type+' contains only explicit parent text without opted-out metadata',()=>{assert(report.body.includes('A parent typed this'));for(const x of ['PRIVATE_CHILD','PRIVATE_HISTORY','DEVICE_ID','BUILD_SECRET','data:image','v4.01'])assert(!report.body.includes(x));});
+ }
+ const yes=S.compile({type:'bug',summary:'Cannot choose',includeTechnical:true,errorCode:'SAVE_FAILED'},{version:'v4.01',buildId:'abc',contentRevision:'review1',...secret});
+ test('technical details are explicit allowlist',()=>{assert(yes.body.includes('v4.01'));assert(yes.body.includes('SAVE_FAILED'));assert(!yes.body.includes('PRIVATE'));});
+ test('fact report accepts a reviewed catalog name from caller',()=>assert(S.compile({type:'fact',summary:'Please check',statement:'Size label'}, {animalName:'Seagull'}).body.includes('Seagull')));
+ const c={publisherName:'Test publisher',supportEmail:'support@test.invalid',supportEnabled:true,supportMailboxConfirmed:true,supportRetentionDays:30,publisherApproved:true};
+ test('default release email disabled',()=>assert.equal(S.emailReady(require('../data/publisher-config.json')),false));
+ for(const key of ['supportEnabled','publisherApproved','supportMailboxConfirmed','publisherName','supportRetentionDays'])test('missing '+key+' blocks email',()=>assert.equal(S.emailReady({...c,[key]:null}),false));
+ for(const email of ['bad','a@x.com\nbcc:other@site.com','x@example.com','a@x.com?bcc=secret@x.com'])test('unsafe/unconfigured email rejected '+email.slice(0,12),()=>assert(!S.emailReady({...c,supportEmail:email})));
+ test('safe configured email creates encoded draft only',()=>{const link=S.mailto(yes,c);assert(link.startsWith('mailto:support%40test.invalid'.replace('%40','@')));assert(link.includes('subject='));assert(!link.includes('\n'));});
+ test('overlong mailto falls back rather than truncating silently',()=>assert.throws(()=>S.mailto({subject:'test',body:'\u00e9'.repeat(5000)},c),/too long/));
+ const first=await P.create('159357'),second=await P.create('159357');
+ test('PIN is salted; equal PINs have different hashes',()=>assert.notEqual(first.record.pinHash,second.record.pinHash));
+ test('credentials contain no plaintext PIN or recovery key',()=>{assert(!JSON.stringify(first.record).includes('159357'));assert(!JSON.stringify(first.record).includes(first.recovery.replaceAll('-','')));});
+ test('valid credential schema',()=>assert(P.validRecord(first.record)));
+ assert.equal(await P.verify(first.record,'159357'),true);test('real WebCrypto validates correct PIN',()=>{});
+ assert.equal(await P.verify(first.record,'999999'),false);test('real WebCrypto rejects wrong PIN',()=>{});
+ assert.equal(await P.verify(first.record,first.recovery,true),true);test('recovery key validates',()=>{});
+ assert.equal(await P.verify(first.record,second.recovery,true),false);test('different recovery key is rejected',()=>{});
+ await assert.rejects(()=>P.create('1234'),/six/);test('four-digit setup is rejected',()=>{});
+ let attempts=first.record;for(let i=0;i<5;i++)attempts=P.nextAttempt(attempts,false,1000);
+ test('five failures establish a one-minute block',()=>assert.equal(attempts.blockedUntil,61000));
+ test('success clears counter',()=>assert.equal(P.nextAttempt(attempts,true).blockedUntil,0));
+ test('record with modified iteration count is rejected',()=>assert(!P.validRecord({...first.record,iterations:1})));
+ const runtime=fs.readdirSync(path.join(__dirname,'../src')).filter(f=>f.endsWith('.js')).map(f=>fs.readFileSync(path.join(__dirname,'../src',f),'utf8')).join('\n');
+ test('personal feedback mailbox removed from runtime',()=>assert(!runtime.includes('josemariaherranmarco@gmail.com')));
+ console.log(`PASS ${count} privacy/report/security checks (real Node WebCrypto).`);
+ fs.mkdirSync(path.join(__dirname,'../test-results'),{recursive:true});fs.writeFileSync(path.join(__dirname,'../test-results/privacy-model.json'),JSON.stringify({count,backend:'Node WebCrypto PBKDF2',passed:results},null,2));
+})().catch(e=>{console.error(e);process.exit(1)});

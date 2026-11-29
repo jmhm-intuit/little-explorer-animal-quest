@@ -1,7 +1,8 @@
 /* v3.01 visual layer. Existing discovery IDs and the v2 IndexedDB store are retained. */
 function v3Shell(content){
   document.body.classList.add('v3');
-  document.body.classList.toggle('v3-game-active',currentRoute==='learning'&&learningRound?.phase==='play');
+  document.body.classList.toggle('v308-complete-screen',playLimitReached()&&['learning','learningFinish','explorerClub','quiz','club'].includes(currentRoute)&&routeParams.tab!=='badges');
+  document.body.classList.toggle('v3-game-active',currentRoute==='learning'&&learningRound?.phase==='play'&&!playLimitReached());
   const c=completion(), avatar=appState.profile?.avatar||DEFAULT_EXPLORER_AVATAR;
   app.innerHTML=`<div class="v3-app-shell"><header class="v3-topbar">
     <button class="v3-brand" data-route="home" aria-label="Little Explorer: Animal Quest, home"><img src="./icons/app-icon-192.png" alt=""><span><small>LITTLE EXPLORER</small><strong>Animal Quest</strong></span></button>
@@ -24,7 +25,7 @@ function renderV3Home(){
     <section class="v3-home-hero"><div class="v3-hero-scene"><img src="${E(appState.profile?.avatar||DEFAULT_EXPLORER_IMAGE)}" alt="Explorers on an animal adventure"><div class="v3-hero-overlay"><span class="v3-label-pill">LOOK CLOSELY. WONDER BIG.</span><h2>The world is full<br>of animal friends.</h2></div></div><div class="v3-home-companion">${companion&&isUnlocked(companion.id)?`<button data-route="detail" data-id="${companion.id}" aria-label="Open your explorer companion ${E(companion.name)}">${imgMarkup(companion)}<span>${v3Icon('heart')} ${E(companion.name)}</span></button><p>Your explorer companion</p>`:`${v3Asset('action-favorite')}<h3>Find your favorite friend.</h3><p>Tap the heart on a discovered animal to make it a favorite.</p><button class="v3-text-button" data-route="journal">Open your journal ${v3Icon('arrow')}</button>`}</div></section>
     <div class="v3-home-actions">${[['discover','Discover an animal','nav-camera','Capture a real-world find'],['journal','My animal journal','nav-journal','Your growing sticker collection'],['explorerClub','Play','nav-club','A new connection every question']].map(([route,title,asset,desc])=>`<button class="v3-home-action" ${route==='explorerClub'?'data-v3="start"':'data-route="'+route+'"'}><img src="./assets/nav/${asset}.webp" alt=""><span><strong>${title}</strong><small>${desc}</small></span>${v3Icon('arrow')}</button>`).join('')}</div>
     <section class="v3-home-progress">${v3Progress(c)}</section>
-    <button type="button" class="v305-home-feedback" data-route="parent" data-tab="feedback" aria-label="Share feedback, grown-up check required"><span class="v305-feedback-icon">${v3Icon('message')}</span><span><strong>Share feedback</strong><small>Help Animal Quest grow with your family</small></span><span class="v305-feedback-gate">${v3Icon('lock')} For grown-ups ${v3Icon('arrow')}</span></button>
+    <button type="button" class="v305-home-feedback" data-route="parent" data-tab="feedback" aria-label="Feedback and bug reports, grown-up check required"><span class="v305-feedback-icon">${v3Icon('message')}</span><span><strong>Feedback &amp; help</strong><small>Report a problem or share an idea</small></span><span class="v305-feedback-gate">${v3Icon('lock')} For grown-ups ${v3Icon('arrow')}</span></button>
     <div class="v3-section-title"><h2>Your explorer map</h2><span>Choose a world</span></div>
     <div class="v3-world-grid">${categoryCounts().map(cat=>{
       const pct=cat.found/cat.total*100, reveal=cat.found>=Math.ceil(cat.total/2);
@@ -33,8 +34,8 @@ function renderV3Home(){
     }).join('')}</div>
     ${recent.length?`<section><div class="v3-section-title"><h2>Recent discoveries</h2><button class="v3-text-button" data-route="journal">See all ${v3Icon('arrow')}</button></div><div class="v3-recent-grid">${recent.map(a=>animalCard(a,{album:true})).join('')}</div></section>`:''}
     <section class="v3-install-home"><img src="./icons/app-icon-192.png" alt=""><div><strong>Take your journal with you.</strong><p>${isStandalone()?'You are using the installed app window.':'Install from your browser after the app is hosted securely.'}</p></div><button class="btn ghost" data-action="install">${v3Icon('download')} ${deferredInstallPrompt?'Install':'Install help'}</button></section>
-    <section class="v3-parent-entry"><img src="./assets/nav/nav-parent-lock.webp" alt=""><div><h2>For the grown-ups</h2><p>Help with mysteries, create animals, and see what your explorers are learning.</p></div><button class="btn ghost" data-route="parent">${v3Icon('lock')} Parent area</button></section>
-    <footer class="v3-footer">Little Explorer: Animal Quest ${APP_VERSION}<span>Updated ${APP_UPDATED_AT}</span></footer>
+    <section class="v3-parent-entry"><img src="./assets/nav/nav-parent-lock.webp" alt=""><div><h2>For the grown-ups</h2><p>Help with mysteries, create animals, and see what your explorers are learning.</p></div><div class="v308-home-parent-actions"><button class="btn ghost" data-route="parent" data-tab="play">${v3Icon('lock')} Quiz play length</button><button class="btn ghost" data-route="parent">${v3Icon('lock')} Parent area</button></div></section>
+    <footer class="v3-footer">Little Explorer: Animal Quest ${APP_VERSION}<span>Updated ${APP_UPDATED_AT}</span><button class="v401-privacy-link" data-route="privacy">Privacy &amp; data</button></footer>
   </section>`);
 }
 function v3AnimalCard(animal,options={}){
@@ -153,7 +154,7 @@ document.addEventListener('change',async event=>{
   if(typeof flushHandmadeDraft==='function')await flushHandmadeDraft();
   await transactState(s=>{for(const key of Object.keys(s))delete s[key];Object.assign(s,next);});
   if(typeof clearHandmadeEditorBuffer==='function')clearHandmadeEditorBuffer();
-  learningRound=null;toast('Full backup restored.');setRoute('home');
+  learningRound=null;learningSession=cloneJournal(appState.learning.session);toast('Full backup restored.');setRoute('home');
  }catch(error){alert('Backup not restored: '+error.message);}
 });
 function v3InstallHelp(){

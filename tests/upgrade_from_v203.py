@@ -52,7 +52,7 @@ def main():
         page.evaluate('saveState()')
         saved=page.evaluate('window.__kv.animalQuestState')
         check('Saving the upgrade retains both photos and handwritten artwork',saved['discoveries']==old['discoveries'] and saved['customAnimals']==old['customAnimals'])
-        check('Saving records the new release without replacing the rollback snapshot',saved['appVersion']=='v3.07' and page.evaluate('window.__kv["animalQuestState-pre-v3-backup"]')==old)
+        check('Saving records the new release without replacing the rollback snapshot',saved['appVersion']==json.loads((ROOT/'release.json').read_text())['version'] and page.evaluate('window.__kv["animalQuestState-pre-v3-backup"]')==old)
         # A second initialization loads the stored new state and must be idempotent.
         page.evaluate('init()');expect(page.locator('.v3-home')).to_be_visible()
         check('Reloaded v3 state retains counts, favorites, mysteries, and reveal queue',page.evaluate('appState.discoveries.cat.timesFound===4 && appState.favorites[0]==="cat" && appState.mysteries.length===1 && appState.readyReveals.length===1'))
