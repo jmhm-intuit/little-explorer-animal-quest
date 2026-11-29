@@ -1,0 +1,3070 @@
+{
+  "result": "PASS",
+  "generator": "3.07.1",
+  "seedPolicy": "Each draw uses deterministic scenario:index. Same input recreates result.",
+  "realCatalogRounds": 12999,
+  "balancedFixtureRounds": 20000,
+  "unavailable": 1,
+  "checks": [
+    "All active templates use predicates, with no manual answer lists",
+    "Missing and conflicting food facts are UNKNOWN",
+    "Handmade and unpublished animals excluded from assessment",
+    "Snail and earthworm have distinct groups",
+    "Descriptions do not depend on assessment eligibility",
+    "Same seed + content + discoveries + history reproduces complete round",
+    "Adding a trait-reviewed fixture works without changing templates",
+    "Variable size examples never become either correct or incorrect choices",
+    "Empty, one, two and one-group-only fixtures terminate safely",
+    "At least 10,000 real-catalog seeded rounds generated and validated",
+    "Huge rounds no longer reserve one of the only two matching animals",
+    "Ample full collections avoid immediately repeated unordered boards",
+    "Unconstrained 4-card answer counts follow stated weights",
+    "Unconstrained 6-card answer counts follow stated weights"
+  ],
+  "scenarios": [
+    {
+      "name": "full-mixed",
+      "iterations": 3000,
+      "emitted": 3000,
+      "unavailable": 0,
+      "counts": {
+        "6/3": 1017,
+        "6/2": 982,
+        "6/1": 520,
+        "6/4": 481
+      },
+      "uniqueBoards": 2801,
+      "repeatedPractice": 0,
+      "singleAnswerRounds": 520,
+      "durationMs": 2298,
+      "sample": [
+        {
+          "id": "round-10kgfvp",
+          "seed": "full-mixed:0",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-big",
+          "topic": "size",
+          "topicFilter": "",
+          "guide": "boy",
+          "options": [
+            "hamster",
+            "cow",
+            "horse",
+            "parakeet",
+            "zebra",
+            "pigeon"
+          ],
+          "answers": [
+            "cow",
+            "horse",
+            "zebra"
+          ],
+          "exampleIds": [
+            "tiger",
+            "lion"
+          ],
+          "expectedCount": 3,
+          "boardSignature": "cow|hamster|horse|parakeet|pigeon|zebra",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-big",
+            "topic": "size",
+            "title": "Big animals",
+            "question": "Find the big animals.",
+            "icon": "topic-size",
+            "sizeBand": "big",
+            "compareBand": "medium",
+            "explain": "These are our big examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Big animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "big"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-1sblr5m",
+          "seed": "full-mixed:1",
+          "generatorVersion": "3.07.1",
+          "conceptId": "group-reptiles",
+          "topic": "family",
+          "topicFilter": "",
+          "guide": "boy",
+          "options": [
+            "small-lizard",
+            "guinea-pig",
+            "turtle",
+            "goat",
+            "hummingbird",
+            "crocodile"
+          ],
+          "answers": [
+            "small-lizard",
+            "crocodile",
+            "turtle"
+          ],
+          "exampleIds": [],
+          "expectedCount": 3,
+          "boardSignature": "crocodile|goat|guinea-pig|hummingbird|small-lizard|turtle",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "group-reptiles",
+            "topic": "family",
+            "title": "Reptiles",
+            "question": "Which animals are reptiles?",
+            "icon": "feature-scales",
+            "explain": "Our turtle, lizard, and crocodile are reptiles. Reptiles have scales. Some lay eggs; others give birth to live young. Fish have scales too, so scales alone are not the whole rule.",
+            "hint": "The scaly skin and reptile examples go together. The egg is an extra clue for SOME reptiles, not a rule for all of them.",
+            "level": "starter",
+            "source": "groups",
+            "cueLabel": "Scaly skin",
+            "helpAsset": "reptile-scales-egg",
+            "sources": [
+              "https://australian.museum/learn/animals/reptiles/"
+            ],
+            "predicate": {
+              "domain": "group",
+              "value": "reptile"
+            },
+            "contentRevision": "v3.07-attributes-1",
+            "examplePolicy": "optional-group",
+            "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-1mjt35e",
+          "seed": "full-mixed:2",
+          "generatorVersion": "3.07.1",
+          "conceptId": "grass-food",
+          "topic": "food",
+          "topicFilter": "",
+          "guide": "boy",
+          "options": [
+            "wild-rabbit",
+            "frog",
+            "capybara",
+            "cow",
+            "lion",
+            "cat"
+          ],
+          "answers": [
+            "wild-rabbit",
+            "capybara",
+            "cow"
+          ],
+          "exampleIds": [
+            "goat",
+            "horse"
+          ],
+          "expectedCount": 3,
+          "boardSignature": "capybara|cat|cow|frog|lion|wild-rabbit",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "grass-food",
+            "topic": "food",
+            "title": "Grass and hay",
+            "question": "Which animals eat grass or hay?",
+            "icon": "food-grass-hay",
+            "explain": "These animals eat grass or hay. Some eat other plants too. This is a diet lesson, not an invitation to feed animals.",
+            "hint": "The picture is in a food bowl: find animals that EAT it, not animals that look like it.",
+            "level": "starter",
+            "source": "v203",
+            "cueLabel": "Grass and hay",
+            "predicate": {
+              "domain": "food",
+              "value": "grass-hay"
+            },
+            "contentRevision": "v3.07-attributes-1",
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-5a79mq",
+          "seed": "full-mixed:3",
+          "generatorVersion": "3.07.1",
+          "conceptId": "forest-home",
+          "topic": "habitat",
+          "topicFilter": "",
+          "guide": "boy",
+          "options": [
+            "goldfish",
+            "polar-bear",
+            "monkey",
+            "penguin",
+            "coyote",
+            "raccoon"
+          ],
+          "answers": [
+            "monkey",
+            "coyote",
+            "raccoon"
+          ],
+          "exampleIds": [
+            "panda-bear",
+            "tiger"
+          ],
+          "expectedCount": 3,
+          "boardSignature": "coyote|goldfish|monkey|penguin|polar-bear|raccoon",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "forest-home",
+            "topic": "habitat",
+            "title": "Forest homes",
+            "question": "Which animals match our forest examples?",
+            "icon": "habitat-forest",
+            "explain": "Forests provide trees and shelter. These are forest examples from our journal; some animals also use other habitats.",
+            "hint": "Look at the forest scene and recall the animals beside it.",
+            "level": "starter",
+            "source": "v203",
+            "cueLabel": "Forests",
+            "predicate": {
+              "domain": "habitat",
+              "value": "forest"
+            },
+            "contentRevision": "v3.07-attributes-1",
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-1ma54oo",
+          "seed": "full-mixed:4",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-tiny",
+          "topic": "size",
+          "topicFilter": "",
+          "guide": "boy",
+          "options": [
+            "zebra",
+            "rabbit",
+            "giraffe",
+            "ant",
+            "donkey",
+            "cricket"
+          ],
+          "answers": [
+            "cricket",
+            "ant"
+          ],
+          "exampleIds": [
+            "ladybug",
+            "butterfly"
+          ],
+          "expectedCount": 2,
+          "boardSignature": "ant|cricket|donkey|giraffe|rabbit|zebra",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-tiny",
+            "topic": "size",
+            "title": "Tiny animals",
+            "question": "Find the tiny animals.",
+            "icon": "topic-size",
+            "sizeBand": "tiny",
+            "compareBand": "small",
+            "explain": "These are our tiny examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Tiny animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "tiny"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        }
+      ]
+    },
+    {
+      "name": "size-tiny",
+      "iterations": 800,
+      "emitted": 800,
+      "unavailable": 0,
+      "counts": {
+        "6/3": 340,
+        "6/2": 240,
+        "6/4": 148,
+        "6/1": 72
+      },
+      "uniqueBoards": 795,
+      "repeatedPractice": 0,
+      "singleAnswerRounds": 72,
+      "durationMs": 433,
+      "sample": [
+        {
+          "id": "round-19qianc",
+          "seed": "size-tiny:0",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-tiny",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "ladybug",
+            "goat",
+            "panda-bear",
+            "horse",
+            "cricket",
+            "butterfly"
+          ],
+          "answers": [
+            "butterfly",
+            "ladybug",
+            "cricket"
+          ],
+          "exampleIds": [
+            "ant",
+            "bee"
+          ],
+          "expectedCount": 3,
+          "boardSignature": "butterfly|cricket|goat|horse|ladybug|panda-bear",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-tiny",
+            "topic": "size",
+            "title": "Tiny animals",
+            "question": "Find the tiny animals.",
+            "icon": "topic-size",
+            "sizeBand": "tiny",
+            "compareBand": "small",
+            "explain": "These are our tiny examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Tiny animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "tiny"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-s2npk0",
+          "seed": "size-tiny:1",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-tiny",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "capybara",
+            "deer",
+            "ant",
+            "cow",
+            "sheep",
+            "bee"
+          ],
+          "answers": [
+            "bee",
+            "ant"
+          ],
+          "exampleIds": [
+            "pill-bug",
+            "cricket"
+          ],
+          "expectedCount": 2,
+          "boardSignature": "ant|bee|capybara|cow|deer|sheep",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-tiny",
+            "topic": "size",
+            "title": "Tiny animals",
+            "question": "Find the tiny animals.",
+            "icon": "topic-size",
+            "sizeBand": "tiny",
+            "compareBand": "small",
+            "explain": "These are our tiny examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Tiny animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "tiny"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-vytnw3",
+          "seed": "size-tiny:2",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-tiny",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "pill-bug",
+            "butterfly",
+            "ladybug",
+            "elephant",
+            "parakeet",
+            "cricket"
+          ],
+          "answers": [
+            "cricket",
+            "butterfly",
+            "pill-bug",
+            "ladybug"
+          ],
+          "exampleIds": [
+            "bee",
+            "ant"
+          ],
+          "expectedCount": 4,
+          "boardSignature": "butterfly|cricket|elephant|ladybug|parakeet|pill-bug",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-tiny",
+            "topic": "size",
+            "title": "Tiny animals",
+            "question": "Find the tiny animals.",
+            "icon": "topic-size",
+            "sizeBand": "tiny",
+            "compareBand": "small",
+            "explain": "These are our tiny examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Tiny animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "tiny"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-s4e03l",
+          "seed": "size-tiny:3",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-tiny",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "bee",
+            "pill-bug",
+            "cricket",
+            "hamster",
+            "coyote",
+            "ant"
+          ],
+          "answers": [
+            "bee",
+            "cricket",
+            "pill-bug",
+            "ant"
+          ],
+          "exampleIds": [
+            "ladybug",
+            "butterfly"
+          ],
+          "expectedCount": 4,
+          "boardSignature": "ant|bee|coyote|cricket|hamster|pill-bug",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-tiny",
+            "topic": "size",
+            "title": "Tiny animals",
+            "question": "Find the tiny animals.",
+            "icon": "topic-size",
+            "sizeBand": "tiny",
+            "compareBand": "small",
+            "explain": "These are our tiny examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Tiny animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "tiny"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-i7hr5o",
+          "seed": "size-tiny:4",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-tiny",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "butterfly",
+            "squirrel",
+            "zebra",
+            "wild-rabbit",
+            "ladybug",
+            "hummingbird"
+          ],
+          "answers": [
+            "butterfly",
+            "ladybug"
+          ],
+          "exampleIds": [
+            "cricket",
+            "ant"
+          ],
+          "expectedCount": 2,
+          "boardSignature": "butterfly|hummingbird|ladybug|squirrel|wild-rabbit|zebra",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-tiny",
+            "topic": "size",
+            "title": "Tiny animals",
+            "question": "Find the tiny animals.",
+            "icon": "topic-size",
+            "sizeBand": "tiny",
+            "compareBand": "small",
+            "explain": "These are our tiny examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Tiny animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "tiny"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        }
+      ]
+    },
+    {
+      "name": "size-small",
+      "iterations": 800,
+      "emitted": 800,
+      "unavailable": 0,
+      "counts": {
+        "6/4": 159,
+        "6/3": 313,
+        "6/2": 234,
+        "6/1": 94
+      },
+      "uniqueBoards": 798,
+      "repeatedPractice": 0,
+      "singleAnswerRounds": 94,
+      "durationMs": 403,
+      "sample": [
+        {
+          "id": "round-1wsirhz",
+          "seed": "size-small:0",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-small",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "parakeet",
+            "donkey",
+            "raccoon",
+            "hummingbird",
+            "wild-rabbit",
+            "squirrel"
+          ],
+          "answers": [
+            "parakeet",
+            "squirrel",
+            "wild-rabbit",
+            "hummingbird"
+          ],
+          "exampleIds": [
+            "guinea-pig",
+            "rabbit"
+          ],
+          "expectedCount": 4,
+          "boardSignature": "donkey|hummingbird|parakeet|raccoon|squirrel|wild-rabbit",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-small",
+            "topic": "size",
+            "title": "Small animals",
+            "question": "Find the small animals.",
+            "icon": "topic-size",
+            "sizeBand": "small",
+            "compareBand": "tiny",
+            "explain": "These are our small examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Small animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "small"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-1r7gsxu",
+          "seed": "size-small:1",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-small",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "butterfly",
+            "rabbit",
+            "tiger",
+            "hamster",
+            "pigeon",
+            "zebra"
+          ],
+          "answers": [
+            "pigeon",
+            "hamster",
+            "rabbit"
+          ],
+          "exampleIds": [
+            "hummingbird",
+            "wild-rabbit"
+          ],
+          "expectedCount": 3,
+          "boardSignature": "butterfly|hamster|pigeon|rabbit|tiger|zebra",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-small",
+            "topic": "size",
+            "title": "Small animals",
+            "question": "Find the small animals.",
+            "icon": "topic-size",
+            "sizeBand": "small",
+            "compareBand": "tiny",
+            "explain": "These are our small examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Small animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "small"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-x8t333",
+          "seed": "size-small:2",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-small",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "hummingbird",
+            "bee",
+            "guinea-pig",
+            "ladybug",
+            "ant",
+            "panda-bear"
+          ],
+          "answers": [
+            "hummingbird",
+            "guinea-pig"
+          ],
+          "exampleIds": [
+            "parakeet",
+            "hamster"
+          ],
+          "expectedCount": 2,
+          "boardSignature": "ant|bee|guinea-pig|hummingbird|ladybug|panda-bear",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-small",
+            "topic": "size",
+            "title": "Small animals",
+            "question": "Find the small animals.",
+            "icon": "topic-size",
+            "sizeBand": "small",
+            "compareBand": "tiny",
+            "explain": "These are our small examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Small animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "small"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-1deq5yr",
+          "seed": "size-small:3",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-small",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "parakeet",
+            "capybara",
+            "wild-rabbit",
+            "hamster",
+            "squirrel",
+            "raccoon"
+          ],
+          "answers": [
+            "parakeet",
+            "squirrel",
+            "wild-rabbit",
+            "hamster"
+          ],
+          "exampleIds": [
+            "pigeon",
+            "guinea-pig"
+          ],
+          "expectedCount": 4,
+          "boardSignature": "capybara|hamster|parakeet|raccoon|squirrel|wild-rabbit",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-small",
+            "topic": "size",
+            "title": "Small animals",
+            "question": "Find the small animals.",
+            "icon": "topic-size",
+            "sizeBand": "small",
+            "compareBand": "tiny",
+            "explain": "These are our small examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Small animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "small"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-rhx7kd",
+          "seed": "size-small:4",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-small",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "pigeon",
+            "rabbit",
+            "wild-rabbit",
+            "guinea-pig",
+            "cow",
+            "giraffe"
+          ],
+          "answers": [
+            "rabbit",
+            "pigeon",
+            "guinea-pig",
+            "wild-rabbit"
+          ],
+          "exampleIds": [
+            "squirrel",
+            "parakeet"
+          ],
+          "expectedCount": 4,
+          "boardSignature": "cow|giraffe|guinea-pig|pigeon|rabbit|wild-rabbit",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-small",
+            "topic": "size",
+            "title": "Small animals",
+            "question": "Find the small animals.",
+            "icon": "topic-size",
+            "sizeBand": "small",
+            "compareBand": "tiny",
+            "explain": "These are our small examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Small animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "small"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        }
+      ]
+    },
+    {
+      "name": "size-medium",
+      "iterations": 800,
+      "emitted": 800,
+      "unavailable": 0,
+      "counts": {
+        "6/3": 306,
+        "6/4": 170,
+        "6/2": 259,
+        "6/1": 65
+      },
+      "uniqueBoards": 789,
+      "repeatedPractice": 0,
+      "singleAnswerRounds": 65,
+      "durationMs": 388,
+      "sample": [
+        {
+          "id": "round-3v9ifk",
+          "seed": "size-medium:0",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-medium",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "hamster",
+            "sheep",
+            "wild-rabbit",
+            "goat",
+            "capybara",
+            "horse"
+          ],
+          "answers": [
+            "sheep",
+            "capybara",
+            "goat"
+          ],
+          "exampleIds": [
+            "coyote",
+            "raccoon"
+          ],
+          "expectedCount": 3,
+          "boardSignature": "capybara|goat|hamster|horse|sheep|wild-rabbit",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-medium",
+            "topic": "size",
+            "title": "Medium animals",
+            "question": "Find the medium animals.",
+            "icon": "topic-size",
+            "sizeBand": "medium",
+            "compareBand": "small",
+            "explain": "These are our medium examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Medium animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "medium"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-1cakkg2",
+          "seed": "size-medium:1",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-medium",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "pigeon",
+            "raccoon",
+            "capybara",
+            "zebra",
+            "sheep",
+            "coyote"
+          ],
+          "answers": [
+            "capybara",
+            "sheep",
+            "coyote",
+            "raccoon"
+          ],
+          "exampleIds": [
+            "goat"
+          ],
+          "expectedCount": 4,
+          "boardSignature": "capybara|coyote|pigeon|raccoon|sheep|zebra",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-medium",
+            "topic": "size",
+            "title": "Medium animals",
+            "question": "Find the medium animals.",
+            "icon": "topic-size",
+            "sizeBand": "medium",
+            "compareBand": "small",
+            "explain": "These are our medium examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Medium animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "medium"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-nz6h8h",
+          "seed": "size-medium:2",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-medium",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "goat",
+            "guinea-pig",
+            "polar-bear",
+            "capybara",
+            "coyote",
+            "ladybug"
+          ],
+          "answers": [
+            "capybara",
+            "goat",
+            "coyote"
+          ],
+          "exampleIds": [
+            "sheep",
+            "raccoon"
+          ],
+          "expectedCount": 3,
+          "boardSignature": "capybara|coyote|goat|guinea-pig|ladybug|polar-bear",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-medium",
+            "topic": "size",
+            "title": "Medium animals",
+            "question": "Find the medium animals.",
+            "icon": "topic-size",
+            "sizeBand": "medium",
+            "compareBand": "small",
+            "explain": "These are our medium examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Medium animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "medium"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-1dcpgx0",
+          "seed": "size-medium:3",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-medium",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "squirrel",
+            "sheep",
+            "raccoon",
+            "goat",
+            "parakeet",
+            "coyote"
+          ],
+          "answers": [
+            "goat",
+            "coyote",
+            "raccoon",
+            "sheep"
+          ],
+          "exampleIds": [
+            "capybara"
+          ],
+          "expectedCount": 4,
+          "boardSignature": "coyote|goat|parakeet|raccoon|sheep|squirrel",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-medium",
+            "topic": "size",
+            "title": "Medium animals",
+            "question": "Find the medium animals.",
+            "icon": "topic-size",
+            "sizeBand": "medium",
+            "compareBand": "small",
+            "explain": "These are our medium examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Medium animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "medium"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-vp1feb",
+          "seed": "size-medium:4",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-medium",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "raccoon",
+            "elephant",
+            "butterfly",
+            "wild-rabbit",
+            "goat",
+            "capybara"
+          ],
+          "answers": [
+            "raccoon",
+            "goat",
+            "capybara"
+          ],
+          "exampleIds": [
+            "sheep",
+            "coyote"
+          ],
+          "expectedCount": 3,
+          "boardSignature": "butterfly|capybara|elephant|goat|raccoon|wild-rabbit",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-medium",
+            "topic": "size",
+            "title": "Medium animals",
+            "question": "Find the medium animals.",
+            "icon": "topic-size",
+            "sizeBand": "medium",
+            "compareBand": "small",
+            "explain": "These are our medium examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Medium animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "medium"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        }
+      ]
+    },
+    {
+      "name": "size-big",
+      "iterations": 800,
+      "emitted": 800,
+      "unavailable": 0,
+      "counts": {
+        "6/3": 338,
+        "6/2": 253,
+        "6/4": 141,
+        "6/1": 68
+      },
+      "uniqueBoards": 799,
+      "repeatedPractice": 0,
+      "singleAnswerRounds": 68,
+      "durationMs": 408,
+      "sample": [
+        {
+          "id": "round-hkx3lq",
+          "seed": "size-big:0",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-big",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "cow",
+            "zebra",
+            "squirrel",
+            "hummingbird",
+            "raccoon",
+            "donkey"
+          ],
+          "answers": [
+            "zebra",
+            "donkey",
+            "cow"
+          ],
+          "exampleIds": [
+            "lion",
+            "polar-bear"
+          ],
+          "expectedCount": 3,
+          "boardSignature": "cow|donkey|hummingbird|raccoon|squirrel|zebra",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-big",
+            "topic": "size",
+            "title": "Big animals",
+            "question": "Find the big animals.",
+            "icon": "topic-size",
+            "sizeBand": "big",
+            "compareBand": "medium",
+            "explain": "These are our big examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Big animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "big"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-uj6drk",
+          "seed": "size-big:1",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-big",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "ant",
+            "lion",
+            "panda-bear",
+            "goat",
+            "guinea-pig",
+            "cricket"
+          ],
+          "answers": [
+            "lion",
+            "panda-bear"
+          ],
+          "exampleIds": [
+            "donkey",
+            "tiger"
+          ],
+          "expectedCount": 2,
+          "boardSignature": "ant|cricket|goat|guinea-pig|lion|panda-bear",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-big",
+            "topic": "size",
+            "title": "Big animals",
+            "question": "Find the big animals.",
+            "icon": "topic-size",
+            "sizeBand": "big",
+            "compareBand": "medium",
+            "explain": "These are our big examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Big animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "big"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-8louit",
+          "seed": "size-big:2",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-big",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "zebra",
+            "elephant",
+            "tiger",
+            "giraffe",
+            "pigeon",
+            "pill-bug"
+          ],
+          "answers": [
+            "zebra",
+            "tiger"
+          ],
+          "exampleIds": [
+            "panda-bear",
+            "horse"
+          ],
+          "expectedCount": 2,
+          "boardSignature": "elephant|giraffe|pigeon|pill-bug|tiger|zebra",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-big",
+            "topic": "size",
+            "title": "Big animals",
+            "question": "Find the big animals.",
+            "icon": "topic-size",
+            "sizeBand": "big",
+            "compareBand": "medium",
+            "explain": "These are our big examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Big animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "big"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-105mz5n",
+          "seed": "size-big:3",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-big",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "hummingbird",
+            "horse",
+            "donkey",
+            "bee",
+            "panda-bear",
+            "parakeet"
+          ],
+          "answers": [
+            "panda-bear",
+            "horse",
+            "donkey"
+          ],
+          "exampleIds": [
+            "cow",
+            "lion"
+          ],
+          "expectedCount": 3,
+          "boardSignature": "bee|donkey|horse|hummingbird|panda-bear|parakeet",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-big",
+            "topic": "size",
+            "title": "Big animals",
+            "question": "Find the big animals.",
+            "icon": "topic-size",
+            "sizeBand": "big",
+            "compareBand": "medium",
+            "explain": "These are our big examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Big animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "big"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-43nj6q",
+          "seed": "size-big:4",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-big",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "coyote",
+            "ladybug",
+            "capybara",
+            "deer",
+            "polar-bear",
+            "rabbit"
+          ],
+          "answers": [
+            "polar-bear",
+            "deer"
+          ],
+          "exampleIds": [
+            "cow",
+            "tiger"
+          ],
+          "expectedCount": 2,
+          "boardSignature": "capybara|coyote|deer|ladybug|polar-bear|rabbit",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-big",
+            "topic": "size",
+            "title": "Big animals",
+            "question": "Find the big animals.",
+            "icon": "topic-size",
+            "sizeBand": "big",
+            "compareBand": "medium",
+            "explain": "These are our big examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Big animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "big"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        }
+      ]
+    },
+    {
+      "name": "size-huge",
+      "iterations": 800,
+      "emitted": 800,
+      "unavailable": 0,
+      "counts": {
+        "6/2": 604,
+        "6/1": 196
+      },
+      "uniqueBoards": 791,
+      "repeatedPractice": 0,
+      "singleAnswerRounds": 196,
+      "durationMs": 450,
+      "sample": [
+        {
+          "id": "round-1kfflih",
+          "seed": "size-huge:0",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-huge",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "elephant",
+            "bee",
+            "butterfly",
+            "giraffe",
+            "coyote",
+            "horse"
+          ],
+          "answers": [
+            "elephant",
+            "giraffe"
+          ],
+          "exampleIds": [],
+          "expectedCount": 2,
+          "boardSignature": "bee|butterfly|coyote|elephant|giraffe|horse",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-huge",
+            "topic": "size",
+            "title": "Huge animals",
+            "question": "Find the huge animals.",
+            "icon": "topic-size",
+            "sizeBand": "huge",
+            "compareBand": "big",
+            "explain": "These are our huge examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Huge animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "huge"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-1dizakd",
+          "seed": "size-huge:1",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-huge",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "squirrel",
+            "raccoon",
+            "capybara",
+            "cricket",
+            "giraffe",
+            "elephant"
+          ],
+          "answers": [
+            "elephant",
+            "giraffe"
+          ],
+          "exampleIds": [],
+          "expectedCount": 2,
+          "boardSignature": "capybara|cricket|elephant|giraffe|raccoon|squirrel",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-huge",
+            "topic": "size",
+            "title": "Huge animals",
+            "question": "Find the huge animals.",
+            "icon": "topic-size",
+            "sizeBand": "huge",
+            "compareBand": "big",
+            "explain": "These are our huge examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Huge animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "huge"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-19bzl3t",
+          "seed": "size-huge:2",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-huge",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "ant",
+            "panda-bear",
+            "elephant",
+            "giraffe",
+            "tiger",
+            "guinea-pig"
+          ],
+          "answers": [
+            "elephant",
+            "giraffe"
+          ],
+          "exampleIds": [],
+          "expectedCount": 2,
+          "boardSignature": "ant|elephant|giraffe|guinea-pig|panda-bear|tiger",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-huge",
+            "topic": "size",
+            "title": "Huge animals",
+            "question": "Find the huge animals.",
+            "icon": "topic-size",
+            "sizeBand": "huge",
+            "compareBand": "big",
+            "explain": "These are our huge examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Huge animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "huge"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-6njg63",
+          "seed": "size-huge:3",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-huge",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "deer",
+            "elephant",
+            "giraffe",
+            "rabbit",
+            "parakeet",
+            "cow"
+          ],
+          "answers": [
+            "elephant",
+            "giraffe"
+          ],
+          "exampleIds": [],
+          "expectedCount": 2,
+          "boardSignature": "cow|deer|elephant|giraffe|parakeet|rabbit",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-huge",
+            "topic": "size",
+            "title": "Huge animals",
+            "question": "Find the huge animals.",
+            "icon": "topic-size",
+            "sizeBand": "huge",
+            "compareBand": "big",
+            "explain": "These are our huge examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Huge animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "huge"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-1gs4gpb",
+          "seed": "size-huge:4",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-huge",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "elephant",
+            "zebra",
+            "giraffe",
+            "coyote",
+            "pigeon",
+            "lion"
+          ],
+          "answers": [
+            "giraffe",
+            "elephant"
+          ],
+          "exampleIds": [],
+          "expectedCount": 2,
+          "boardSignature": "coyote|elephant|giraffe|lion|pigeon|zebra",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-huge",
+            "topic": "size",
+            "title": "Huge animals",
+            "question": "Find the huge animals.",
+            "icon": "topic-size",
+            "sizeBand": "huge",
+            "compareBand": "big",
+            "explain": "These are our huge examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Huge animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "huge"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        }
+      ]
+    },
+    {
+      "name": "four-animal-size",
+      "iterations": 1000,
+      "emitted": 1000,
+      "unavailable": 0,
+      "counts": {
+        "4/2": 500,
+        "3/1": 216,
+        "3/2": 284
+      },
+      "uniqueBoards": 5,
+      "repeatedPractice": 854,
+      "singleAnswerRounds": 216,
+      "durationMs": 685,
+      "sample": [
+        {
+          "id": "round-17uxr2g",
+          "seed": "four-animal-size:0",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-small",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "ant",
+            "hummingbird",
+            "cricket",
+            "parakeet"
+          ],
+          "answers": [
+            "parakeet",
+            "hummingbird"
+          ],
+          "exampleIds": [
+            "hamster",
+            "squirrel"
+          ],
+          "expectedCount": 2,
+          "boardSignature": "ant|cricket|hummingbird|parakeet",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-small",
+            "topic": "size",
+            "title": "Small animals",
+            "question": "Find the small animals.",
+            "icon": "topic-size",
+            "sizeBand": "small",
+            "compareBand": "tiny",
+            "explain": "These are our small examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Small animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "small"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-3ypw7p",
+          "seed": "four-animal-size:1",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-tiny",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "parakeet",
+            "hummingbird",
+            "cricket"
+          ],
+          "answers": [
+            "cricket"
+          ],
+          "exampleIds": [
+            "pill-bug",
+            "ant"
+          ],
+          "expectedCount": 1,
+          "boardSignature": "cricket|hummingbird|parakeet",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-tiny",
+            "topic": "size",
+            "title": "Tiny animals",
+            "question": "Find the tiny animals.",
+            "icon": "topic-size",
+            "sizeBand": "tiny",
+            "compareBand": "small",
+            "explain": "These are our tiny examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Tiny animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "tiny"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": true,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-dn4qvq",
+          "seed": "four-animal-size:2",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-small",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "hummingbird",
+            "cricket",
+            "ant",
+            "parakeet"
+          ],
+          "answers": [
+            "parakeet",
+            "hummingbird"
+          ],
+          "exampleIds": [
+            "hamster",
+            "pigeon"
+          ],
+          "expectedCount": 2,
+          "boardSignature": "ant|cricket|hummingbird|parakeet",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-small",
+            "topic": "size",
+            "title": "Small animals",
+            "question": "Find the small animals.",
+            "icon": "topic-size",
+            "sizeBand": "small",
+            "compareBand": "tiny",
+            "explain": "These are our small examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Small animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "small"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": true,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-1yxzq8",
+          "seed": "four-animal-size:3",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-tiny",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "ant",
+            "parakeet",
+            "cricket"
+          ],
+          "answers": [
+            "ant",
+            "cricket"
+          ],
+          "exampleIds": [
+            "bee",
+            "pill-bug"
+          ],
+          "expectedCount": 2,
+          "boardSignature": "ant|cricket|parakeet",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-tiny",
+            "topic": "size",
+            "title": "Tiny animals",
+            "question": "Find the tiny animals.",
+            "icon": "topic-size",
+            "sizeBand": "tiny",
+            "compareBand": "small",
+            "explain": "These are our tiny examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Tiny animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "tiny"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": true,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-t9uqac",
+          "seed": "four-animal-size:4",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-small",
+          "topic": "size",
+          "topicFilter": "size",
+          "guide": "boy",
+          "options": [
+            "hummingbird",
+            "parakeet",
+            "ant",
+            "cricket"
+          ],
+          "answers": [
+            "hummingbird",
+            "parakeet"
+          ],
+          "exampleIds": [
+            "rabbit",
+            "hamster"
+          ],
+          "expectedCount": 2,
+          "boardSignature": "ant|cricket|hummingbird|parakeet",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-small",
+            "topic": "size",
+            "title": "Small animals",
+            "question": "Find the small animals.",
+            "icon": "topic-size",
+            "sizeBand": "small",
+            "compareBand": "tiny",
+            "explain": "These are our small examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Small animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "small"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": true,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        }
+      ]
+    },
+    {
+      "name": "partial-collections",
+      "iterations": 2000,
+      "emitted": 1999,
+      "unavailable": 1,
+      "counts": {
+        "6/1": 171,
+        "4/2": 637,
+        "6/2": 291,
+        "4/3": 235,
+        "4/1": 206,
+        "3/2": 82,
+        "6/4": 111,
+        "3/1": 33,
+        "6/3": 225,
+        "6/5": 8
+      },
+      "uniqueBoards": 1966,
+      "repeatedPractice": 0,
+      "singleAnswerRounds": 410,
+      "durationMs": 1172,
+      "sample": [
+        {
+          "id": "round-18ns5hw",
+          "seed": "partial-collections:0",
+          "generatorVersion": "3.07.1",
+          "conceptId": "group-birds",
+          "topic": "family",
+          "topicFilter": "",
+          "guide": "boy",
+          "options": [
+            "goldfish",
+            "worm",
+            "hummingbird",
+            "pig",
+            "crab",
+            "raccoon"
+          ],
+          "answers": [
+            "hummingbird"
+          ],
+          "exampleIds": [
+            "crow",
+            "penguin"
+          ],
+          "expectedCount": 1,
+          "boardSignature": "crab|goldfish|hummingbird|pig|raccoon|worm",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "group-birds",
+            "topic": "family",
+            "title": "Birds",
+            "question": "Which animals are birds?",
+            "icon": "feature-feather",
+            "explain": "Birds have feathers, and their babies hatch from eggs. Some birds do not fly. Other animal groups can lay eggs too, so an egg alone does not mean bird.",
+            "hint": "Look at the feather AND the eggs. Match the bird group, not every animal that can fly or lay eggs.",
+            "level": "starter",
+            "source": "groups",
+            "cueLabel": "Feathers + eggs",
+            "cueAsset": "bird-feather-eggs",
+            "sources": [
+              "https://animals.sandiegozoo.org/animals/birds"
+            ],
+            "predicate": {
+              "domain": "group",
+              "value": "bird"
+            },
+            "contentRevision": "v3.07-attributes-1",
+            "examplePolicy": "optional-group",
+            "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-uve0ix",
+          "seed": "partial-collections:1",
+          "generatorVersion": "3.07.1",
+          "conceptId": "seed-food",
+          "topic": "food",
+          "topicFilter": "",
+          "guide": "boy",
+          "options": [
+            "spider",
+            "parakeet",
+            "pigeon",
+            "penguin"
+          ],
+          "answers": [
+            "parakeet",
+            "pigeon"
+          ],
+          "exampleIds": [
+            "chicken",
+            "crow"
+          ],
+          "expectedCount": 2,
+          "boardSignature": "parakeet|penguin|pigeon|spider",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "seed-food",
+            "topic": "food",
+            "title": "Seeds and grains",
+            "question": "Which animals eat seeds or grains?",
+            "icon": "food-seeds-grains",
+            "explain": "Seeds and grains are plant foods. Different animal groups can share a food without being close relatives.",
+            "hint": "The picture is in a food bowl: find animals that EAT it, not animals that look like it.",
+            "level": "starter",
+            "source": "v203",
+            "cueLabel": "Seeds and grains",
+            "predicate": {
+              "domain": "food",
+              "value": "seeds-grains"
+            },
+            "contentRevision": "v3.07-attributes-1",
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-awoxay",
+          "seed": "partial-collections:2",
+          "generatorVersion": "3.07.1",
+          "conceptId": "size-small",
+          "topic": "size",
+          "topicFilter": "",
+          "guide": "boy",
+          "options": [
+            "lion",
+            "zebra",
+            "panda-bear",
+            "hamster",
+            "wild-rabbit",
+            "horse"
+          ],
+          "answers": [
+            "hamster",
+            "wild-rabbit"
+          ],
+          "exampleIds": [
+            "parakeet",
+            "guinea-pig"
+          ],
+          "expectedCount": 2,
+          "boardSignature": "hamster|horse|lion|panda-bear|wild-rabbit|zebra",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "size-small",
+            "topic": "size",
+            "title": "Small animals",
+            "question": "Find the small animals.",
+            "icon": "topic-size",
+            "sizeBand": "small",
+            "compareBand": "tiny",
+            "explain": "These are our small examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
+            "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
+            "level": "starter",
+            "source": "v304-curated-journal-bands",
+            "cueLabel": "Small animals",
+            "contentRevision": "v3.07-attributes-1",
+            "predicate": {
+              "domain": "size",
+              "value": "small"
+            },
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-1n0257t",
+          "seed": "partial-collections:3",
+          "generatorVersion": "3.07.1",
+          "conceptId": "grassland-home",
+          "topic": "habitat",
+          "topicFilter": "",
+          "guide": "boy",
+          "options": [
+            "polar-bear",
+            "cow",
+            "frog",
+            "goat"
+          ],
+          "answers": [
+            "cow",
+            "goat"
+          ],
+          "exampleIds": [
+            "lion",
+            "zebra"
+          ],
+          "expectedCount": 2,
+          "boardSignature": "cow|frog|goat|polar-bear",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "grassland-home",
+            "topic": "habitat",
+            "title": "Open grasslands",
+            "question": "Which animals match our open-grassland examples?",
+            "icon": "habitat-grassland",
+            "explain": "Open grassy places can support very different animals. Sharing a habitat does not make animals one family.",
+            "hint": "Look at the open grass, not a zoo gate.",
+            "level": "starter",
+            "source": "v203",
+            "cueLabel": "Grasslands",
+            "predicate": {
+              "domain": "habitat",
+              "value": "grassland"
+            },
+            "contentRevision": "v3.07-attributes-1",
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-v9pt21",
+          "seed": "partial-collections:4",
+          "generatorVersion": "3.07.1",
+          "conceptId": "relatives-dogs",
+          "topic": "family",
+          "topicFilter": "",
+          "guide": "boy",
+          "options": [
+            "owl",
+            "goldfish",
+            "crow",
+            "deer",
+            "squirrel",
+            "dog"
+          ],
+          "answers": [
+            "dog"
+          ],
+          "exampleIds": [
+            "coyote"
+          ],
+          "expectedCount": 1,
+          "boardSignature": "crow|deer|dog|goldfish|owl|squirrel",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "relatives-dogs",
+            "topic": "family",
+            "title": "Dog relatives",
+            "question": "Which animals belong with these dog relatives?",
+            "icon": "feature-fur",
+            "explain": "Dogs and coyotes belong to the dog family. Being related does not make a wild animal a pet.",
+            "hint": "Look at the example relatives. Similar colors alone do not make a family.",
+            "level": "relationships",
+            "source": "families",
+            "cueLabel": "Dog relatives",
+            "predicate": {
+              "domain": "relatives",
+              "value": "canine"
+            },
+            "contentRevision": "v3.07-attributes-1",
+            "examplePolicy": "required-related",
+            "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        }
+      ]
+    },
+    {
+      "name": "family-only",
+      "iterations": 1000,
+      "emitted": 1000,
+      "unavailable": 0,
+      "counts": {
+        "6/2": 431,
+        "6/1": 290,
+        "6/3": 218,
+        "6/4": 61
+      },
+      "uniqueBoards": 1000,
+      "repeatedPractice": 0,
+      "singleAnswerRounds": 290,
+      "durationMs": 922,
+      "sample": [
+        {
+          "id": "round-zvpoaa",
+          "seed": "family-only:0",
+          "generatorVersion": "3.07.1",
+          "conceptId": "group-insects",
+          "topic": "family",
+          "topicFilter": "family",
+          "guide": "boy",
+          "options": [
+            "tiger",
+            "crow",
+            "bee",
+            "snail",
+            "goat",
+            "ant"
+          ],
+          "answers": [
+            "bee",
+            "ant"
+          ],
+          "exampleIds": [
+            "butterfly",
+            "ladybug"
+          ],
+          "expectedCount": 2,
+          "boardSignature": "ant|bee|crow|goat|snail|tiger",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "group-insects",
+            "topic": "family",
+            "title": "Adult insects",
+            "question": "Which animals are adult insects?",
+            "icon": "feature-insect",
+            "explain": "Adult insects have six legs. Antennae are not legs. Spiders have eight legs and belong to a different group.",
+            "hint": "Look closely at the feature and the animal examples.",
+            "level": "starter",
+            "source": "groups",
+            "cueLabel": "Six legs (adult)",
+            "predicate": {
+              "domain": "group",
+              "value": "insect"
+            },
+            "contentRevision": "v3.07-attributes-1",
+            "examplePolicy": "optional-group",
+            "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-1ge6jto",
+          "seed": "family-only:1",
+          "generatorVersion": "3.07.1",
+          "conceptId": "relatives-dogs",
+          "topic": "family",
+          "topicFilter": "family",
+          "guide": "boy",
+          "options": [
+            "rabbit",
+            "pill-bug",
+            "coyote",
+            "frog",
+            "raccoon",
+            "ladybug"
+          ],
+          "answers": [
+            "coyote"
+          ],
+          "exampleIds": [
+            "dog"
+          ],
+          "expectedCount": 1,
+          "boardSignature": "coyote|frog|ladybug|pill-bug|rabbit|raccoon",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "relatives-dogs",
+            "topic": "family",
+            "title": "Dog relatives",
+            "question": "Which animals belong with these dog relatives?",
+            "icon": "feature-fur",
+            "explain": "Dogs and coyotes belong to the dog family. Being related does not make a wild animal a pet.",
+            "hint": "Look at the example relatives. Similar colors alone do not make a family.",
+            "level": "relationships",
+            "source": "families",
+            "cueLabel": "Dog relatives",
+            "predicate": {
+              "domain": "relatives",
+              "value": "canine"
+            },
+            "contentRevision": "v3.07-attributes-1",
+            "examplePolicy": "required-related",
+            "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-1c2e1fa",
+          "seed": "family-only:2",
+          "generatorVersion": "3.07.1",
+          "conceptId": "group-birds",
+          "topic": "family",
+          "topicFilter": "family",
+          "guide": "boy",
+          "options": [
+            "chicken",
+            "hamster",
+            "pelican",
+            "penguin",
+            "panda-bear",
+            "small-lizard"
+          ],
+          "answers": [
+            "penguin",
+            "pelican",
+            "chicken"
+          ],
+          "exampleIds": [
+            "seagull",
+            "parakeet"
+          ],
+          "expectedCount": 3,
+          "boardSignature": "chicken|hamster|panda-bear|pelican|penguin|small-lizard",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "group-birds",
+            "topic": "family",
+            "title": "Birds",
+            "question": "Which animals are birds?",
+            "icon": "feature-feather",
+            "explain": "Birds have feathers, and their babies hatch from eggs. Some birds do not fly. Other animal groups can lay eggs too, so an egg alone does not mean bird.",
+            "hint": "Look at the feather AND the eggs. Match the bird group, not every animal that can fly or lay eggs.",
+            "level": "starter",
+            "source": "groups",
+            "cueLabel": "Feathers + eggs",
+            "cueAsset": "bird-feather-eggs",
+            "sources": [
+              "https://animals.sandiegozoo.org/animals/birds"
+            ],
+            "predicate": {
+              "domain": "group",
+              "value": "bird"
+            },
+            "contentRevision": "v3.07-attributes-1",
+            "examplePolicy": "optional-group",
+            "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-1xop9ia",
+          "seed": "family-only:3",
+          "generatorVersion": "3.07.1",
+          "conceptId": "relatives-horses",
+          "topic": "family",
+          "topicFilter": "family",
+          "guide": "boy",
+          "options": [
+            "polar-bear",
+            "zebra",
+            "squirrel",
+            "cat",
+            "lion",
+            "spider"
+          ],
+          "answers": [
+            "zebra"
+          ],
+          "exampleIds": [
+            "horse",
+            "donkey"
+          ],
+          "expectedCount": 1,
+          "boardSignature": "cat|lion|polar-bear|spider|squirrel|zebra",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "relatives-horses",
+            "topic": "family",
+            "title": "Horse relatives",
+            "question": "Which animals belong with these horse relatives?",
+            "icon": "topic-family",
+            "explain": "Horses, donkeys, and zebras belong to the horse family. Stripes are not needed to be in this family.",
+            "hint": "Look at the example relatives. Similar colors alone do not make a family.",
+            "level": "relationships",
+            "source": "families",
+            "cueLabel": "Horse relatives",
+            "predicate": {
+              "domain": "relatives",
+              "value": "equine"
+            },
+            "contentRevision": "v3.07-attributes-1",
+            "examplePolicy": "required-related",
+            "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-1muf1ig",
+          "seed": "family-only:4",
+          "generatorVersion": "3.07.1",
+          "conceptId": "relatives-rodents",
+          "topic": "family",
+          "topicFilter": "family",
+          "guide": "boy",
+          "options": [
+            "squirrel",
+            "butterfly",
+            "hamster",
+            "giraffe",
+            "worm",
+            "donkey"
+          ],
+          "answers": [
+            "hamster",
+            "squirrel"
+          ],
+          "exampleIds": [
+            "capybara",
+            "guinea-pig"
+          ],
+          "expectedCount": 2,
+          "boardSignature": "butterfly|donkey|giraffe|hamster|squirrel|worm",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "relatives-rodents",
+            "topic": "family",
+            "title": "Rodents",
+            "question": "Which animals belong with these rodents?",
+            "icon": "topic-family",
+            "explain": "Hamsters, guinea pigs, squirrels, and capybaras are rodents. This is a broader group, not one close biological family.",
+            "hint": "Look at the example relatives. Similar colors alone do not make a family.",
+            "level": "relationships",
+            "source": "families",
+            "cueLabel": "Rodents",
+            "predicate": {
+              "domain": "relatives",
+              "value": "rodent"
+            },
+            "contentRevision": "v3.07-attributes-1",
+            "examplePolicy": "required-related",
+            "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        }
+      ]
+    },
+    {
+      "name": "food-only",
+      "iterations": 1000,
+      "emitted": 1000,
+      "unavailable": 0,
+      "counts": {
+        "6/3": 380,
+        "6/2": 258,
+        "6/4": 159,
+        "6/1": 203
+      },
+      "uniqueBoards": 928,
+      "repeatedPractice": 0,
+      "singleAnswerRounds": 203,
+      "durationMs": 476,
+      "sample": [
+        {
+          "id": "round-brmla6",
+          "seed": "food-only:0",
+          "generatorVersion": "3.07.1",
+          "conceptId": "fish-food",
+          "topic": "food",
+          "topicFilter": "food",
+          "guide": "boy",
+          "options": [
+            "sheep",
+            "penguin",
+            "polar-bear",
+            "zebra",
+            "seagull",
+            "rabbit"
+          ],
+          "answers": [
+            "penguin",
+            "seagull",
+            "polar-bear"
+          ],
+          "exampleIds": [
+            "crocodile",
+            "pelican"
+          ],
+          "expectedCount": 3,
+          "boardSignature": "penguin|polar-bear|rabbit|seagull|sheep|zebra",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "fish-food",
+            "topic": "food",
+            "title": "Fish for dinner",
+            "question": "Which animals eat fish?",
+            "icon": "food-fish",
+            "explain": "These animals can eat fish. An animal can have more than one kind of food.",
+            "hint": "The picture is in a food bowl: find animals that EAT it, not animals that look like it.",
+            "level": "starter",
+            "source": "v203",
+            "cueLabel": "Fish",
+            "sources": [
+              "https://www.allaboutbirds.org/guide/Western_Gull/lifehistory",
+              "https://www.allaboutbirds.org/guide/Brown_Pelican/lifehistory"
+            ],
+            "predicate": {
+              "domain": "food",
+              "value": "fish"
+            },
+            "contentRevision": "v3.07-attributes-1",
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-1cqpe24",
+          "seed": "food-only:1",
+          "generatorVersion": "3.07.1",
+          "conceptId": "nectar-food",
+          "topic": "food",
+          "topicFilter": "food",
+          "guide": "boy",
+          "options": [
+            "hummingbird",
+            "cow",
+            "guinea-pig",
+            "butterfly",
+            "tiger",
+            "dog"
+          ],
+          "answers": [
+            "butterfly",
+            "hummingbird"
+          ],
+          "exampleIds": [
+            "bee"
+          ],
+          "expectedCount": 2,
+          "boardSignature": "butterfly|cow|dog|guinea-pig|hummingbird|tiger",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "nectar-food",
+            "topic": "food",
+            "title": "Flower nectar",
+            "question": "Which animals drink nectar from flowers?",
+            "icon": "food-nectar",
+            "explain": "Nectar is a sweet liquid in flowers. A bee, a butterfly, and a hummingbird can share this food.",
+            "hint": "Nectar is a liquid in flowers. Which animals drink it?",
+            "level": "starter",
+            "source": "v203",
+            "cueLabel": "Flower nectar",
+            "predicate": {
+              "domain": "food",
+              "value": "nectar"
+            },
+            "contentRevision": "v3.07-attributes-1",
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-crxaxs",
+          "seed": "food-only:2",
+          "generatorVersion": "3.07.1",
+          "conceptId": "grass-food",
+          "topic": "food",
+          "topicFilter": "food",
+          "guide": "boy",
+          "options": [
+            "deer",
+            "cat",
+            "small-lizard",
+            "crocodile",
+            "goat",
+            "lion"
+          ],
+          "answers": [
+            "goat",
+            "deer"
+          ],
+          "exampleIds": [
+            "zebra",
+            "cow"
+          ],
+          "expectedCount": 2,
+          "boardSignature": "cat|crocodile|deer|goat|lion|small-lizard",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "grass-food",
+            "topic": "food",
+            "title": "Grass and hay",
+            "question": "Which animals eat grass or hay?",
+            "icon": "food-grass-hay",
+            "explain": "These animals eat grass or hay. Some eat other plants too. This is a diet lesson, not an invitation to feed animals.",
+            "hint": "The picture is in a food bowl: find animals that EAT it, not animals that look like it.",
+            "level": "starter",
+            "source": "v203",
+            "cueLabel": "Grass and hay",
+            "predicate": {
+              "domain": "food",
+              "value": "grass-hay"
+            },
+            "contentRevision": "v3.07-attributes-1",
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-10fk0hr",
+          "seed": "food-only:3",
+          "generatorVersion": "3.07.1",
+          "conceptId": "fruit-food",
+          "topic": "food",
+          "topicFilter": "food",
+          "guide": "boy",
+          "options": [
+            "frog",
+            "monkey",
+            "parakeet",
+            "polar-bear",
+            "crow",
+            "raccoon"
+          ],
+          "answers": [
+            "crow",
+            "raccoon",
+            "parakeet",
+            "monkey"
+          ],
+          "exampleIds": [
+            "coyote"
+          ],
+          "expectedCount": 4,
+          "boardSignature": "crow|frog|monkey|parakeet|polar-bear|raccoon",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "fruit-food",
+            "topic": "food",
+            "title": "Fruit",
+            "question": "Which animals eat fruit?",
+            "icon": "food-fruit",
+            "explain": "Fruit can be food for different kinds of animals. Some of these animals also eat other foods.",
+            "hint": "The picture is in a food bowl: find animals that EAT it, not animals that look like it.",
+            "level": "starter",
+            "source": "v203",
+            "cueLabel": "Fruit",
+            "predicate": {
+              "domain": "food",
+              "value": "fruit"
+            },
+            "contentRevision": "v3.07-attributes-1",
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-u66bwc",
+          "seed": "food-only:4",
+          "generatorVersion": "3.07.1",
+          "conceptId": "bamboo-food",
+          "topic": "food",
+          "topicFilter": "food",
+          "guide": "boy",
+          "options": [
+            "small-lizard",
+            "penguin",
+            "tiger",
+            "crocodile",
+            "spider",
+            "panda-bear"
+          ],
+          "answers": [
+            "panda-bear"
+          ],
+          "exampleIds": [],
+          "expectedCount": 1,
+          "boardSignature": "crocodile|panda-bear|penguin|small-lizard|spider|tiger",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "bamboo-food",
+            "topic": "food",
+            "title": "Bamboo",
+            "question": "Which animal is especially known for eating bamboo?",
+            "icon": "food-bamboo",
+            "explain": "Bamboo is a plant. Giant pandas spend much of their feeding time eating bamboo.",
+            "hint": "The picture is in a food bowl: find animals that EAT it, not animals that look like it.",
+            "level": "starter",
+            "source": "v203",
+            "cueLabel": "Bamboo",
+            "predicate": {
+              "domain": "food",
+              "value": "bamboo"
+            },
+            "contentRevision": "v3.07-attributes-1",
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        }
+      ]
+    },
+    {
+      "name": "habitat-only",
+      "iterations": 1000,
+      "emitted": 1000,
+      "unavailable": 0,
+      "counts": {
+        "6/3": 479,
+        "6/2": 218,
+        "6/4": 244,
+        "6/1": 59
+      },
+      "uniqueBoards": 625,
+      "repeatedPractice": 0,
+      "singleAnswerRounds": 59,
+      "durationMs": 491,
+      "sample": [
+        {
+          "id": "round-ocyhjm",
+          "seed": "habitat-only:0",
+          "generatorVersion": "3.07.1",
+          "conceptId": "garden-home",
+          "topic": "habitat",
+          "topicFilter": "habitat",
+          "guide": "boy",
+          "options": [
+            "crocodile",
+            "giraffe",
+            "rabbit",
+            "spider",
+            "butterfly",
+            "zebra"
+          ],
+          "answers": [
+            "spider",
+            "rabbit",
+            "butterfly"
+          ],
+          "exampleIds": [
+            "snail",
+            "bee"
+          ],
+          "expectedCount": 3,
+          "boardSignature": "butterfly|crocodile|giraffe|rabbit|spider|zebra",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "garden-home",
+            "topic": "habitat",
+            "title": "Garden visitors",
+            "question": "Which animals match our garden examples?",
+            "icon": "topic-habitat",
+            "explain": "A garden can be a place to notice insects, birds, and other small animals. Observe them gently without disturbing them.",
+            "hint": "Look for animals you might notice around flowers and leaves.",
+            "level": "starter",
+            "source": "v203",
+            "cueLabel": "Gardens",
+            "predicate": {
+              "domain": "habitat",
+              "value": "garden"
+            },
+            "contentRevision": "v3.07-attributes-1",
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-aqpp6m",
+          "seed": "habitat-only:1",
+          "generatorVersion": "3.07.1",
+          "conceptId": "forest-home",
+          "topic": "habitat",
+          "topicFilter": "habitat",
+          "guide": "boy",
+          "options": [
+            "goldfish",
+            "deer",
+            "coyote",
+            "polar-bear",
+            "penguin",
+            "panda-bear"
+          ],
+          "answers": [
+            "panda-bear",
+            "deer",
+            "coyote"
+          ],
+          "exampleIds": [
+            "monkey",
+            "raccoon"
+          ],
+          "expectedCount": 3,
+          "boardSignature": "coyote|deer|goldfish|panda-bear|penguin|polar-bear",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "forest-home",
+            "topic": "habitat",
+            "title": "Forest homes",
+            "question": "Which animals match our forest examples?",
+            "icon": "habitat-forest",
+            "explain": "Forests provide trees and shelter. These are forest examples from our journal; some animals also use other habitats.",
+            "hint": "Look at the forest scene and recall the animals beside it.",
+            "level": "starter",
+            "source": "v203",
+            "cueLabel": "Forests",
+            "predicate": {
+              "domain": "habitat",
+              "value": "forest"
+            },
+            "contentRevision": "v3.07-attributes-1",
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-8i4py6",
+          "seed": "habitat-only:2",
+          "generatorVersion": "3.07.1",
+          "conceptId": "coast-habitat",
+          "topic": "habitat",
+          "topicFilter": "habitat",
+          "guide": "boy",
+          "options": [
+            "seagull",
+            "hamster",
+            "horse",
+            "cow",
+            "crab",
+            "pelican"
+          ],
+          "answers": [
+            "crab",
+            "pelican",
+            "seagull"
+          ],
+          "exampleIds": [
+            "penguin"
+          ],
+          "expectedCount": 3,
+          "boardSignature": "cow|crab|hamster|horse|pelican|seagull",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "coast-habitat",
+            "topic": "habitat",
+            "title": "By the sea",
+            "question": "Which animals can live along the sea shore?",
+            "icon": "habitat-coast",
+            "explain": "Gulls, pelicans, and shore crabs find food near the coast. Observe shore animals with a grown-up.",
+            "hint": "Look for animals that live by the salty sea.",
+            "source": "v304-new-coastal",
+            "cueLabel": "Coasts and shores",
+            "sources": [
+              "https://www.allaboutbirds.org/guide/Western_Gull/lifehistory",
+              "https://www.allaboutbirds.org/guide/Brown_Pelican/lifehistory",
+              "https://cdfwmarine.wordpress.com/2015/11/18/creature-feature-red-rock-crab/"
+            ],
+            "predicate": {
+              "domain": "habitat",
+              "value": "coast"
+            },
+            "contentRevision": "v3.07-attributes-1",
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-rfhd76",
+          "seed": "habitat-only:3",
+          "generatorVersion": "3.07.1",
+          "conceptId": "grassland-home",
+          "topic": "habitat",
+          "topicFilter": "habitat",
+          "guide": "boy",
+          "options": [
+            "elephant",
+            "polar-bear",
+            "sheep",
+            "penguin",
+            "frog",
+            "owl"
+          ],
+          "answers": [
+            "elephant",
+            "owl",
+            "sheep"
+          ],
+          "exampleIds": [
+            "horse",
+            "goat"
+          ],
+          "expectedCount": 3,
+          "boardSignature": "elephant|frog|owl|penguin|polar-bear|sheep",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "grassland-home",
+            "topic": "habitat",
+            "title": "Open grasslands",
+            "question": "Which animals match our open-grassland examples?",
+            "icon": "habitat-grassland",
+            "explain": "Open grassy places can support very different animals. Sharing a habitat does not make animals one family.",
+            "hint": "Look at the open grass, not a zoo gate.",
+            "level": "starter",
+            "source": "v203",
+            "cueLabel": "Grasslands",
+            "predicate": {
+              "domain": "habitat",
+              "value": "grassland"
+            },
+            "contentRevision": "v3.07-attributes-1",
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        },
+        {
+          "id": "round-14mhfvp",
+          "seed": "habitat-only:4",
+          "generatorVersion": "3.07.1",
+          "conceptId": "freshwater-home",
+          "topic": "habitat",
+          "topicFilter": "habitat",
+          "guide": "boy",
+          "options": [
+            "cat",
+            "polar-bear",
+            "crocodile",
+            "turtle",
+            "guinea-pig",
+            "hamster"
+          ],
+          "answers": [
+            "turtle",
+            "crocodile"
+          ],
+          "exampleIds": [
+            "capybara",
+            "frog"
+          ],
+          "expectedCount": 2,
+          "boardSignature": "cat|crocodile|guinea-pig|hamster|polar-bear|turtle",
+          "contentRevision": "v3.07-attributes-1",
+          "concept": {
+            "id": "freshwater-home",
+            "topic": "habitat",
+            "title": "Fresh water",
+            "question": "Which animals match our pond and river examples?",
+            "icon": "habitat-pond",
+            "explain": "Ponds and rivers contain fresh water. Some animals live in it; others spend time at its edges. This is different from an ocean coast.",
+            "hint": "Match the pond or river to our examples.",
+            "level": "starter",
+            "source": "v203",
+            "cueLabel": "Fresh water",
+            "predicate": {
+              "domain": "habitat",
+              "value": "freshwater"
+            },
+            "contentRevision": "v3.07-attributes-1",
+            "examplePolicy": "optional-on-help",
+            "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
+          },
+          "repeatPractice": false,
+          "scarce": false,
+          "sourceReview": "Scoped catalog data; independent content signoff remains a release gate."
+        }
+      ]
+    },
+    {
+      "name": "balanced-weight-fixture-4",
+      "iterations": 10000,
+      "counts": {
+        "1": 983,
+        "2": 6036,
+        "3": 2981
+      }
+    },
+    {
+      "name": "balanced-weight-fixture-6",
+      "iterations": 10000,
+      "counts": {
+        "1": 980,
+        "2": 3047,
+        "3": 3986,
+        "4": 1987
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic generation verifies code invariants, not scientific truth or child comprehension.",
+    "Inherited food/habitat contrast scope retained with provenance; missing facts are UNKNOWN.",
+    "Size grading uses retained journal conventions, not measured cross-species thresholds."
+  ]
+}

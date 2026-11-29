@@ -25,6 +25,58 @@ window.ANIMALS_DATA = [
       "band": null,
       "eligible": false,
       "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "mammal",
+        "relatedGroupId": "canine",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "range",
+          "bands": [
+            "small",
+            "medium",
+            "big"
+          ],
+          "label": "Small to big",
+          "note": "Dogs come in different sizes. These pictures show a range, not the size of the dog in your photograph."
+        },
+        "assessment": {
+          "state": "ambiguous",
+          "band": null,
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+      },
+      "food": {
+        "includes": [
+          "meat",
+          "plants"
+        ],
+        "excludes": [
+          "bamboo",
+          "nectar"
+        ],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "home"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -52,6 +104,60 @@ window.ANIMALS_DATA = [
       "band": null,
       "eligible": false,
       "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "mammal",
+        "relatedGroupId": "feline",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "example",
+          "bands": [
+            "small"
+          ],
+          "label": "Small",
+          "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+        },
+        "assessment": {
+          "state": "ambiguous",
+          "band": null,
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+      },
+      "food": {
+        "includes": [
+          "meat"
+        ],
+        "excludes": [
+          "bamboo",
+          "fruit",
+          "grass-hay",
+          "nectar",
+          "seeds-grains"
+        ],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "home"
+        ],
+        "excludes": [
+          "freshwater"
+        ],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -80,6 +186,59 @@ window.ANIMALS_DATA = [
       "band": "small",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "mammal",
+        "relatedGroupId": "lagomorph",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "small"
+          ],
+          "label": "Small",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "small",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "plants"
+        ],
+        "excludes": [
+          "fish",
+          "insects",
+          "nectar"
+        ],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "garden",
+          "home"
+        ],
+        "excludes": [
+          "coast"
+        ],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -108,6 +267,56 @@ window.ANIMALS_DATA = [
       "band": "small",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "mammal",
+        "relatedGroupId": "rodent",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "small"
+          ],
+          "label": "Small",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "small",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "plants",
+          "seeds-grains"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "home"
+        ],
+        "excludes": [
+          "coast",
+          "freshwater"
+        ],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -136,6 +345,60 @@ window.ANIMALS_DATA = [
       "band": "small",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "mammal",
+        "relatedGroupId": "rodent",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "small"
+          ],
+          "label": "Small",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "small",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "grass-hay",
+          "plants"
+        ],
+        "excludes": [
+          "fish",
+          "insects",
+          "nectar"
+        ],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "home"
+        ],
+        "excludes": [
+          "coast",
+          "freshwater"
+        ],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -164,6 +427,56 @@ window.ANIMALS_DATA = [
       "band": null,
       "eligible": false,
       "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "fish",
+        "relatedGroupId": "fish",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "example",
+          "bands": [
+            "tiny"
+          ],
+          "label": "Tiny",
+          "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+        },
+        "assessment": {
+          "state": "ambiguous",
+          "band": null,
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+      },
+      "food": {
+        "includes": [
+          "fish-feed",
+          "plants"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "water"
+        ],
+        "excludes": [
+          "forest",
+          "grassland"
+        ],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -193,6 +506,54 @@ window.ANIMALS_DATA = [
       "band": null,
       "eligible": false,
       "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "reptile",
+        "relatedGroupId": "turtle",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "example",
+          "bands": [
+            "small"
+          ],
+          "label": "Small",
+          "note": "Turtles come in very different sizes. This card illustrates a small turtle, not every turtle species."
+        },
+        "assessment": {
+          "state": "ambiguous",
+          "band": null,
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+      },
+      "food": {
+        "includes": [
+          "insects",
+          "plants"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "freshwater",
+          "water"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -222,6 +583,54 @@ window.ANIMALS_DATA = [
       "band": "small",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "bird",
+        "relatedGroupId": "other-birds",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "small"
+          ],
+          "label": "Small",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "small",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "fruit",
+          "seeds-grains"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "home",
+          "tree"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -250,6 +659,59 @@ window.ANIMALS_DATA = [
       "band": "big",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "mammal",
+        "relatedGroupId": "bovine",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "big"
+          ],
+          "label": "Large",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "big",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "grass-hay"
+        ],
+        "excludes": [
+          "fish",
+          "insects",
+          "nectar"
+        ],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "farm",
+          "grassland"
+        ],
+        "excludes": [
+          "coast"
+        ],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -279,6 +741,59 @@ window.ANIMALS_DATA = [
       "band": "big",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "mammal",
+        "relatedGroupId": "equine",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "big"
+          ],
+          "label": "Large",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "big",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "grass-hay"
+        ],
+        "excludes": [
+          "fish",
+          "insects",
+          "nectar"
+        ],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "farm",
+          "grassland"
+        ],
+        "excludes": [
+          "coast"
+        ],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -307,6 +822,53 @@ window.ANIMALS_DATA = [
       "band": null,
       "eligible": false,
       "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "mammal",
+        "relatedGroupId": "porcine",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "example",
+          "bands": [
+            "medium"
+          ],
+          "label": "Medium",
+          "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+        },
+        "assessment": {
+          "state": "ambiguous",
+          "band": null,
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+      },
+      "food": {
+        "includes": [
+          "plants",
+          "seeds-grains"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "farm"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -335,6 +897,57 @@ window.ANIMALS_DATA = [
       "band": "medium",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "mammal",
+        "relatedGroupId": "caprine",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "medium"
+          ],
+          "label": "Medium",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "medium",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "grass-hay"
+        ],
+        "excludes": [
+          "fish",
+          "insects",
+          "nectar"
+        ],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "farm",
+          "grassland"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -364,6 +977,60 @@ window.ANIMALS_DATA = [
       "band": "medium",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "mammal",
+        "relatedGroupId": "caprine",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "medium"
+          ],
+          "label": "Medium",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "medium",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "grass-hay",
+          "plants"
+        ],
+        "excludes": [
+          "fish",
+          "insects",
+          "nectar"
+        ],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "farm",
+          "grassland"
+        ],
+        "excludes": [
+          "coast"
+        ],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -392,6 +1059,53 @@ window.ANIMALS_DATA = [
       "band": null,
       "eligible": false,
       "note": "Broad card covering different breeds/species and body sizes. Excluded from size grading until its exact adult example and band boundaries are reviewed; other learning activities remain available."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "bird",
+        "relatedGroupId": "other-birds",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "example",
+          "bands": [
+            "small"
+          ],
+          "label": "Small",
+          "note": "This drawing shows a small adult chicken. Breeds vary; the photograph is not being measured."
+        },
+        "assessment": {
+          "state": "ambiguous",
+          "band": null,
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad card covering different breeds/species and body sizes. Excluded from size grading until its exact adult example and band boundaries are reviewed; other learning activities remain available."
+      },
+      "food": {
+        "includes": [
+          "insects",
+          "seeds-grains"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "farm"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -421,6 +1135,54 @@ window.ANIMALS_DATA = [
       "band": null,
       "eligible": false,
       "note": "Broad card covering different breeds/species and body sizes. Excluded from size grading until its exact adult example and band boundaries are reviewed; other learning activities remain available."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "bird",
+        "relatedGroupId": "other-birds",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "example",
+          "bands": [
+            "small"
+          ],
+          "label": "Small",
+          "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+        },
+        "assessment": {
+          "state": "ambiguous",
+          "band": null,
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad card covering different breeds/species and body sizes. Excluded from size grading until its exact adult example and band boundaries are reviewed; other learning activities remain available."
+      },
+      "food": {
+        "includes": [
+          "insects",
+          "plants"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "farm",
+          "freshwater"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -449,6 +1211,55 @@ window.ANIMALS_DATA = [
       "band": "big",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "mammal",
+        "relatedGroupId": "equine",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "big"
+          ],
+          "label": "Large",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "big",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "grass-hay"
+        ],
+        "excludes": [
+          "fish",
+          "insects"
+        ],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "farm"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -478,6 +1289,53 @@ window.ANIMALS_DATA = [
       "band": "tiny",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "insect",
+        "relatedGroupId": "other-insects",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "tiny"
+          ],
+          "label": "Tiny",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "tiny",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "plants"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "city",
+          "soil"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -506,6 +1364,54 @@ window.ANIMALS_DATA = [
       "band": "tiny",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "insect",
+        "relatedGroupId": "other-insects",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "tiny"
+          ],
+          "label": "Tiny",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "tiny",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "nectar"
+        ],
+        "excludes": [
+          "fish"
+        ],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "garden"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -534,6 +1440,55 @@ window.ANIMALS_DATA = [
       "band": "tiny",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "insect",
+        "relatedGroupId": "other-insects",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "tiny"
+          ],
+          "label": "Tiny",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "tiny",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "nectar"
+        ],
+        "excludes": [
+          "fish"
+        ],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "garden",
+          "park"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -562,6 +1517,53 @@ window.ANIMALS_DATA = [
       "band": "tiny",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "insect",
+        "relatedGroupId": "other-insects",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "tiny"
+          ],
+          "label": "Tiny",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "tiny",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "insects"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "garden",
+          "tree"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -590,6 +1592,56 @@ window.ANIMALS_DATA = [
       "band": null,
       "eligible": false,
       "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "annelid",
+        "relatedGroupId": "earthworm",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate.",
+        "sourceRefs": [
+          "https://australian.museum/learn/animals/worms/australian-earthworms/"
+        ]
+      },
+      "size": {
+        "display": {
+          "mode": "example",
+          "bands": [
+            "tiny"
+          ],
+          "label": "Tiny",
+          "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+        },
+        "assessment": {
+          "state": "ambiguous",
+          "band": null,
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+      },
+      "food": {
+        "includes": [
+          "leaf-litter",
+          "plants"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "soil"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -618,6 +1670,58 @@ window.ANIMALS_DATA = [
       "band": null,
       "eligible": false,
       "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "arachnid",
+        "relatedGroupId": "spider",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "example",
+          "bands": [
+            "tiny"
+          ],
+          "label": "Tiny",
+          "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+        },
+        "assessment": {
+          "state": "ambiguous",
+          "band": null,
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+      },
+      "food": {
+        "includes": [
+          "insects"
+        ],
+        "excludes": [
+          "bamboo",
+          "fruit",
+          "grass-hay",
+          "seeds-grains"
+        ],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "garden",
+          "home"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -646,6 +1750,56 @@ window.ANIMALS_DATA = [
       "band": null,
       "eligible": false,
       "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "mollusk",
+        "relatedGroupId": "gastropod",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate.",
+        "sourceRefs": [
+          "https://australian.museum/learn/animals/molluscs/snails-and-slugs/"
+        ]
+      },
+      "size": {
+        "display": {
+          "mode": "example",
+          "bands": [
+            "tiny"
+          ],
+          "label": "Tiny",
+          "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+        },
+        "assessment": {
+          "state": "ambiguous",
+          "band": null,
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+      },
+      "food": {
+        "includes": [
+          "plants"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "garden",
+          "soil"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -675,6 +1829,54 @@ window.ANIMALS_DATA = [
       "band": "tiny",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "insect",
+        "relatedGroupId": "other-insects",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "tiny"
+          ],
+          "label": "Tiny",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "tiny",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "insects",
+          "plants"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "garden",
+          "grassland"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -704,6 +1906,53 @@ window.ANIMALS_DATA = [
       "band": "tiny",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "crustacean",
+        "relatedGroupId": "isopod",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "tiny"
+          ],
+          "label": "Tiny",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "tiny",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "leaf-litter",
+          "plants"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "soil"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -733,6 +1982,54 @@ window.ANIMALS_DATA = [
       "band": "small",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "mammal",
+        "relatedGroupId": "rodent",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "small"
+          ],
+          "label": "Small",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "small",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "nuts",
+          "seeds-grains"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "park",
+          "tree"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -762,6 +2059,53 @@ window.ANIMALS_DATA = [
       "band": "small",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "bird",
+        "relatedGroupId": "other-birds",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "small"
+          ],
+          "label": "Small",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "small",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "seeds-grains"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "city",
+          "park"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -790,6 +2134,52 @@ window.ANIMALS_DATA = [
       "band": "small",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "bird",
+        "relatedGroupId": "other-birds",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "small"
+          ],
+          "label": "Small",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "small",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "nectar"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "garden"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -819,6 +2209,58 @@ window.ANIMALS_DATA = [
       "band": null,
       "eligible": false,
       "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "reptile",
+        "relatedGroupId": "lizard",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "example",
+          "bands": [
+            "tiny"
+          ],
+          "label": "Tiny",
+          "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+        },
+        "assessment": {
+          "state": "ambiguous",
+          "band": null,
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+      },
+      "food": {
+        "includes": [
+          "insects"
+        ],
+        "excludes": [
+          "bamboo",
+          "fruit",
+          "grass-hay",
+          "seeds-grains"
+        ],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "garden",
+          "rocky"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -847,6 +2289,59 @@ window.ANIMALS_DATA = [
       "band": null,
       "eligible": false,
       "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "amphibian",
+        "relatedGroupId": "frog",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "example",
+          "bands": [
+            "tiny"
+          ],
+          "label": "Tiny",
+          "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+        },
+        "assessment": {
+          "state": "ambiguous",
+          "band": null,
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+      },
+      "food": {
+        "includes": [
+          "insects"
+        ],
+        "excludes": [
+          "bamboo",
+          "fruit",
+          "grass-hay",
+          "seeds-grains"
+        ],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "freshwater"
+        ],
+        "excludes": [
+          "grassland"
+        ],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -876,6 +2371,54 @@ window.ANIMALS_DATA = [
       "band": "small",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "mammal",
+        "relatedGroupId": "lagomorph",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "small"
+          ],
+          "label": "Small",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "small",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "grass-hay",
+          "plants"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "grassland",
+          "park"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -906,6 +2449,54 @@ window.ANIMALS_DATA = [
       "band": null,
       "eligible": false,
       "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "bird",
+        "relatedGroupId": "other-birds",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "example",
+          "bands": [
+            "small"
+          ],
+          "label": "Small",
+          "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+        },
+        "assessment": {
+          "state": "ambiguous",
+          "band": null,
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+      },
+      "food": {
+        "includes": [
+          "fruit",
+          "seeds-grains"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "city",
+          "tree"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -935,6 +2526,54 @@ window.ANIMALS_DATA = [
       "band": "big",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "mammal",
+        "relatedGroupId": "cervid",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "big"
+          ],
+          "label": "Large",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "big",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "grass-hay",
+          "plants"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "forest",
+          "grassland"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -965,6 +2604,54 @@ window.ANIMALS_DATA = [
       "band": "medium",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "mammal",
+        "relatedGroupId": "procyonid",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "medium"
+          ],
+          "label": "Medium",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "medium",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "fruit",
+          "plants"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "city",
+          "forest"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -994,6 +2681,53 @@ window.ANIMALS_DATA = [
       "band": "medium",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "mammal",
+        "relatedGroupId": "rodent",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "medium"
+          ],
+          "label": "Medium",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "medium",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "grass-hay",
+          "plants"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "freshwater"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -1023,6 +2757,54 @@ window.ANIMALS_DATA = [
       "band": "medium",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "mammal",
+        "relatedGroupId": "canine",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "medium"
+          ],
+          "label": "Medium",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "medium",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "fruit",
+          "meat"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "forest",
+          "grassland"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -1051,6 +2833,60 @@ window.ANIMALS_DATA = [
       "band": "big",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "mammal",
+        "relatedGroupId": "feline",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "big"
+          ],
+          "label": "Large",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "big",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "meat"
+        ],
+        "excludes": [
+          "bamboo",
+          "fruit",
+          "grass-hay",
+          "nectar",
+          "seeds-grains"
+        ],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "grassland"
+        ],
+        "excludes": [
+          "garden"
+        ],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -1080,6 +2916,56 @@ window.ANIMALS_DATA = [
       "band": "huge",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "mammal",
+        "relatedGroupId": "elephant",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "huge"
+          ],
+          "label": "Huge",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "huge",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "plants"
+        ],
+        "excludes": [
+          "fish"
+        ],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "grassland"
+        ],
+        "excludes": [
+          "garden"
+        ],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -1108,6 +2994,57 @@ window.ANIMALS_DATA = [
       "band": "huge",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "mammal",
+        "relatedGroupId": "giraffid",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "huge"
+          ],
+          "label": "Huge",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "huge",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "plants"
+        ],
+        "excludes": [
+          "fish"
+        ],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "grassland"
+        ],
+        "excludes": [
+          "coast",
+          "garden"
+        ],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -1136,6 +3073,63 @@ window.ANIMALS_DATA = [
       "band": null,
       "eligible": false,
       "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "bird",
+        "relatedGroupId": "other-birds",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "example",
+          "bands": [
+            "small"
+          ],
+          "label": "Small",
+          "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+        },
+        "assessment": {
+          "state": "ambiguous",
+          "band": null,
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+      },
+      "food": {
+        "includes": [
+          "fish"
+        ],
+        "excludes": [
+          "bamboo",
+          "fruit",
+          "grass-hay",
+          "nectar",
+          "seeds-grains"
+        ],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "coast"
+        ],
+        "excludes": [
+          "forest",
+          "freshwater",
+          "garden",
+          "grassland"
+        ],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -1165,6 +3159,53 @@ window.ANIMALS_DATA = [
       "band": null,
       "eligible": false,
       "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "mammal",
+        "relatedGroupId": "primate",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "example",
+          "bands": [
+            "small"
+          ],
+          "label": "Small",
+          "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+        },
+        "assessment": {
+          "state": "ambiguous",
+          "band": null,
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+      },
+      "food": {
+        "includes": [
+          "fruit",
+          "plants"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "forest"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -1194,6 +3235,64 @@ window.ANIMALS_DATA = [
       "band": "big",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "mammal",
+        "relatedGroupId": "bear",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "big"
+          ],
+          "label": "Large",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "big",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "fish",
+          "meat"
+        ],
+        "excludes": [
+          "bamboo",
+          "fruit",
+          "grass-hay",
+          "nectar",
+          "seeds-grains"
+        ],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "polar"
+        ],
+        "excludes": [
+          "forest",
+          "freshwater",
+          "garden",
+          "grassland"
+        ],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -1222,6 +3321,60 @@ window.ANIMALS_DATA = [
       "band": "big",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "mammal",
+        "relatedGroupId": "feline",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "big"
+          ],
+          "label": "Large",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "big",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "meat"
+        ],
+        "excludes": [
+          "bamboo",
+          "fruit",
+          "grass-hay",
+          "nectar",
+          "seeds-grains"
+        ],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "forest"
+        ],
+        "excludes": [
+          "garden"
+        ],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -1251,6 +3404,57 @@ window.ANIMALS_DATA = [
       "band": "big",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "mammal",
+        "relatedGroupId": "bear",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "big"
+          ],
+          "label": "Large",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "big",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "bamboo",
+          "plants"
+        ],
+        "excludes": [
+          "fish"
+        ],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "forest"
+        ],
+        "excludes": [
+          "coast"
+        ],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -1279,6 +3483,57 @@ window.ANIMALS_DATA = [
       "band": "big",
       "eligible": true,
       "note": "Broad grown-up example for this journal, not an exact measurement."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "mammal",
+        "relatedGroupId": "equine",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "single",
+          "bands": [
+            "big"
+          ],
+          "label": "Large",
+          "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+        },
+        "assessment": {
+          "state": "journal-band",
+          "band": "big",
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Broad grown-up example for this journal, not an exact measurement."
+      },
+      "food": {
+        "includes": [
+          "grass-hay"
+        ],
+        "excludes": [
+          "fish",
+          "insects"
+        ],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "grassland"
+        ],
+        "excludes": [
+          "garden"
+        ],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -1309,6 +3564,61 @@ window.ANIMALS_DATA = [
       "band": null,
       "eligible": false,
       "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "reptile",
+        "relatedGroupId": "crocodilian",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "example",
+          "bands": [
+            "big"
+          ],
+          "label": "Large",
+          "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+        },
+        "assessment": {
+          "state": "ambiguous",
+          "band": null,
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Size varies or the broad card is ambiguous; not used in scored size activities."
+      },
+      "food": {
+        "includes": [
+          "fish",
+          "meat"
+        ],
+        "excludes": [
+          "bamboo",
+          "fruit",
+          "grass-hay",
+          "nectar",
+          "seeds-grains"
+        ],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "freshwater"
+        ],
+        "excludes": [
+          "garden"
+        ],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -1372,6 +3682,59 @@ window.ANIMALS_DATA = [
       ],
       "status": "reviewed-with-size-exclusion",
       "artwork": "Illustrative cartoon, not a species-identification diagram."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "bird",
+        "relatedGroupId": "gull",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "example",
+          "bands": [
+            "small"
+          ],
+          "label": "Small",
+          "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+        },
+        "assessment": {
+          "state": "ambiguous",
+          "band": null,
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": {
+          "example": "Western Gull",
+          "measure": "bill-to-tail length, not standing height or wingspan",
+          "minCm": 56,
+          "maxCm": 66,
+          "source": "https://www.allaboutbirds.org/guide/Western_Gull/id"
+        },
+        "note": "Seagull is a broad name. Western Gull adult bill-to-tail length overlaps that of a Mallard. Small is a broad journal label, not a measured rule. Excluded from all scored size matches AND contrasts."
+      },
+      "food": {
+        "includes": [
+          "fish",
+          "shellfish"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "coast"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -1431,6 +3794,58 @@ window.ANIMALS_DATA = [
       ],
       "status": "reviewed-with-size-exclusion",
       "artwork": "Illustrative cartoon, not a species-identification diagram."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "bird",
+        "relatedGroupId": "pelican",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "example",
+          "bands": [
+            "medium"
+          ],
+          "label": "Medium",
+          "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+        },
+        "assessment": {
+          "state": "ambiguous",
+          "band": null,
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": {
+          "example": "Brown Pelican",
+          "measure": "bill-to-tail length, including the long bill; not standing height",
+          "minCm": 100,
+          "maxCm": 137,
+          "source": "https://www.allaboutbirds.org/guide/Brown_Pelican/id"
+        },
+        "note": "The Brown Pelican example has reviewed adult length, but the app bands do not have measured cross-species thresholds. Kept out of scored size questions rather than equating length, standing height, or mass."
+      },
+      "food": {
+        "includes": [
+          "fish"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "coast"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -1485,6 +3900,52 @@ window.ANIMALS_DATA = [
       ],
       "status": "reviewed-with-size-exclusion",
       "artwork": "Illustrative cartoon, not a species-identification diagram."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "crustacean",
+        "relatedGroupId": "crab",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "example",
+          "bands": [
+            "small"
+          ],
+          "label": "Small",
+          "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+        },
+        "assessment": {
+          "state": "ambiguous",
+          "band": null,
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Illustrative coastal crab, not a measured species. Shore crabs can be very small and rock crabs larger. Excluded from scored size questions."
+      },
+      "food": {
+        "includes": [
+          "shellfish"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "coast"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   },
   {
@@ -1539,6 +4000,52 @@ window.ANIMALS_DATA = [
       ],
       "status": "reviewed-with-size-exclusion",
       "artwork": "Illustrative cartoon, not a species-identification diagram."
+    },
+    "traits": {
+      "schemaVersion": 1,
+      "revision": "v3.07-attributes-1",
+      "classification": {
+        "groupId": "bird",
+        "relatedGroupId": "owl",
+        "status": "catalog-checked",
+        "provenance": "Inherited v3.06 classification; explicit group normalization. Broad groups and closer relatives are separate."
+      },
+      "size": {
+        "display": {
+          "mode": "example",
+          "bands": [
+            "small"
+          ],
+          "label": "Small",
+          "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+        },
+        "assessment": {
+          "state": "ambiguous",
+          "band": null,
+          "basis": "app-journal-convention-not-measurement",
+          "review": "retained-v306-scope"
+        },
+        "adultMeasurement": null,
+        "note": "Owl is a broad child-facing name. Not used in scored size activities until a measured example is reviewed."
+      },
+      "food": {
+        "includes": [
+          "small-mammals"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Typical example foods, not every possible food or a wildlife-feeding recommendation.",
+        "provenance": "Inherited explicit v3.06 card foods and question-specific contrast review; missing tags are UNKNOWN."
+      },
+      "habitat": {
+        "includes": [
+          "grassland"
+        ],
+        "excludes": [],
+        "coverage": "partial",
+        "scope": "Representative habitats and places; not an exclusive distribution claim.",
+        "provenance": "Inherited explicit v3.06 card places and scoped contrasts; missing tags are UNKNOWN."
+      }
     }
   }
 ];

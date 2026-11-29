@@ -104,7 +104,8 @@ async function applyAppUpdate() {
     currentRoute === 'profile' || currentRoute === 'learning';
   if (unfinished && !confirm('An activity or form is open. Finish it first to keep unfinished work, or choose OK to save completed progress and reload now.')) return;
   try {
-    await saveState();
+    if(typeof flushHandmadeDraft==='function')await flushHandmadeDraft();
+    await stateWriteTail;
     updateReloadRequested = true;
     waitingWorker.postMessage({ type: 'SKIP_WAITING' });
   } catch (error) {

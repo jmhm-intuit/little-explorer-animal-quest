@@ -39,21 +39,10 @@ function modeSwitch() { return ''; }
 
 /* v3.04: one board, continuous questions, disjoint examples, no answer leakage. */
 const SIZE_BANDS = ['tiny','small','medium','big','huge'];
-function conceptById(id) { return [...window.LEARNING_CONTENT.concepts,...(window.LEARNING_CONTENT.legacyConcepts||[])].find(c=>c.id===id); }
-function conceptPool(c) {
- const found=new Set(allAnimals().filter(a=>isUnlocked(a.id)&&a.isBaseline!==false).map(a=>a.id));
- const cueIds=new Set(c.cueAnimalIds||[]);
- const allowed=id=>found.has(id)&&!cueIds.has(id)&&(c.topic!=='size'||isSizeAssessmentAnimal(id));
- return {positive:c.matches.filter(id=>allowed(id)&&(c.topic!=='size'||isSizeAssessmentAnimal(id,c.sizeBand))),negative:c.contrasts.filter(id=>allowed(id)&&(c.topic!=='size'||!isSizeAssessmentAnimal(id,c.sizeBand))),referenceReady:true};
-}
-function conceptEligible(c) {
- const p=conceptPool(c);
- if(!p.positive.length||!p.negative.length||p.positive.length+p.negative.length<3)return false;
- // A family question must have a meaningful example outside the answer board.
- if(c.topic==='family'&&!c.matches.some(id=>getAnimal(id)&&(!p.positive.includes(id)||(p.positive.length>1&&p.positive.length+p.negative.length>=4))))return false;
- return true;
-}
-function eligibleConcepts(topic) { return window.LEARNING_CONTENT.concepts.filter(c=>(!topic||c.topic===topic)&&conceptEligible(c)); }
+function conceptById(id) { return (learningRound?.conceptId===id&&learningRound.concept)||[...window.LEARNING_CONTENT.concepts,...(window.LEARNING_CONTENT.legacyConcepts||[])].find(c=>c.id===id); }
+function conceptPool(c) { return AQQuiz.pools(animals,new Set(Object.keys(appState.discoveries)),c); }
+function conceptEligible(c) { return AQQuiz.availablePlans(animals,Object.keys(appState.discoveries),[c]).length>0; }
+function eligibleConcepts(topic) { return AQQuiz.availablePlans(animals,Object.keys(appState.discoveries),window.LEARNING_CONTENT.concepts,topic||'').map(p=>p.concept); }
 function topicInfo(id) { return V3_TOPICS.find(t=>t.id===id)||V3_TOPICS[0]; }
 function randomize(list) { const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a; }
 function miniAnimal(id,cls='') { const a=getAnimal(id);return a?`<span class="v3-mini-animal ${cls}">${imgMarkup(a)}<small>${E(a.name)}</small></span>`:''; }
@@ -73,41 +62,34 @@ function renderLearningHub() {
  shell(`<section class="v304-play-home"><header class="v3-page-head"><div><p class="eyebrow">Explorer club</p><h1>Find the connection.</h1></div>${modeSwitch()}</header><button class="v304-start-play" data-v3="start" aria-label="Play mixed learning questions">${v3Asset('activity-multi-select')}<span>${v3Icon('arrow')} Play</span></button>${!available.length?'<p>Discover three or more animals with different characteristics to start a game. No animals are unlocked by playing.</p>':''}<div class="v3-section-title"><h2>Or choose an adventure</h2><button class="v3-text-button" data-route="explorerClub" data-tab="badges">${v3Icon('star')} Badges</button></div><div class="v3-topic-grid">${V3_TOPICS.map(t=>`<button class="v3-topic-tile tone-${t.color}" data-v3="start" data-topic="${t.id}" aria-label="Play ${E(t.title)}">${topicVisual(t)}<strong>${E(t.short)}</strong>${v3Icon('arrow')}</button>`).join('')}</div>${learningRound&&!learningRound.final?'<button class="btn green" data-route="learning">Continue current question</button>':''}<p class="v3-footnote">Pictures and short questions work together. Examples may show unseen animals without unlocking their cards. No timers or streaks.</p></section>`);
 }
 function showConceptRequirements(c) {
- const proposed=(c?[...c.matches,...c.contrasts]:['cat','rabbit','pigeon','ant']).filter(id=>!isUnlocked(id)).slice(0,4);
+ const proposed=(c?animals.filter(a=>AQQuiz.evaluate(a,c)!=='unknown').map(a=>a.id):['cat','rabbit','pigeon','ant']).filter(id=>!isUnlocked(id)).slice(0,4);
  openV3Dialog(`<h2>A few discoveries first</h2><div class="v3-dialog-animals">${proposed.map(id=>`<span class="v3-locked-mini">${miniAnimal(id)}</span>`).join('')}</div><p>We need at least three discovered animals with a useful comparison. These are suggestions, not automatic unlocks.</p><button class="btn green" data-v3="close-dialog">${v3Icon('check')} Back</button>`,'More discoveries needed');
 }
-async function markExposure(id) { const old=appState.learning.concepts[id];appState.learning.concepts[id]={...(old||{}),exposures:(old?.exposures||0)+1};try{await saveState();}catch(error){if(old)appState.learning.concepts[id]=old;else delete appState.learning.concepts[id];throw error;} }
-async function startLearning(topic='',id='',guided=false) {
- const available=eligibleConcepts(topic);let c=id?conceptById(id):null;
- if(!c){
-  // Shuffle ties so a mixed game does not always start with the same subject.
-  const candidates=randomize(available).sort((a,b)=>{
-   const sa=appState.learning.concepts[a.id]||{},sb=appState.learning.concepts[b.id]||{};
-   return Number(learningSession.concepts?.includes(a.id))-Number(learningSession.concepts?.includes(b.id)) || (sa.rounds||0)-(sb.rounds||0);
-  });c=candidates[0];
- }
- if(!c||c.retired||!conceptEligible(c))return showConceptRequirements(c);
- const p=conceptPool(c);
- // Reserve meaningful catalog examples BEFORE constructing the board. Family cues
- // prefer two relatives and never repeat any answer-board animal (even a distractor).
- const reserve=[];
- const desired=c.topic==='family'?2:1;
- const candidates=[...randomize(c.matches.filter(id=>getAnimal(id)&&!p.positive.includes(id))),...randomize(p.positive)];
- for(const id of candidates){
-   if(reserve.length>=desired)break;
-   const remaining=p.positive.filter(x=>!reserve.includes(x)&&x!==id);
-   if(!p.positive.includes(id)||(remaining.length>=1&&remaining.length+p.negative.length>=3))reserve.push(id);
- }
- const positive=p.positive.filter(id=>!reserve.includes(id)),total=positive.length+p.negative.length;
- const maxChoices=innerHeight<735||innerWidth<360?4:6;
- const count=Math.min(maxChoices,total>=6?6:total>=4?4:3);
- let n=Math.min(positive.length,count===6?3:2);n=Math.max(n,count-p.negative.length);n=Math.min(n,count-1);
- const answers=randomize(positive).slice(0,n),options=randomize([...answers,...randomize(p.negative).slice(0,count-n)]);
- const examples=[...reserve,...randomize(c.matches)].filter((id,i,arr)=>id&&arr.indexOf(id)===i&&!options.includes(id)&&getAnimal(id)).slice(0,2);
- const intro=guided||!(appState.learning.concepts[c.id]?.exposures>0);
- learningRound={id:uid('round'),conceptId:c.id,topic:c.topic,topicFilter:topic,guide:learningSession.completed%2?'girl':'boy',options,answers,exampleIds:examples,selected:[],secured:[],wrong:[],attempts:0,revision:0,lastCheckedRevision:-1,phase:'play',final:false,success:false,needsRetry:false,usedHint:false,hadDemonstration:intro||c.topic==='family',showHint:false,recorded:false,startedAt:new Date().toISOString()};
- if(intro)await markExposure(c.id);
- setRoute('learning');
+async function markExposure(id){await transactState(s=>{const old=s.learning.concepts[id]||{};s.learning.concepts[id]={...old,exposures:(old.exposures||0)+1};if(learningRound?.conceptId===id)s.learning.currentRound=cloneJournal(learningRound);});}
+async function persistLearningRound(){
+ const current=learningRound?cloneJournal(learningRound):null;
+ await transactState(s=>{s.learning.currentRound=current;s.learning.session=cloneJournal(learningSession);});
+}
+async function startLearning(topic='',id='',guided=false){
+ if(learningBusy)return;learningBusy=true;
+ const previousRound=learningRound,previousSession=cloneJournal(learningSession);
+ try{
+  const seed=globalThis.crypto?.getRandomValues?String(crypto.getRandomValues(new Uint32Array(1))[0]):String(Date.now());
+  const r=AQQuiz.generate({catalog:animals,discovered:Object.keys(appState.discoveries),concepts:window.LEARNING_CONTENT.concepts,topic,conceptId:id,
+   maxChoices:innerHeight<735||innerWidth<360?4:6,seed,recent:appState.learning.recentBoards||[],guide:learningSession.guide||'boy'});
+  if(!r)return showConceptRequirements(id?conceptById(id):null);
+  const c=r.concept,seen=appState.learning.concepts[c.id]||{};
+  const intro=guided||!(seen.exposures>0);
+  Object.assign(r,{selected:[],secured:[],wrong:[],attempts:0,revision:0,lastCheckedRevision:-1,phase:'play',final:false,success:false,needsRetry:false,usedHint:false,hadDemonstration:guided||c.topic==='family',showHint:false,recorded:false,startedAt:new Date().toISOString()});
+  const session={...learningSession,guide:r.guide};
+  await transactState(s=>{
+   s.learning.currentRound=cloneJournal(r);s.learning.session=cloneJournal(session);
+   s.learning.recentBoards=[...(s.learning.recentBoards||[]),{...AQQuiz.historyEntry(r),at:r.startedAt}].slice(-24);
+   if(intro)s.learning.concepts[c.id]={...(s.learning.concepts[c.id]||{}),exposures:(s.learning.concepts[c.id]?.exposures||0)+1};
+  });
+  learningRound=r;learningSession=session;setRoute('learning');
+ }catch(error){learningRound=previousRound;learningSession=previousSession;throw error;}
+ finally{learningBusy=false;}
 }
 function roundPrompt(c) {
  const r=learningRound;
@@ -166,26 +148,30 @@ function renderLearning() {
 }
 async function checkLearningRound(){
  const r=learningRound;if(!r||r.final||learningBusy||!r.selected.length||r.lastCheckedRevision===r.revision)return;
- learningBusy=true;
+ learningBusy=true;const before=cloneJournal(r);
  try{
   r.lastCheckedRevision=r.revision;r.attempts++;
   r.wrong=r.selected.filter(id=>!r.answers.includes(id));r.secured=r.selected.filter(id=>r.answers.includes(id));
-  r.success=!r.wrong.length&&r.secured.length===r.answers.length;r.final=r.success||r.attempts>=2;r.needsRetry=!r.final;
-  r.showHint=false;
-  if(r.final)await recordLearningResult(r);
+  r.success=!r.wrong.length&&r.secured.length===r.answers.length;r.final=r.success||r.attempts>=2;r.needsRetry=!r.final;r.showHint=false;
+  if(r.final)await recordLearningResult(r);else await persistLearningRound();
   renderLearning();
- }catch(error){renderLearning();throw error;}finally{learningBusy=false;}
+ }catch(error){learningRound=before;renderLearning();throw error;}finally{learningBusy=false;}
 }
 async function recordLearningResult(r){
  if(r.recorded)return;
- const previous=JSON.parse(JSON.stringify({learning:appState.learning,quizWins:appState.quizWins}));
- const now=new Date().toISOString(),key=r.conceptId,old=appState.learning.concepts[key]||{};
- const independent=r.success&&r.attempts===1&&!r.hadDemonstration&&!r.usedHint;
+ const now=new Date().toISOString(),key=r.conceptId;
+ const independent=r.success&&r.attempts===1&&!r.hadDemonstration&&!r.usedHint&&!r.repeatPractice;
  const outcome=independent?'independent':r.success?'supported':'reviewed';
- appState.learning.concepts[key]={...old,rounds:(old.rounds||0)+1,independent:(old.independent||0)+(independent?1:0),supported:(old.supported||0)+(outcome==='supported'?1:0),reviewed:(old.reviewed||0)+(outcome==='reviewed'?1:0),lastSeen:now,lastOutcome:outcome};
- appState.learning.history=[...(appState.learning.history||[]),{id:r.id,conceptId:key,at:now,attempts:r.attempts,outcome,optionIds:r.options,exampleIds:r.exampleIds,mode:'visual-text',appVersion:APP_VERSION,contentRevision:conceptById(key)?.contentRevision||'v3.06-cues'}].slice(-120);
- if(r.success)appState.quizWins=(appState.quizWins||0)+1;
- try{await saveState();r.recorded=true;learningSession.completed++;learningSession.concepts.push(key);}catch(e){appState.learning=previous.learning;appState.quizWins=previous.quizWins;r.recorded=false;throw e;}
+ const session={...learningSession,completed:learningSession.completed+1,concepts:[...learningSession.concepts,key]};
+ await transactState(s=>{
+  if(s.learning.history.some(x=>x.id===r.id)){s.learning.currentRound={...cloneJournal(r),recorded:true};return;}
+  const old=s.learning.concepts[key]||{};
+  s.learning.concepts[key]={...old,rounds:(old.rounds||0)+1,independent:(old.independent||0)+(independent?1:0),supported:(old.supported||0)+(outcome==='supported'?1:0),reviewed:(old.reviewed||0)+(outcome==='reviewed'?1:0),lastSeen:now,lastOutcome:outcome};
+  s.learning.history=[...s.learning.history,{...AQQuiz.historyEntry(r),at:now,attempts:r.attempts,outcome,usedHint:r.usedHint,hadDemonstration:r.hadDemonstration,mode:'visual-text',appVersion:APP_VERSION}].slice(-120);
+  if(r.success)s.quizWins=(s.quizWins||0)+1;
+  s.learning.currentRound={...cloneJournal(r),recorded:true};s.learning.session=cloneJournal(session);
+ });
+ r.recorded=true;learningSession=cloneJournal(appState.learning.session||session);
 }
 function renderLearningFinish(){return setRoute('explorerClub');}
 function openV3Dialog(html,label='Animal Quest'){
@@ -206,7 +192,7 @@ document.addEventListener('click',async event=>{
   if(action==='exit-round')return setRoute('explorerClub');
   if(action==='answer'){
    const r=learningRound,id=b.dataset.id;if(!r||r.final||learningBusy||r.secured.includes(id))return;
-   r.selected=r.selected.includes(id)?r.selected.filter(x=>x!==id):[...r.selected,id];r.wrong=r.wrong.filter(x=>r.selected.includes(x));r.revision++;return renderLearning();
+   const before=cloneJournal(r);learningBusy=true;try{r.selected=r.selected.includes(id)?r.selected.filter(x=>x!==id):[...r.selected,id];r.wrong=r.wrong.filter(x=>r.selected.includes(x));r.revision++;await persistLearningRound();renderLearning();}catch(error){learningRound=before;renderLearning();throw error;}finally{learningBusy=false;}return;
   }
   if(action==='check-round')return await checkLearningRound();
   if(action==='round-hint'){
@@ -221,10 +207,7 @@ document.addEventListener('click',async event=>{
   if(action==='favorite')return await toggleFavorite(b.dataset.id);
   if(action==='companion')return await chooseCompanion(b.dataset.id);
   if(action==='detail-tab'){routeParams.tab=b.dataset.tab;return renderDetail(routeParams.id);}
-  if(action==='learn-animal'){
-   const pool=eligibleConcepts(b.dataset.topic).filter(c=>c.matches.includes(b.dataset.id));
-   learningSession={completed:0,concepts:[]};return await startLearning(b.dataset.topic,pool[0]?.id||'',false);
-  }
+  if(action==='learn-animal')return showAnimalExplanation(b.dataset.id,b.dataset.topic);
   if(action==='photo-zoom'){const d=discoveryFor(b.dataset.id);if(d?.latestPhoto)openV3Dialog(`<img class="v304-full-photo" src="${E(d.latestPhoto)}" alt="Your discovery photograph">`,'Discovery photo');return;}
   if(action==='backup-full')return await exportFullBackup();
   if(action==='restore')return document.getElementById('restoreBackupInput')?.click();

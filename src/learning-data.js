@@ -1,6 +1,6 @@
 window.LEARNING_CONTENT = {
-  "version": "3.06",
-  "note": "Baseline animal IDs are unchanged. Curated closed contrast lists avoid treating unknown/custom facts as false. Habitat activities teach representative examples, not exclusive homes.",
+  "version": "v3.07-attributes-1",
+  "note": "Parameterized templates. Runtime membership is derived only from animal.traits. Legacy source scopes are documented, not silently upgraded to a new scientific fact-check.",
   "concepts": [
     {
       "id": "grass-food",
@@ -8,34 +8,18 @@ window.LEARNING_CONTENT = {
       "title": "Grass and hay",
       "question": "Which animals eat grass or hay?",
       "icon": "food-grass-hay",
-      "matches": [
-        "cow",
-        "horse",
-        "sheep",
-        "goat",
-        "donkey",
-        "wild-rabbit",
-        "deer",
-        "capybara",
-        "zebra",
-        "guinea-pig"
-      ],
-      "contrasts": [
-        "cat",
-        "lion",
-        "tiger",
-        "frog",
-        "small-lizard",
-        "spider",
-        "penguin",
-        "crocodile",
-        "polar-bear"
-      ],
       "explain": "These animals eat grass or hay. Some eat other plants too. This is a diet lesson, not an invitation to feed animals.",
       "hint": "The picture is in a food bowl: find animals that EAT it, not animals that look like it.",
       "level": "starter",
       "source": "v203",
-      "cueLabel": "Grass and hay"
+      "cueLabel": "Grass and hay",
+      "predicate": {
+        "domain": "food",
+        "value": "grass-hay"
+      },
+      "contentRevision": "v3.07-attributes-1",
+      "examplePolicy": "optional-on-help",
+      "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
     },
     {
       "id": "seed-food",
@@ -43,31 +27,18 @@ window.LEARNING_CONTENT = {
       "title": "Seeds and grains",
       "question": "Which animals eat seeds or grains?",
       "icon": "food-seeds-grains",
-      "matches": [
-        "hamster",
-        "parakeet",
-        "chicken",
-        "squirrel",
-        "pigeon",
-        "crow",
-        "pig"
-      ],
-      "contrasts": [
-        "cat",
-        "lion",
-        "tiger",
-        "frog",
-        "small-lizard",
-        "spider",
-        "penguin",
-        "crocodile",
-        "polar-bear"
-      ],
       "explain": "Seeds and grains are plant foods. Different animal groups can share a food without being close relatives.",
       "hint": "The picture is in a food bowl: find animals that EAT it, not animals that look like it.",
       "level": "starter",
       "source": "v203",
-      "cueLabel": "Seeds and grains"
+      "cueLabel": "Seeds and grains",
+      "predicate": {
+        "domain": "food",
+        "value": "seeds-grains"
+      },
+      "contentRevision": "v3.07-attributes-1",
+      "examplePolicy": "optional-on-help",
+      "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
     },
     {
       "id": "insect-food",
@@ -75,30 +46,18 @@ window.LEARNING_CONTENT = {
       "title": "Insects for dinner",
       "question": "Which animals eat insects?",
       "icon": "food-insects",
-      "matches": [
-        "chicken",
-        "duck",
-        "ladybug",
-        "spider",
-        "cricket",
-        "small-lizard",
-        "frog"
-      ],
-      "contrasts": [
-        "cow",
-        "horse",
-        "sheep",
-        "goat",
-        "donkey",
-        "rabbit",
-        "guinea-pig",
-        "zebra"
-      ],
       "explain": "Some birds, reptiles, frogs, and little creatures eat insects. Not all animals eat the same things.",
       "hint": "The picture is in a food bowl: find animals that EAT it, not animals that look like it.",
       "level": "starter",
       "source": "v203",
-      "cueLabel": "Insects"
+      "cueLabel": "Insects",
+      "predicate": {
+        "domain": "food",
+        "value": "insects"
+      },
+      "contentRevision": "v3.07-attributes-1",
+      "examplePolicy": "optional-on-help",
+      "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
     },
     {
       "id": "nectar-food",
@@ -106,31 +65,18 @@ window.LEARNING_CONTENT = {
       "title": "Flower nectar",
       "question": "Which animals drink nectar from flowers?",
       "icon": "food-nectar",
-      "matches": [
-        "bee",
-        "butterfly",
-        "hummingbird"
-      ],
-      "contrasts": [
-        "cat",
-        "dog",
-        "cow",
-        "horse",
-        "rabbit",
-        "guinea-pig",
-        "sheep",
-        "goat",
-        "lion",
-        "tiger",
-        "polar-bear",
-        "crocodile",
-        "penguin"
-      ],
       "explain": "Nectar is a sweet liquid in flowers. A bee, a butterfly, and a hummingbird can share this food.",
       "hint": "Nectar is a liquid in flowers. Which animals drink it?",
       "level": "starter",
       "source": "v203",
-      "cueLabel": "Flower nectar"
+      "cueLabel": "Flower nectar",
+      "predicate": {
+        "domain": "food",
+        "value": "nectar"
+      },
+      "contentRevision": "v3.07-attributes-1",
+      "examplePolicy": "optional-on-help",
+      "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
     },
     {
       "id": "fish-food",
@@ -138,28 +84,6 @@ window.LEARNING_CONTENT = {
       "title": "Fish for dinner",
       "question": "Which animals eat fish?",
       "icon": "food-fish",
-      "matches": [
-        "penguin",
-        "polar-bear",
-        "crocodile",
-        "seagull",
-        "pelican"
-      ],
-      "contrasts": [
-        "cow",
-        "horse",
-        "donkey",
-        "sheep",
-        "goat",
-        "rabbit",
-        "guinea-pig",
-        "panda-bear",
-        "zebra",
-        "elephant",
-        "giraffe",
-        "bee",
-        "butterfly"
-      ],
       "explain": "These animals can eat fish. An animal can have more than one kind of food.",
       "hint": "The picture is in a food bowl: find animals that EAT it, not animals that look like it.",
       "level": "starter",
@@ -168,7 +92,14 @@ window.LEARNING_CONTENT = {
       "sources": [
         "https://www.allaboutbirds.org/guide/Western_Gull/lifehistory",
         "https://www.allaboutbirds.org/guide/Brown_Pelican/lifehistory"
-      ]
+      ],
+      "predicate": {
+        "domain": "food",
+        "value": "fish"
+      },
+      "contentRevision": "v3.07-attributes-1",
+      "examplePolicy": "optional-on-help",
+      "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
     },
     {
       "id": "fruit-food",
@@ -176,29 +107,18 @@ window.LEARNING_CONTENT = {
       "title": "Fruit",
       "question": "Which animals eat fruit?",
       "icon": "food-fruit",
-      "matches": [
-        "parakeet",
-        "crow",
-        "raccoon",
-        "coyote",
-        "monkey"
-      ],
-      "contrasts": [
-        "cat",
-        "lion",
-        "tiger",
-        "frog",
-        "small-lizard",
-        "spider",
-        "penguin",
-        "crocodile",
-        "polar-bear"
-      ],
       "explain": "Fruit can be food for different kinds of animals. Some of these animals also eat other foods.",
       "hint": "The picture is in a food bowl: find animals that EAT it, not animals that look like it.",
       "level": "starter",
       "source": "v203",
-      "cueLabel": "Fruit"
+      "cueLabel": "Fruit",
+      "predicate": {
+        "domain": "food",
+        "value": "fruit"
+      },
+      "contentRevision": "v3.07-attributes-1",
+      "examplePolicy": "optional-on-help",
+      "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
     },
     {
       "id": "bamboo-food",
@@ -206,26 +126,18 @@ window.LEARNING_CONTENT = {
       "title": "Bamboo",
       "question": "Which animal is especially known for eating bamboo?",
       "icon": "food-bamboo",
-      "matches": [
-        "panda-bear"
-      ],
-      "contrasts": [
-        "cat",
-        "dog",
-        "lion",
-        "tiger",
-        "polar-bear",
-        "crocodile",
-        "penguin",
-        "frog",
-        "small-lizard",
-        "spider"
-      ],
       "explain": "Bamboo is a plant. Giant pandas spend much of their feeding time eating bamboo.",
       "hint": "The picture is in a food bowl: find animals that EAT it, not animals that look like it.",
       "level": "starter",
       "source": "v203",
-      "cueLabel": "Bamboo"
+      "cueLabel": "Bamboo",
+      "predicate": {
+        "domain": "food",
+        "value": "bamboo"
+      },
+      "contentRevision": "v3.07-attributes-1",
+      "examplePolicy": "optional-on-help",
+      "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
     },
     {
       "id": "forest-home",
@@ -233,23 +145,18 @@ window.LEARNING_CONTENT = {
       "title": "Forest homes",
       "question": "Which animals match our forest examples?",
       "icon": "habitat-forest",
-      "matches": [
-        "deer",
-        "raccoon",
-        "tiger",
-        "panda-bear",
-        "monkey"
-      ],
-      "contrasts": [
-        "polar-bear",
-        "penguin",
-        "goldfish"
-      ],
       "explain": "Forests provide trees and shelter. These are forest examples from our journal; some animals also use other habitats.",
       "hint": "Look at the forest scene and recall the animals beside it.",
       "level": "starter",
       "source": "v203",
-      "cueLabel": "Forests"
+      "cueLabel": "Forests",
+      "predicate": {
+        "domain": "habitat",
+        "value": "forest"
+      },
+      "contentRevision": "v3.07-attributes-1",
+      "examplePolicy": "optional-on-help",
+      "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
     },
     {
       "id": "freshwater-home",
@@ -257,25 +164,18 @@ window.LEARNING_CONTENT = {
       "title": "Fresh water",
       "question": "Which animals match our pond and river examples?",
       "icon": "habitat-pond",
-      "matches": [
-        "frog",
-        "duck",
-        "turtle",
-        "capybara",
-        "crocodile"
-      ],
-      "contrasts": [
-        "polar-bear",
-        "penguin",
-        "cat",
-        "hamster",
-        "guinea-pig"
-      ],
       "explain": "Ponds and rivers contain fresh water. Some animals live in it; others spend time at its edges. This is different from an ocean coast.",
       "hint": "Match the pond or river to our examples.",
       "level": "starter",
       "source": "v203",
-      "cueLabel": "Fresh water"
+      "cueLabel": "Fresh water",
+      "predicate": {
+        "domain": "habitat",
+        "value": "freshwater"
+      },
+      "contentRevision": "v3.07-attributes-1",
+      "examplePolicy": "optional-on-help",
+      "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
     },
     {
       "id": "grassland-home",
@@ -283,23 +183,18 @@ window.LEARNING_CONTENT = {
       "title": "Open grasslands",
       "question": "Which animals match our open-grassland examples?",
       "icon": "habitat-grassland",
-      "matches": [
-        "lion",
-        "elephant",
-        "giraffe",
-        "zebra"
-      ],
-      "contrasts": [
-        "polar-bear",
-        "penguin",
-        "goldfish",
-        "frog"
-      ],
       "explain": "Open grassy places can support very different animals. Sharing a habitat does not make animals one family.",
       "hint": "Look at the open grass, not a zoo gate.",
       "level": "starter",
       "source": "v203",
-      "cueLabel": "Grasslands"
+      "cueLabel": "Grasslands",
+      "predicate": {
+        "domain": "habitat",
+        "value": "grassland"
+      },
+      "contentRevision": "v3.07-attributes-1",
+      "examplePolicy": "optional-on-help",
+      "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
     },
     {
       "id": "garden-home",
@@ -307,29 +202,18 @@ window.LEARNING_CONTENT = {
       "title": "Garden visitors",
       "question": "Which animals match our garden examples?",
       "icon": "topic-habitat",
-      "matches": [
-        "bee",
-        "butterfly",
-        "ladybug",
-        "snail",
-        "cricket",
-        "hummingbird"
-      ],
-      "contrasts": [
-        "polar-bear",
-        "penguin",
-        "lion",
-        "tiger",
-        "elephant",
-        "giraffe",
-        "zebra",
-        "crocodile"
-      ],
       "explain": "A garden can be a place to notice insects, birds, and other small animals. Observe them gently without disturbing them.",
       "hint": "Look for animals you might notice around flowers and leaves.",
       "level": "starter",
       "source": "v203",
-      "cueLabel": "Gardens"
+      "cueLabel": "Gardens",
+      "predicate": {
+        "domain": "habitat",
+        "value": "garden"
+      },
+      "contentRevision": "v3.07-attributes-1",
+      "examplePolicy": "optional-on-help",
+      "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
     },
     {
       "id": "relatives-cats",
@@ -337,65 +221,18 @@ window.LEARNING_CONTENT = {
       "title": "Cat relatives",
       "question": "Which animals belong with these cat relatives?",
       "icon": "feature-fur",
-      "matches": [
-        "cat",
-        "lion",
-        "tiger"
-      ],
-      "contrasts": [
-        "dog",
-        "rabbit",
-        "hamster",
-        "guinea-pig",
-        "goldfish",
-        "turtle",
-        "parakeet",
-        "cow",
-        "horse",
-        "pig",
-        "sheep",
-        "goat",
-        "chicken",
-        "duck",
-        "donkey",
-        "ant",
-        "bee",
-        "butterfly",
-        "ladybug",
-        "worm",
-        "spider",
-        "snail",
-        "cricket",
-        "pill-bug",
-        "squirrel",
-        "pigeon",
-        "hummingbird",
-        "small-lizard",
-        "frog",
-        "wild-rabbit",
-        "crow",
-        "deer",
-        "raccoon",
-        "capybara",
-        "coyote",
-        "elephant",
-        "giraffe",
-        "penguin",
-        "monkey",
-        "polar-bear",
-        "panda-bear",
-        "zebra",
-        "crocodile",
-        "seagull",
-        "pelican",
-        "crab",
-        "owl"
-      ],
       "explain": "Cats, lions, and tigers belong to the cat family. Relatives can have different sizes and markings.",
       "hint": "Look at the example relatives. Similar colors alone do not make a family.",
       "level": "relationships",
       "source": "families",
-      "cueLabel": "Cat relatives"
+      "cueLabel": "Cat relatives",
+      "predicate": {
+        "domain": "relatives",
+        "value": "feline"
+      },
+      "contentRevision": "v3.07-attributes-1",
+      "examplePolicy": "required-related",
+      "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
     },
     {
       "id": "relatives-dogs",
@@ -403,65 +240,18 @@ window.LEARNING_CONTENT = {
       "title": "Dog relatives",
       "question": "Which animals belong with these dog relatives?",
       "icon": "feature-fur",
-      "matches": [
-        "dog",
-        "coyote"
-      ],
-      "contrasts": [
-        "cat",
-        "rabbit",
-        "hamster",
-        "guinea-pig",
-        "goldfish",
-        "turtle",
-        "parakeet",
-        "cow",
-        "horse",
-        "pig",
-        "sheep",
-        "goat",
-        "chicken",
-        "duck",
-        "donkey",
-        "ant",
-        "bee",
-        "butterfly",
-        "ladybug",
-        "worm",
-        "spider",
-        "snail",
-        "cricket",
-        "pill-bug",
-        "squirrel",
-        "pigeon",
-        "hummingbird",
-        "small-lizard",
-        "frog",
-        "wild-rabbit",
-        "crow",
-        "deer",
-        "raccoon",
-        "capybara",
-        "lion",
-        "elephant",
-        "giraffe",
-        "penguin",
-        "monkey",
-        "polar-bear",
-        "tiger",
-        "panda-bear",
-        "zebra",
-        "crocodile",
-        "seagull",
-        "pelican",
-        "crab",
-        "owl"
-      ],
       "explain": "Dogs and coyotes belong to the dog family. Being related does not make a wild animal a pet.",
       "hint": "Look at the example relatives. Similar colors alone do not make a family.",
       "level": "relationships",
       "source": "families",
-      "cueLabel": "Dog relatives"
+      "cueLabel": "Dog relatives",
+      "predicate": {
+        "domain": "relatives",
+        "value": "canine"
+      },
+      "contentRevision": "v3.07-attributes-1",
+      "examplePolicy": "required-related",
+      "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
     },
     {
       "id": "relatives-horses",
@@ -469,65 +259,18 @@ window.LEARNING_CONTENT = {
       "title": "Horse relatives",
       "question": "Which animals belong with these horse relatives?",
       "icon": "topic-family",
-      "matches": [
-        "horse",
-        "donkey",
-        "zebra"
-      ],
-      "contrasts": [
-        "dog",
-        "cat",
-        "rabbit",
-        "hamster",
-        "guinea-pig",
-        "goldfish",
-        "turtle",
-        "parakeet",
-        "cow",
-        "pig",
-        "sheep",
-        "goat",
-        "chicken",
-        "duck",
-        "ant",
-        "bee",
-        "butterfly",
-        "ladybug",
-        "worm",
-        "spider",
-        "snail",
-        "cricket",
-        "pill-bug",
-        "squirrel",
-        "pigeon",
-        "hummingbird",
-        "small-lizard",
-        "frog",
-        "wild-rabbit",
-        "crow",
-        "deer",
-        "raccoon",
-        "capybara",
-        "coyote",
-        "lion",
-        "elephant",
-        "giraffe",
-        "penguin",
-        "monkey",
-        "polar-bear",
-        "tiger",
-        "panda-bear",
-        "crocodile",
-        "seagull",
-        "pelican",
-        "crab",
-        "owl"
-      ],
       "explain": "Horses, donkeys, and zebras belong to the horse family. Stripes are not needed to be in this family.",
       "hint": "Look at the example relatives. Similar colors alone do not make a family.",
       "level": "relationships",
       "source": "families",
-      "cueLabel": "Horse relatives"
+      "cueLabel": "Horse relatives",
+      "predicate": {
+        "domain": "relatives",
+        "value": "equine"
+      },
+      "contentRevision": "v3.07-attributes-1",
+      "examplePolicy": "required-related",
+      "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
     },
     {
       "id": "relatives-rabbits",
@@ -535,65 +278,18 @@ window.LEARNING_CONTENT = {
       "title": "Rabbit relatives",
       "question": "Which animals belong with these rabbit relatives?",
       "icon": "topic-family",
-      "matches": [
-        "rabbit",
-        "wild-rabbit"
-      ],
-      "contrasts": [
-        "dog",
-        "cat",
-        "hamster",
-        "guinea-pig",
-        "goldfish",
-        "turtle",
-        "parakeet",
-        "cow",
-        "horse",
-        "pig",
-        "sheep",
-        "goat",
-        "chicken",
-        "duck",
-        "donkey",
-        "ant",
-        "bee",
-        "butterfly",
-        "ladybug",
-        "worm",
-        "spider",
-        "snail",
-        "cricket",
-        "pill-bug",
-        "squirrel",
-        "pigeon",
-        "hummingbird",
-        "small-lizard",
-        "frog",
-        "crow",
-        "deer",
-        "raccoon",
-        "capybara",
-        "coyote",
-        "lion",
-        "elephant",
-        "giraffe",
-        "penguin",
-        "monkey",
-        "polar-bear",
-        "tiger",
-        "panda-bear",
-        "zebra",
-        "crocodile",
-        "seagull",
-        "pelican",
-        "crab",
-        "owl"
-      ],
       "explain": "Our pet rabbit and wild rabbit cards represent related rabbit kinds. Rabbits are not rodents.",
       "hint": "Look at the example relatives. Similar colors alone do not make a family.",
       "level": "relationships",
       "source": "families",
-      "cueLabel": "Rabbit relatives"
+      "cueLabel": "Rabbit relatives",
+      "predicate": {
+        "domain": "relatives",
+        "value": "lagomorph"
+      },
+      "contentRevision": "v3.07-attributes-1",
+      "examplePolicy": "required-related",
+      "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
     },
     {
       "id": "relatives-rodents",
@@ -601,65 +297,18 @@ window.LEARNING_CONTENT = {
       "title": "Rodents",
       "question": "Which animals belong with these rodents?",
       "icon": "topic-family",
-      "matches": [
-        "hamster",
-        "guinea-pig",
-        "squirrel",
-        "capybara"
-      ],
-      "contrasts": [
-        "dog",
-        "cat",
-        "rabbit",
-        "goldfish",
-        "turtle",
-        "parakeet",
-        "cow",
-        "horse",
-        "pig",
-        "sheep",
-        "goat",
-        "chicken",
-        "duck",
-        "donkey",
-        "ant",
-        "bee",
-        "butterfly",
-        "ladybug",
-        "worm",
-        "spider",
-        "snail",
-        "cricket",
-        "pill-bug",
-        "pigeon",
-        "hummingbird",
-        "small-lizard",
-        "frog",
-        "wild-rabbit",
-        "crow",
-        "deer",
-        "raccoon",
-        "coyote",
-        "lion",
-        "elephant",
-        "giraffe",
-        "penguin",
-        "monkey",
-        "polar-bear",
-        "tiger",
-        "panda-bear",
-        "zebra",
-        "crocodile",
-        "seagull",
-        "pelican",
-        "crab",
-        "owl"
-      ],
       "explain": "Hamsters, guinea pigs, squirrels, and capybaras are rodents. This is a broader group, not one close biological family.",
       "hint": "Look at the example relatives. Similar colors alone do not make a family.",
       "level": "relationships",
       "source": "families",
-      "cueLabel": "Rodents"
+      "cueLabel": "Rodents",
+      "predicate": {
+        "domain": "relatives",
+        "value": "rodent"
+      },
+      "contentRevision": "v3.07-attributes-1",
+      "examplePolicy": "required-related",
+      "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
     },
     {
       "id": "relatives-bears",
@@ -667,65 +316,18 @@ window.LEARNING_CONTENT = {
       "title": "Bear relatives",
       "question": "Which animals belong with these bear relatives?",
       "icon": "feature-fur",
-      "matches": [
-        "panda-bear",
-        "polar-bear"
-      ],
-      "contrasts": [
-        "dog",
-        "cat",
-        "rabbit",
-        "hamster",
-        "guinea-pig",
-        "goldfish",
-        "turtle",
-        "parakeet",
-        "cow",
-        "horse",
-        "pig",
-        "sheep",
-        "goat",
-        "chicken",
-        "duck",
-        "donkey",
-        "ant",
-        "bee",
-        "butterfly",
-        "ladybug",
-        "worm",
-        "spider",
-        "snail",
-        "cricket",
-        "pill-bug",
-        "squirrel",
-        "pigeon",
-        "hummingbird",
-        "small-lizard",
-        "frog",
-        "wild-rabbit",
-        "crow",
-        "deer",
-        "raccoon",
-        "capybara",
-        "coyote",
-        "lion",
-        "elephant",
-        "giraffe",
-        "penguin",
-        "monkey",
-        "tiger",
-        "zebra",
-        "crocodile",
-        "seagull",
-        "pelican",
-        "crab",
-        "owl"
-      ],
       "explain": "Giant pandas and polar bears are bears, even though their foods and homes are very different.",
       "hint": "Look at the example relatives. Similar colors alone do not make a family.",
       "level": "relationships",
       "source": "families",
-      "cueLabel": "Bear relatives"
+      "cueLabel": "Bear relatives",
+      "predicate": {
+        "domain": "relatives",
+        "value": "bear"
+      },
+      "contentRevision": "v3.07-attributes-1",
+      "examplePolicy": "required-related",
+      "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
     },
     {
       "id": "group-birds",
@@ -733,60 +335,6 @@ window.LEARNING_CONTENT = {
       "title": "Birds",
       "question": "Which animals are birds?",
       "icon": "feature-feather",
-      "matches": [
-        "parakeet",
-        "chicken",
-        "duck",
-        "pigeon",
-        "hummingbird",
-        "crow",
-        "penguin",
-        "seagull",
-        "pelican",
-        "owl"
-      ],
-      "contrasts": [
-        "dog",
-        "cat",
-        "rabbit",
-        "hamster",
-        "guinea-pig",
-        "goldfish",
-        "turtle",
-        "cow",
-        "horse",
-        "pig",
-        "sheep",
-        "goat",
-        "donkey",
-        "ant",
-        "bee",
-        "butterfly",
-        "ladybug",
-        "worm",
-        "spider",
-        "snail",
-        "cricket",
-        "pill-bug",
-        "squirrel",
-        "small-lizard",
-        "frog",
-        "wild-rabbit",
-        "deer",
-        "raccoon",
-        "capybara",
-        "coyote",
-        "lion",
-        "elephant",
-        "giraffe",
-        "monkey",
-        "polar-bear",
-        "tiger",
-        "panda-bear",
-        "zebra",
-        "crocodile",
-        "crab"
-      ],
       "explain": "Birds have feathers, and their babies hatch from eggs. Some birds do not fly. Other animal groups can lay eggs too, so an egg alone does not mean bird.",
       "hint": "Look at the feather AND the eggs. Match the bird group, not every animal that can fly or lay eggs.",
       "level": "starter",
@@ -795,7 +343,14 @@ window.LEARNING_CONTENT = {
       "cueAsset": "bird-feather-eggs",
       "sources": [
         "https://animals.sandiegozoo.org/animals/birds"
-      ]
+      ],
+      "predicate": {
+        "domain": "group",
+        "value": "bird"
+      },
+      "contentRevision": "v3.07-attributes-1",
+      "examplePolicy": "optional-group",
+      "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
     },
     {
       "id": "group-mammals",
@@ -803,60 +358,6 @@ window.LEARNING_CONTENT = {
       "title": "Mammals",
       "question": "Which animals feed their babies milk?",
       "icon": "feature-fur",
-      "matches": [
-        "dog",
-        "cat",
-        "rabbit",
-        "hamster",
-        "guinea-pig",
-        "cow",
-        "horse",
-        "pig",
-        "sheep",
-        "goat",
-        "donkey",
-        "squirrel",
-        "wild-rabbit",
-        "deer",
-        "raccoon",
-        "capybara",
-        "coyote",
-        "lion",
-        "elephant",
-        "giraffe",
-        "monkey",
-        "polar-bear",
-        "tiger",
-        "panda-bear",
-        "zebra"
-      ],
-      "contrasts": [
-        "goldfish",
-        "turtle",
-        "parakeet",
-        "chicken",
-        "duck",
-        "ant",
-        "bee",
-        "butterfly",
-        "ladybug",
-        "worm",
-        "spider",
-        "snail",
-        "cricket",
-        "pill-bug",
-        "pigeon",
-        "hummingbird",
-        "small-lizard",
-        "frog",
-        "crow",
-        "penguin",
-        "crocodile",
-        "seagull",
-        "pelican",
-        "crab",
-        "owl"
-      ],
       "explain": "Mammal mothers make milk for their babies. They also have hair or fur at some stage of life. The bottle is a symbol for milk, not an instruction to bottle-feed wild animals.",
       "hint": "Look at the baby beside the milk symbol. This question is about milk for babies, not what grown-up animals drink.",
       "level": "starter",
@@ -868,7 +369,14 @@ window.LEARNING_CONTENT = {
       ],
       "sources": [
         "https://australian.museum/learn/animals/mammals/"
-      ]
+      ],
+      "predicate": {
+        "domain": "group",
+        "value": "mammal"
+      },
+      "contentRevision": "v3.07-attributes-1",
+      "examplePolicy": "optional-group",
+      "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
     },
     {
       "id": "group-reptiles",
@@ -876,60 +384,6 @@ window.LEARNING_CONTENT = {
       "title": "Reptiles",
       "question": "Which animals are reptiles?",
       "icon": "feature-scales",
-      "matches": [
-        "turtle",
-        "small-lizard",
-        "crocodile"
-      ],
-      "contrasts": [
-        "dog",
-        "cat",
-        "rabbit",
-        "hamster",
-        "guinea-pig",
-        "goldfish",
-        "parakeet",
-        "cow",
-        "horse",
-        "pig",
-        "sheep",
-        "goat",
-        "chicken",
-        "duck",
-        "donkey",
-        "ant",
-        "bee",
-        "butterfly",
-        "ladybug",
-        "worm",
-        "spider",
-        "snail",
-        "cricket",
-        "pill-bug",
-        "squirrel",
-        "pigeon",
-        "hummingbird",
-        "frog",
-        "wild-rabbit",
-        "crow",
-        "deer",
-        "raccoon",
-        "capybara",
-        "coyote",
-        "lion",
-        "elephant",
-        "giraffe",
-        "penguin",
-        "monkey",
-        "polar-bear",
-        "tiger",
-        "panda-bear",
-        "zebra",
-        "seagull",
-        "pelican",
-        "crab",
-        "owl"
-      ],
       "explain": "Our turtle, lizard, and crocodile are reptiles. Reptiles have scales. Some lay eggs; others give birth to live young. Fish have scales too, so scales alone are not the whole rule.",
       "hint": "The scaly skin and reptile examples go together. The egg is an extra clue for SOME reptiles, not a rule for all of them.",
       "level": "starter",
@@ -938,7 +392,14 @@ window.LEARNING_CONTENT = {
       "helpAsset": "reptile-scales-egg",
       "sources": [
         "https://australian.museum/learn/animals/reptiles/"
-      ]
+      ],
+      "predicate": {
+        "domain": "group",
+        "value": "reptile"
+      },
+      "contentRevision": "v3.07-attributes-1",
+      "examplePolicy": "optional-group",
+      "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
     },
     {
       "id": "group-insects",
@@ -946,65 +407,18 @@ window.LEARNING_CONTENT = {
       "title": "Adult insects",
       "question": "Which animals are adult insects?",
       "icon": "feature-insect",
-      "matches": [
-        "ant",
-        "bee",
-        "butterfly",
-        "ladybug",
-        "cricket"
-      ],
-      "contrasts": [
-        "dog",
-        "cat",
-        "rabbit",
-        "hamster",
-        "guinea-pig",
-        "goldfish",
-        "turtle",
-        "parakeet",
-        "cow",
-        "horse",
-        "pig",
-        "sheep",
-        "goat",
-        "chicken",
-        "duck",
-        "donkey",
-        "worm",
-        "spider",
-        "snail",
-        "pill-bug",
-        "squirrel",
-        "pigeon",
-        "hummingbird",
-        "small-lizard",
-        "frog",
-        "wild-rabbit",
-        "crow",
-        "deer",
-        "raccoon",
-        "capybara",
-        "coyote",
-        "lion",
-        "elephant",
-        "giraffe",
-        "penguin",
-        "monkey",
-        "polar-bear",
-        "tiger",
-        "panda-bear",
-        "zebra",
-        "crocodile",
-        "seagull",
-        "pelican",
-        "crab",
-        "owl"
-      ],
       "explain": "Adult insects have six legs. Antennae are not legs. Spiders have eight legs and belong to a different group.",
       "hint": "Look closely at the feature and the animal examples.",
       "level": "starter",
       "source": "groups",
-      "cueLabel": "Six legs (adult)"
+      "cueLabel": "Six legs (adult)",
+      "predicate": {
+        "domain": "group",
+        "value": "insect"
+      },
+      "contentRevision": "v3.07-attributes-1",
+      "examplePolicy": "optional-group",
+      "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
     },
     {
       "id": "size-tiny",
@@ -1014,30 +428,18 @@ window.LEARNING_CONTENT = {
       "icon": "topic-size",
       "sizeBand": "tiny",
       "compareBand": "small",
-      "matches": [
-        "ant",
-        "bee",
-        "butterfly",
-        "ladybug",
-        "cricket",
-        "pill-bug"
-      ],
-      "contrasts": [
-        "rabbit",
-        "wild-rabbit",
-        "hamster",
-        "guinea-pig",
-        "squirrel",
-        "pigeon",
-        "parakeet",
-        "hummingbird"
-      ],
       "explain": "These are our tiny examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
       "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
       "level": "starter",
       "source": "v304-curated-journal-bands",
       "cueLabel": "Tiny animals",
-      "contentRevision": "v3.06-size-safety"
+      "contentRevision": "v3.07-attributes-1",
+      "predicate": {
+        "domain": "size",
+        "value": "tiny"
+      },
+      "examplePolicy": "optional-on-help",
+      "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
     },
     {
       "id": "size-small",
@@ -1047,30 +449,18 @@ window.LEARNING_CONTENT = {
       "icon": "topic-size",
       "sizeBand": "small",
       "compareBand": "tiny",
-      "matches": [
-        "rabbit",
-        "wild-rabbit",
-        "hamster",
-        "guinea-pig",
-        "squirrel",
-        "pigeon",
-        "parakeet",
-        "hummingbird"
-      ],
-      "contrasts": [
-        "ant",
-        "bee",
-        "butterfly",
-        "ladybug",
-        "cricket",
-        "pill-bug"
-      ],
       "explain": "These are our small examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
       "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
       "level": "starter",
       "source": "v304-curated-journal-bands",
       "cueLabel": "Small animals",
-      "contentRevision": "v3.06-size-safety"
+      "contentRevision": "v3.07-attributes-1",
+      "predicate": {
+        "domain": "size",
+        "value": "small"
+      },
+      "examplePolicy": "optional-on-help",
+      "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
     },
     {
       "id": "size-medium",
@@ -1080,29 +470,18 @@ window.LEARNING_CONTENT = {
       "icon": "topic-size",
       "sizeBand": "medium",
       "compareBand": "small",
-      "matches": [
-        "goat",
-        "sheep",
-        "capybara",
-        "coyote",
-        "raccoon"
-      ],
-      "contrasts": [
-        "rabbit",
-        "wild-rabbit",
-        "hamster",
-        "guinea-pig",
-        "squirrel",
-        "pigeon",
-        "parakeet",
-        "hummingbird"
-      ],
       "explain": "These are our medium examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
       "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
       "level": "starter",
       "source": "v304-curated-journal-bands",
       "cueLabel": "Medium animals",
-      "contentRevision": "v3.06-size-safety"
+      "contentRevision": "v3.07-attributes-1",
+      "predicate": {
+        "domain": "size",
+        "value": "medium"
+      },
+      "examplePolicy": "optional-on-help",
+      "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
     },
     {
       "id": "size-big",
@@ -1112,30 +491,18 @@ window.LEARNING_CONTENT = {
       "icon": "topic-size",
       "sizeBand": "big",
       "compareBand": "medium",
-      "matches": [
-        "cow",
-        "horse",
-        "donkey",
-        "deer",
-        "lion",
-        "tiger",
-        "panda-bear",
-        "zebra",
-        "polar-bear"
-      ],
-      "contrasts": [
-        "goat",
-        "sheep",
-        "capybara",
-        "coyote",
-        "raccoon"
-      ],
       "explain": "These are our big examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
       "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
       "level": "starter",
       "source": "v304-curated-journal-bands",
       "cueLabel": "Big animals",
-      "contentRevision": "v3.06-size-safety"
+      "contentRevision": "v3.07-attributes-1",
+      "predicate": {
+        "domain": "size",
+        "value": "big"
+      },
+      "examplePolicy": "optional-on-help",
+      "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
     },
     {
       "id": "size-huge",
@@ -1145,27 +512,18 @@ window.LEARNING_CONTENT = {
       "icon": "topic-size",
       "sizeBand": "huge",
       "compareBand": "big",
-      "matches": [
-        "elephant",
-        "giraffe"
-      ],
-      "contrasts": [
-        "cow",
-        "horse",
-        "donkey",
-        "deer",
-        "lion",
-        "tiger",
-        "panda-bear",
-        "zebra",
-        "polar-bear"
-      ],
       "explain": "These are our huge examples. The full strip shows the order of the groups. The explorer stays the same size; this is not a measuring ruler.",
       "hint": "Look at the highlighted place on the size strip. The blocks show broad groups, not the exact height of an animal.",
       "level": "starter",
       "source": "v304-curated-journal-bands",
       "cueLabel": "Huge animals",
-      "contentRevision": "v3.06-size-safety"
+      "contentRevision": "v3.07-attributes-1",
+      "predicate": {
+        "domain": "size",
+        "value": "huge"
+      },
+      "examplePolicy": "optional-on-help",
+      "gradingScope": "Broad journal convention, not a measured biological class. Variable examples are excluded."
     },
     {
       "id": "coast-habitat",
@@ -1173,21 +531,6 @@ window.LEARNING_CONTENT = {
       "title": "By the sea",
       "question": "Which animals can live along the sea shore?",
       "icon": "habitat-coast",
-      "matches": [
-        "seagull",
-        "pelican",
-        "crab"
-      ],
-      "contrasts": [
-        "rabbit",
-        "cow",
-        "horse",
-        "goat",
-        "hamster",
-        "guinea-pig",
-        "giraffe",
-        "panda-bear"
-      ],
       "explain": "Gulls, pelicans, and shore crabs find food near the coast. Observe shore animals with a grown-up.",
       "hint": "Look for animals that live by the salty sea.",
       "source": "v304-new-coastal",
@@ -1196,7 +539,14 @@ window.LEARNING_CONTENT = {
         "https://www.allaboutbirds.org/guide/Western_Gull/lifehistory",
         "https://www.allaboutbirds.org/guide/Brown_Pelican/lifehistory",
         "https://cdfwmarine.wordpress.com/2015/11/18/creature-feature-red-rock-crab/"
-      ]
+      ],
+      "predicate": {
+        "domain": "habitat",
+        "value": "coast"
+      },
+      "contentRevision": "v3.07-attributes-1",
+      "examplePolicy": "optional-on-help",
+      "gradingScope": "Catalog example, with explicit nonmatches; unknown relationships excluded."
     }
   ],
   "sizeNotes": "Broad journal groups are not a scientific classification or a metric ranking. Scored rounds require explicit sizeLearning.eligible=true for matches AND contrasts. Seagull, Pelican, Crab, Owl, Duck and Chicken are excluded pending precise example/boundary review. One fixed explorer and the full five-band strip show only order, not measured dimensions.",
@@ -1207,36 +557,6 @@ window.LEARNING_CONTENT = {
       "title": "Bigger than a rabbit (earlier activity)",
       "question": "Which grown-up animals are much bigger than a rabbit?",
       "icon": "topic-size",
-      "matches": [
-        "cow",
-        "horse",
-        "donkey",
-        "deer",
-        "capybara",
-        "lion",
-        "elephant",
-        "giraffe",
-        "polar-bear",
-        "tiger",
-        "panda-bear",
-        "zebra",
-        "crocodile"
-      ],
-      "contrasts": [
-        "ant",
-        "bee",
-        "butterfly",
-        "ladybug",
-        "worm",
-        "spider",
-        "snail",
-        "cricket",
-        "pill-bug",
-        "hamster",
-        "hummingbird",
-        "small-lizard",
-        "parakeet"
-      ],
       "explain": "A grown-up rabbit is much smaller than these large animals. Card pictures are stickers, not life-size measurements.",
       "hint": "Compare the real animals, not the size of their stickers.",
       "referenceAnimal": "rabbit",
@@ -1250,36 +570,6 @@ window.LEARNING_CONTENT = {
       "title": "Smaller than a cat (earlier activity)",
       "question": "Which grown-up animals are much smaller than a house cat?",
       "icon": "topic-size",
-      "matches": [
-        "ant",
-        "bee",
-        "butterfly",
-        "ladybug",
-        "worm",
-        "spider",
-        "snail",
-        "cricket",
-        "pill-bug",
-        "hamster",
-        "hummingbird",
-        "small-lizard",
-        "parakeet"
-      ],
-      "contrasts": [
-        "cow",
-        "horse",
-        "donkey",
-        "deer",
-        "capybara",
-        "lion",
-        "elephant",
-        "giraffe",
-        "polar-bear",
-        "tiger",
-        "panda-bear",
-        "zebra",
-        "crocodile"
-      ],
       "explain": "Tiny insects and small animals can be much smaller than an adult house cat. These are clear comparisons, not exact measurements.",
       "hint": "Think of a real house cat beside a tiny animal.",
       "referenceAnimal": "cat",
@@ -1293,36 +583,6 @@ window.LEARNING_CONTENT = {
       "title": "Heavier than a rabbit (earlier activity)",
       "question": "Which grown-up animals are much heavier than a rabbit?",
       "icon": "measure-weight",
-      "matches": [
-        "cow",
-        "horse",
-        "donkey",
-        "deer",
-        "capybara",
-        "lion",
-        "elephant",
-        "giraffe",
-        "polar-bear",
-        "tiger",
-        "panda-bear",
-        "zebra",
-        "crocodile"
-      ],
-      "contrasts": [
-        "ant",
-        "bee",
-        "butterfly",
-        "ladybug",
-        "worm",
-        "spider",
-        "snail",
-        "cricket",
-        "pill-bug",
-        "hamster",
-        "hummingbird",
-        "small-lizard",
-        "parakeet"
-      ],
       "explain": "Heavier means more weight. The heavier side of a balance goes down. Here we compare clearly different adult animals.",
       "hint": "Imagine a big animal and a rabbit on a balance.",
       "referenceAnimal": "rabbit",

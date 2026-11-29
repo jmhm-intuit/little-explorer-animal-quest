@@ -135,7 +135,8 @@ def run_case(browser, site, base, prefix):
             const p=conceptPool(c); return conceptEligible(c)&&p.positive.length>=2&&p.negative.length>=2;
           });
           if(!c)throw Error('No eligible test concept');
-          await startLearning('',c.id,false);
+          for(let tries=0;tries<20;tries++){await startLearning('',c.id,false);if(learningRound.answers.length>=2)break;}
+          if(learningRound.answers.length<2)throw Error('No multi-answer test round');
         }''')
         expect(page.locator('.v3-options [data-v3="answer"]').first).to_be_visible()
         count=page.locator('.v3-options [data-v3="answer"]').count()

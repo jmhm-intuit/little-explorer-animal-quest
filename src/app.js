@@ -208,7 +208,8 @@ function normalizeLoadedState(raw) {
     quizWins: Math.max(0, Number(clean.quizWins || 0)),
     favorites, companionId: favorites.includes(clean.companionId)?clean.companionId:favorites[0]||null,
     preferences: { mode:'picture', ...(clean.preferences||{}), mode:clean.preferences?.mode==='reading'?'reading':'picture' },
-    learning: { concepts: clean.learning?.concepts && typeof clean.learning.concepts==='object' ? clean.learning.concepts : {}, history:Array.isArray(clean.learning?.history)?clean.learning.history.slice(-120):[] }
+    handmadeDraft: clean.handmadeDraft&&typeof clean.handmadeDraft==='object'?clean.handmadeDraft:null,
+    learning: { recentBoards:Array.isArray(clean.learning?.recentBoards)?clean.learning.recentBoards.slice(-24):[],currentRound:clean.learning?.currentRound||null,session:clean.learning?.session||{completed:0,concepts:[],guide:'boy'},concepts: clean.learning?.concepts && typeof clean.learning.concepts==='object' ? clean.learning.concepts : {}, history:Array.isArray(clean.learning?.history)?clean.learning.history.slice(-120):[] }
   };
 }
 
@@ -296,6 +297,7 @@ function isParentWorkflow(route, params={}) {
 }
 function pendingMysteries() { return appState.mysteries.filter(m=>!m.status||m.status==='pending'); }
 function setRoute(route, params = {}) {
+  if(typeof beforeAppRoute==='function')beforeAppRoute(route,params);
   if(parentUnlocked&&!isParentWorkflow(route,params)) { parentUnlocked=false;parentChallenge=null; }
   const changed = currentRoute !== route;
   if(currentRoute==='photoChoice' && route!=='photoChoice' && !window.aqUnlockBusy) photoDecision=null;
@@ -732,12 +734,11 @@ function renderUnlock(params) {
 }
 
 async function saveMystery() {
-  if (!pendingPhoto) return toast('Take or choose a photo first.');
-  const mystery = { id: uid('mystery'), photo: pendingPhoto, createdAt: new Date().toISOString(), status: 'pending' };
-  appState.mysteries.unshift(mystery);
-  pendingPhoto = null;
-  await saveState();
-  setRoute('mysterySubmitted');
+ if(!pendingPhoto||window.aqMysteryBusy)return;
+ window.aqMysteryBusy=true;
+ try{const mystery={id:uid('mystery'),photo:pendingPhoto,createdAt:new Date().toISOString(),status:'pending'};await transactState(s=>{s.mysteries.unshift(mystery);});pendingPhoto=null;pendingPhotoCapturedAt=null;setRoute('mysterySubmitted');}
+ catch(error){console.error(error);toast('Mystery not saved. Your photo is still here. Try again.');}
+ finally{window.aqMysteryBusy=false;}
 }
 
 function renderMysterySubmitted() {
@@ -940,6 +941,7 @@ document.addEventListener('click', event => {
 }, true);
 
 document.addEventListener('click', async event => {
+ try{
   const routeEl = event.target.closest('[data-route]');
   if (routeEl) {
     event.preventDefault();
@@ -953,24 +955,25 @@ document.addEventListener('click', async event => {
   if (action === 'install') return installApp();
   if (action === 'chooseAnimal') return setRoute('picker', { mode: 'discover' });
   if (action === 'clearPhoto') { pendingPhoto = null; pendingPhotoCapturedAt=null; return renderRoute(); }
-  if (action === 'mystery') return saveMystery();
+  if (action === 'mystery') return await saveMystery();
   if (action === 'detail') return setRoute('detail', { id });
   if (action === 'selectAnimal') return selectAnimal(id);
-  if (action === 'confirmAnimal') return confirmAnimalSelection(id);
-  if (action === 'confirmSelectedAnimal') return confirmSelectedAnimal(id);
+  if (action === 'confirmAnimal') return await confirmAnimalSelection(id);
+  if (action === 'confirmSelectedAnimal') return await confirmSelectedAnimal(id);
   
   
   if (action === 'copyAiPrompt') return copyAiPrompt(actionEl);
   
   if (action === 'manualUnlock') return setRoute('picker', { mode: 'manual' });
   if (action === 'linkMystery') return setRoute('picker', { mode: 'linkMystery', mysteryId: id });
-  if (action === 'deleteMystery') return deleteMystery(id);
+  if (action === 'deleteMystery') return await deleteMystery(id);
   if (action === 'deleteDiscovery') return requestDeleteDiscovery(id);
-  if (action === 'export') return exportData();
-  if (action === 'deletePhotos') return deletePhotos();
-  if (action === 'resetDiscoveries') return resetDiscoveries();
-  if (action === 'openReveal') return openReveal(id);
+  if (action === 'export') return await exportData();
+  if (action === 'deletePhotos') return await deletePhotos();
+  if (action === 'resetDiscoveries') return await resetDiscoveries();
+  if (action === 'openReveal') return await openReveal(id);
   if (action === 'feedbackEmail') return openFeedbackEmail();
+ }catch(error){console.error(error);toast('Not saved. The previous journal is unchanged. Try again.');}
 });
 
 async function selectAnimal(id) {
@@ -997,12 +1000,12 @@ async function confirmAnimalSelection(id) {
     if(!mystery||mystery.status&&mystery.status!=='pending'){toast('This mystery is already resolved.');return setRoute('parentArea',{tab:'mysteries'});}
     if(!getAnimal(id))return toast('Choose an animal first.');
     window.aqResolveBusy=true;
-    const old=JSON.parse(JSON.stringify(mystery)),oldReveals=[...appState.readyReveals];
     try{
-      mystery.status='ready_to_reveal';mystery.animalId=id;mystery.resolvedAt=new Date().toISOString();
-      appState.readyReveals.unshift({id:uid('reveal'),animalId:id,mysteryId:mystery.id,photo:mystery.photo,createdAt:mystery.createdAt||mystery.resolvedAt,source:'mystery-link'});
-      await saveState();toast('Resolved! The surprise is ready on Home.');setRoute('parentArea',{tab:'mysteries'});
-    }catch(error){Object.keys(mystery).forEach(k=>delete mystery[k]);Object.assign(mystery,old);appState.readyReveals=oldReveals;console.error(error);toast('Not saved. The mystery is still waiting for review. Try again.');}
+      await transactState(s=>{const m=s.mysteries.find(x=>x.id===mystery.id);if(!m||(m.status&&m.status!=='pending'))throw Error('Mystery already resolved');
+      m.status='ready_to_reveal';m.animalId=id;m.resolvedAt=new Date().toISOString();
+      s.readyReveals.unshift({id:uid('reveal'),animalId:id,mysteryId:m.id,photo:m.photo,createdAt:m.createdAt||m.resolvedAt,source:'mystery-link'});});
+      toast('Resolved! The surprise is ready on Home.');setRoute('parentArea',{tab:'mysteries'});
+    }catch(error){console.error(error);toast('Not saved. The mystery is still waiting for review. Try again.');}
     finally{window.aqResolveBusy=false;}
     return;
   }
@@ -1012,6 +1015,7 @@ async function confirmAnimalSelection(id) {
 
 
 document.addEventListener('change', async event => {
+ try{
   if (event.target.id === 'discoverPhotoInput') {
     const file = event.target.files?.[0];
     if (!file) return;
@@ -1024,31 +1028,26 @@ document.addEventListener('change', async event => {
     if (!file) return;
     const name=event.target.closest('form')?.querySelector('[name="name"]')?.value || appState.profile?.name || '';
     const avatar = await compressImage(file, 480, 0.72);
-    appState.profile = { ...(appState.profile || {}), name, avatar };
-    await saveState();
+    await transactState(s=>{s.profile={...(s.profile||{}),name,avatar};});
     renderRoute();
   }
   if (event.target.id === 'handmadeImageInput') {
     const file = event.target.files?.[0];
     if (!file) return;
-    handmadeImageDraft = await compressImage(file, 900, 0.78);
-    document.getElementById('handmadePreview').innerHTML = `<img src="${handmadeImageDraft}" alt="Handmade animal preview">`;
+    await receiveHandmadeImage(file);
   }
+ }catch(error){console.error(error);toast('Not saved. The previous journal is unchanged. Try again.');}
 });
 
 document.addEventListener('submit', async event => {
+ try{
   const form = event.target;
   const submitType = form.dataset.submit;
   if (!submitType) return;
   event.preventDefault();
   const formData = new FormData(form);
   if (submitType === 'profile') {
-    appState.profile = {
-      ...(appState.profile || {}),
-      name: String(formData.get('name') || '').trim(),
-      favoriteAnimal: String(formData.get('favoriteAnimal') || '').trim()
-    };
-    await saveState();
+    await transactState(s=>{s.profile={...(s.profile||{}),name:String(formData.get('name')||'').trim(),favoriteAnimal:String(formData.get('favoriteAnimal')||'').trim()};});
     toast('Profile saved.');
     setRoute('home');
   }
@@ -1056,7 +1055,8 @@ document.addEventListener('submit', async event => {
     const answer = Number(formData.get('answer'));
     if (answer === parentChallenge?.answer) {
       parentUnlocked = true;
-      setRoute('parentArea', {tab:routeParams.tab||'overview'});
+      const resume=takeParentReturnRoute();
+      if(resume)setRoute(resume.route,resume.params);else setRoute('parentArea', {tab:routeParams.tab||'overview'});
     } else {
       toast('That answer did not work. Try again.');
       renderParentGate();
@@ -1065,6 +1065,7 @@ document.addEventListener('submit', async event => {
   if (submitType === 'handmade') {
     await submitHandmade(form, formData);
   }
+ }catch(error){console.error(error);toast('Not saved. The previous journal is unchanged. Try again.');}
 });
 
 function openFeedbackEmail() {
@@ -1209,21 +1210,13 @@ async function submitHandmade(form, formData) {
   }finally{window.aqResolveBusy=false;}
 }
 
-async function deleteDiscovery(id) {
-  const animal = getAnimal(id);
-  if (!animal || !appState.discoveries[id]) return toast('Discovery not found.');
-  if (!confirm(`Delete the ${animal.name} discovery?\n\nThis removes the saved photo and locks this animal again.`)) return;
-  delete appState.discoveries[id];
-  await saveState();
-  toast(`${animal.name} is locked again.`);
-  setRoute('journal', { category: animal.category });
+async function deleteDiscovery(id) { return requestDeleteDiscovery(id);
 }
 
 async function deleteMystery(id) {
-  if (!confirm('Delete this mystery discovery?')) return;
-  appState.mysteries = appState.mysteries.filter(m => m.id !== id);
-  await saveState();
-  renderRoute();
+ if(!parentUnlocked)return setRoute('parent');
+ if(!confirm('Delete this mystery discovery?'))return;
+ await transactState(s=>{s.mysteries=s.mysteries.filter(m=>m.id!==id);});renderRoute();
 }
 
 async function exportData() {
@@ -1256,23 +1249,17 @@ async function exportData() {
 }
 
 async function deletePhotos() {
-  if (!confirm('Delete saved app photos? Animal cards and counts will remain.')) return;
-  Object.values(appState.discoveries).forEach(d => { d.latestPhoto = null; });
-  appState.mysteries.forEach(m => { m.photo = null; });
-  appState.readyReveals.forEach(r => { r.photo = null; });
-  await saveState();
-  toast('Saved app photos deleted.');
-  renderRoute();
+ if(!parentUnlocked)return setRoute('parent');
+ if(!confirm('Delete saved app photos? Animal cards and counts will remain.'))return;
+ await transactState(s=>{Object.values(s.discoveries).forEach(d=>{d.latestPhoto=null;});s.mysteries.forEach(m=>{m.photo=null;});s.readyReveals.forEach(r=>{r.photo=null;});});
+ toast('Saved app photos deleted.');renderRoute();
 }
 
 async function resetDiscoveries() {
-  if (!confirm('Reset all discovered animals? This locks the journal again.')) return;
-  appState.discoveries = {};
-  appState.favorites=[]; appState.companionId=null; learningRound=null;
-  appState.readyReveals = [];
-  await saveState();
-  toast('Discoveries reset.');
-  setRoute('home');
+ if(!parentUnlocked)return setRoute('parent');
+ if(!confirm('Reset all discovered animals? This locks the journal again.'))return;
+ await transactState(s=>{s.discoveries={};s.favorites=[];s.companionId=null;s.readyReveals=[];s.learning.currentRound=null;});
+ learningRound=null;toast('Discoveries reset.');setRoute('home');
 }
 
 async function installApp() {
@@ -1329,6 +1316,9 @@ async function init() {
       try {await dbSet('animalQuestState-pre-v3-backup',previous);} catch(e){console.warn('Could not create internal migration snapshot.',e);}
     }
     appState=normalizeLoadedState(previous);
+    establishCommittedJournal(appState);
+    const savedRound=appState.learning.currentRound;
+    if(savedRound&&savedRound.options?.every(id=>!!getAnimal(id))&&savedRound.answers?.every(id=>savedRound.options.includes(id))&&savedRound.concept){learningRound=cloneJournal(savedRound);learningSession=cloneJournal(appState.learning.session);}
     renderRoute();
     setupServiceWorker().catch(error=>console.warn('Offline setup unavailable:',error));
   } catch(error) {

@@ -1,0 +1,36 @@
+/* v3.07: restrained refinements; keep established layout and approved artwork. */
+.v307-size-animal {display:flex;align-items:center;gap:16px;margin:6px 0 12px;color:#255f50;}
+.v307-size-animal .v3-mini-animal {width:84px;flex:0 0 84px;}
+.v307-size-animal .v3-mini-animal img {width:80px;height:80px;object-fit:contain;}
+.v307-size-animal small {display:none;}
+.v307-size-animal strong {font-size:1.25rem;}
+.v307-food-dish .v307-dish-base {position:absolute;left:7%;right:7%;bottom:2%;height:41%;border-radius:48% 48% 44% 44%;background:linear-gradient(#f7edcd,#e5d5a7);border:2px solid #aa925d;z-index:0;}
+.v307-food-dish .v307-dish-base i {display:block;position:absolute;inset:1px 2px 28%;border-radius:50%;background:radial-gradient(ellipse,#fff7dc 40%,#ead8a7 78%);border:5px solid #729e91;}
+.v307-food-dish .v306-food-in-bowl {z-index:1;left:18%;top:12%;width:64%;height:72%;bottom:auto;}
+.v307-draft-status {padding:12px 16px;background:#e8f2e5;border-radius:12px;color:#285840;}
+.v307-draft-status.error {background:#ffebd2;color:#7a3b10;}
+.v307-handmade-list {display:grid;gap:14px;margin-top:20px;}
+.v307-handmade-item {display:flex;align-items:center;gap:16px;padding:14px;border-radius:20px;background:#fffcf2;border:1px solid #d4d6c8;}
+.v307-handmade-item>img {height:86px;width:86px;object-fit:contain;}
+.v307-handmade-item>div {flex:1;min-width:0;}
+.v307-preview-art {display:block;max-width:100%;max-height:320px;object-fit:contain;margin:auto;}
+.v307-peek-hint {position:absolute;right:5px;bottom:5px;width:28px;height:28px;background:#fff8;border-radius:50%;display:grid;place-items:center;pointer-events:none;color:#516556;}
+.v307-peek-hint svg {width:20px;height:20px;}
+[data-peek-id] {touch-action:pan-y; -webkit-touch-callout:none;user-select:none;}
+[data-peek-id] img {-webkit-user-drag:none;}
+.v3-sticker.is-mystery.v307-peeking .animal-img,
+.v3-detail-locked .v3-detail-scene.v307-peeking .animal-img {filter:none !important;opacity:1 !important;}
+.v307-peeking .v3-mystery-mark,.v307-peeking .v3-detail-question {opacity:0 !important;}
+[data-peek-id]:focus-visible {outline:3px solid #2e7890;outline-offset:3px;}
+.v307-animal-explain .v3-mini-animal {min-width:62px;}
+.v3-avatar,.v3-dialog-close,.v3-circle {min-width:44px;min-height:44px;}
+@media(max-width:420px){.v307-handmade-item{gap:8px;padding:10px;}.v307-handmade-item>img{width:60px;height:60px;}.v307-handmade-item .btn{padding:10px;}}
+@media(prefers-reduced-motion:reduce){.v307-peeking,.v307-peeking *{transition:none !important;}}
+.v307-garden-cue {position:relative;display:block;}
+.v307-garden-cue>.v3-art {position:absolute;width:62% !important;height:85% !important;bottom:0;object-fit:contain;}
+.v307-garden-cue>.v3-art:first-child {left:0;}
+.v307-garden-cue>.v3-art:last-child {right:0;bottom:8%;}
+.v307-rocks-cue {position:relative;display:block;}
+.v307-rocks-cue i {position:absolute;bottom:12%;left:8%;width:54%;height:55%;background:linear-gradient(120deg,#ddd3b8,#a79c7c);border:2px solid #93866b;border-radius:65% 40% 25% 30%;}
+.v307-rocks-cue i:nth-child(2){left:48%;width:44%;height:42%;}
+.v307-rocks-cue i:nth-child(3){left:30%;bottom:3%;width:40%;height:24%;}

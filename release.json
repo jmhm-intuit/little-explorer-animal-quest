@@ -1,7 +1,7 @@
 {
-  "version": "v3.06",
-  "packageVersion": "3.0.6",
+  "version": "v3.07",
+  "packageVersion": "3.0.7",
   "updated": "2026-11-27",
   "name": "Little Explorer: Animal Quest",
-  "releaseFocus": "Reviewed v3 animal data, full size overview, food-bowl and animal-group cues, restored non-leaking answer counts"
+  "releaseFocus": "Attribute-driven seeded quiz, answer balance, hold-to-peek, informative cards, staged saves and parent drafts"
 }

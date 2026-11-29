@@ -1,0 +1,1193 @@
+{
+  "revision": "v3.07-attributes-1",
+  "reviewDate": "2026-11-27",
+  "sourceBuild": "v3.06",
+  "scope": "Structural and consistency review; preserves explicit legacy facts/contrasts with provenance. NOT a fresh biological signoff of all 100 facts. The editorial size bands remain app conventions.",
+  "knownLimitations": [
+    "Food and habitat coverage is partial; absence is unknown.",
+    "Broad species/breed names can be ambiguous.",
+    "Size bands are not exact height, mass or length thresholds.",
+    "Independent educator/biological review and family testing remain publishing gates."
+  ],
+  "targetedCorrections": [
+    "Snail and earthworm use separate explicit groups",
+    "Garden/flower/grass habitat mappings no longer default to house",
+    "Size descriptions are independent of assessment eligibility"
+  ],
+  "coverage": [
+    {
+      "id": "dog",
+      "sizeDisplay": {
+        "mode": "range",
+        "bands": [
+          "small",
+          "medium",
+          "big"
+        ],
+        "label": "Small to big",
+        "note": "Dogs come in different sizes. These pictures show a range, not the size of the dog in your photograph."
+      },
+      "assessment": {
+        "state": "ambiguous",
+        "band": null,
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "mammal",
+      "relatedGroup": "canine",
+      "foodKnown": 2,
+      "foodContrasts": 2,
+      "habitatsKnown": 1,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "cat",
+      "sizeDisplay": {
+        "mode": "example",
+        "bands": [
+          "small"
+        ],
+        "label": "Small",
+        "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+      },
+      "assessment": {
+        "state": "ambiguous",
+        "band": null,
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "mammal",
+      "relatedGroup": "feline",
+      "foodKnown": 1,
+      "foodContrasts": 5,
+      "habitatsKnown": 1,
+      "habitatContrasts": 1
+    },
+    {
+      "id": "rabbit",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "small"
+        ],
+        "label": "Small",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "small",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "mammal",
+      "relatedGroup": "lagomorph",
+      "foodKnown": 1,
+      "foodContrasts": 3,
+      "habitatsKnown": 2,
+      "habitatContrasts": 1
+    },
+    {
+      "id": "hamster",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "small"
+        ],
+        "label": "Small",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "small",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "mammal",
+      "relatedGroup": "rodent",
+      "foodKnown": 2,
+      "foodContrasts": 0,
+      "habitatsKnown": 1,
+      "habitatContrasts": 2
+    },
+    {
+      "id": "guinea-pig",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "small"
+        ],
+        "label": "Small",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "small",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "mammal",
+      "relatedGroup": "rodent",
+      "foodKnown": 2,
+      "foodContrasts": 3,
+      "habitatsKnown": 1,
+      "habitatContrasts": 2
+    },
+    {
+      "id": "goldfish",
+      "sizeDisplay": {
+        "mode": "example",
+        "bands": [
+          "tiny"
+        ],
+        "label": "Tiny",
+        "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+      },
+      "assessment": {
+        "state": "ambiguous",
+        "band": null,
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "fish",
+      "relatedGroup": "fish",
+      "foodKnown": 2,
+      "foodContrasts": 0,
+      "habitatsKnown": 1,
+      "habitatContrasts": 2
+    },
+    {
+      "id": "turtle",
+      "sizeDisplay": {
+        "mode": "example",
+        "bands": [
+          "small"
+        ],
+        "label": "Small",
+        "note": "Turtles come in very different sizes. This card illustrates a small turtle, not every turtle species."
+      },
+      "assessment": {
+        "state": "ambiguous",
+        "band": null,
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "reptile",
+      "relatedGroup": "turtle",
+      "foodKnown": 2,
+      "foodContrasts": 0,
+      "habitatsKnown": 2,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "parakeet",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "small"
+        ],
+        "label": "Small",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "small",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "bird",
+      "relatedGroup": "other-birds",
+      "foodKnown": 2,
+      "foodContrasts": 0,
+      "habitatsKnown": 2,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "cow",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "big"
+        ],
+        "label": "Large",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "big",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "mammal",
+      "relatedGroup": "bovine",
+      "foodKnown": 1,
+      "foodContrasts": 3,
+      "habitatsKnown": 2,
+      "habitatContrasts": 1
+    },
+    {
+      "id": "horse",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "big"
+        ],
+        "label": "Large",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "big",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "mammal",
+      "relatedGroup": "equine",
+      "foodKnown": 1,
+      "foodContrasts": 3,
+      "habitatsKnown": 2,
+      "habitatContrasts": 1
+    },
+    {
+      "id": "pig",
+      "sizeDisplay": {
+        "mode": "example",
+        "bands": [
+          "medium"
+        ],
+        "label": "Medium",
+        "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+      },
+      "assessment": {
+        "state": "ambiguous",
+        "band": null,
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "mammal",
+      "relatedGroup": "porcine",
+      "foodKnown": 2,
+      "foodContrasts": 0,
+      "habitatsKnown": 1,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "sheep",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "medium"
+        ],
+        "label": "Medium",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "medium",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "mammal",
+      "relatedGroup": "caprine",
+      "foodKnown": 1,
+      "foodContrasts": 3,
+      "habitatsKnown": 2,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "goat",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "medium"
+        ],
+        "label": "Medium",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "medium",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "mammal",
+      "relatedGroup": "caprine",
+      "foodKnown": 2,
+      "foodContrasts": 3,
+      "habitatsKnown": 2,
+      "habitatContrasts": 1
+    },
+    {
+      "id": "chicken",
+      "sizeDisplay": {
+        "mode": "example",
+        "bands": [
+          "small"
+        ],
+        "label": "Small",
+        "note": "This drawing shows a small adult chicken. Breeds vary; the photograph is not being measured."
+      },
+      "assessment": {
+        "state": "ambiguous",
+        "band": null,
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "bird",
+      "relatedGroup": "other-birds",
+      "foodKnown": 2,
+      "foodContrasts": 0,
+      "habitatsKnown": 1,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "duck",
+      "sizeDisplay": {
+        "mode": "example",
+        "bands": [
+          "small"
+        ],
+        "label": "Small",
+        "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+      },
+      "assessment": {
+        "state": "ambiguous",
+        "band": null,
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "bird",
+      "relatedGroup": "other-birds",
+      "foodKnown": 2,
+      "foodContrasts": 0,
+      "habitatsKnown": 2,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "donkey",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "big"
+        ],
+        "label": "Large",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "big",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "mammal",
+      "relatedGroup": "equine",
+      "foodKnown": 1,
+      "foodContrasts": 2,
+      "habitatsKnown": 1,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "ant",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "tiny"
+        ],
+        "label": "Tiny",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "tiny",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "insect",
+      "relatedGroup": "other-insects",
+      "foodKnown": 1,
+      "foodContrasts": 0,
+      "habitatsKnown": 2,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "bee",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "tiny"
+        ],
+        "label": "Tiny",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "tiny",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "insect",
+      "relatedGroup": "other-insects",
+      "foodKnown": 1,
+      "foodContrasts": 1,
+      "habitatsKnown": 1,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "butterfly",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "tiny"
+        ],
+        "label": "Tiny",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "tiny",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "insect",
+      "relatedGroup": "other-insects",
+      "foodKnown": 1,
+      "foodContrasts": 1,
+      "habitatsKnown": 2,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "ladybug",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "tiny"
+        ],
+        "label": "Tiny",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "tiny",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "insect",
+      "relatedGroup": "other-insects",
+      "foodKnown": 1,
+      "foodContrasts": 0,
+      "habitatsKnown": 2,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "worm",
+      "sizeDisplay": {
+        "mode": "example",
+        "bands": [
+          "tiny"
+        ],
+        "label": "Tiny",
+        "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+      },
+      "assessment": {
+        "state": "ambiguous",
+        "band": null,
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "annelid",
+      "relatedGroup": "earthworm",
+      "foodKnown": 2,
+      "foodContrasts": 0,
+      "habitatsKnown": 1,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "spider",
+      "sizeDisplay": {
+        "mode": "example",
+        "bands": [
+          "tiny"
+        ],
+        "label": "Tiny",
+        "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+      },
+      "assessment": {
+        "state": "ambiguous",
+        "band": null,
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "arachnid",
+      "relatedGroup": "spider",
+      "foodKnown": 1,
+      "foodContrasts": 4,
+      "habitatsKnown": 2,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "snail",
+      "sizeDisplay": {
+        "mode": "example",
+        "bands": [
+          "tiny"
+        ],
+        "label": "Tiny",
+        "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+      },
+      "assessment": {
+        "state": "ambiguous",
+        "band": null,
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "mollusk",
+      "relatedGroup": "gastropod",
+      "foodKnown": 1,
+      "foodContrasts": 0,
+      "habitatsKnown": 2,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "cricket",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "tiny"
+        ],
+        "label": "Tiny",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "tiny",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "insect",
+      "relatedGroup": "other-insects",
+      "foodKnown": 2,
+      "foodContrasts": 0,
+      "habitatsKnown": 2,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "pill-bug",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "tiny"
+        ],
+        "label": "Tiny",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "tiny",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "crustacean",
+      "relatedGroup": "isopod",
+      "foodKnown": 2,
+      "foodContrasts": 0,
+      "habitatsKnown": 1,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "squirrel",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "small"
+        ],
+        "label": "Small",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "small",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "mammal",
+      "relatedGroup": "rodent",
+      "foodKnown": 2,
+      "foodContrasts": 0,
+      "habitatsKnown": 2,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "pigeon",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "small"
+        ],
+        "label": "Small",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "small",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "bird",
+      "relatedGroup": "other-birds",
+      "foodKnown": 1,
+      "foodContrasts": 0,
+      "habitatsKnown": 2,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "hummingbird",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "small"
+        ],
+        "label": "Small",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "small",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "bird",
+      "relatedGroup": "other-birds",
+      "foodKnown": 1,
+      "foodContrasts": 0,
+      "habitatsKnown": 1,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "small-lizard",
+      "sizeDisplay": {
+        "mode": "example",
+        "bands": [
+          "tiny"
+        ],
+        "label": "Tiny",
+        "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+      },
+      "assessment": {
+        "state": "ambiguous",
+        "band": null,
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "reptile",
+      "relatedGroup": "lizard",
+      "foodKnown": 1,
+      "foodContrasts": 4,
+      "habitatsKnown": 2,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "frog",
+      "sizeDisplay": {
+        "mode": "example",
+        "bands": [
+          "tiny"
+        ],
+        "label": "Tiny",
+        "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+      },
+      "assessment": {
+        "state": "ambiguous",
+        "band": null,
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "amphibian",
+      "relatedGroup": "frog",
+      "foodKnown": 1,
+      "foodContrasts": 4,
+      "habitatsKnown": 1,
+      "habitatContrasts": 1
+    },
+    {
+      "id": "wild-rabbit",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "small"
+        ],
+        "label": "Small",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "small",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "mammal",
+      "relatedGroup": "lagomorph",
+      "foodKnown": 2,
+      "foodContrasts": 0,
+      "habitatsKnown": 2,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "crow",
+      "sizeDisplay": {
+        "mode": "example",
+        "bands": [
+          "small"
+        ],
+        "label": "Small",
+        "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+      },
+      "assessment": {
+        "state": "ambiguous",
+        "band": null,
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "bird",
+      "relatedGroup": "other-birds",
+      "foodKnown": 2,
+      "foodContrasts": 0,
+      "habitatsKnown": 2,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "deer",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "big"
+        ],
+        "label": "Large",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "big",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "mammal",
+      "relatedGroup": "cervid",
+      "foodKnown": 2,
+      "foodContrasts": 0,
+      "habitatsKnown": 2,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "raccoon",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "medium"
+        ],
+        "label": "Medium",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "medium",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "mammal",
+      "relatedGroup": "procyonid",
+      "foodKnown": 2,
+      "foodContrasts": 0,
+      "habitatsKnown": 2,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "capybara",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "medium"
+        ],
+        "label": "Medium",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "medium",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "mammal",
+      "relatedGroup": "rodent",
+      "foodKnown": 2,
+      "foodContrasts": 0,
+      "habitatsKnown": 1,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "coyote",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "medium"
+        ],
+        "label": "Medium",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "medium",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "mammal",
+      "relatedGroup": "canine",
+      "foodKnown": 2,
+      "foodContrasts": 0,
+      "habitatsKnown": 2,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "lion",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "big"
+        ],
+        "label": "Large",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "big",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "mammal",
+      "relatedGroup": "feline",
+      "foodKnown": 1,
+      "foodContrasts": 5,
+      "habitatsKnown": 1,
+      "habitatContrasts": 1
+    },
+    {
+      "id": "elephant",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "huge"
+        ],
+        "label": "Huge",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "huge",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "mammal",
+      "relatedGroup": "elephant",
+      "foodKnown": 1,
+      "foodContrasts": 1,
+      "habitatsKnown": 1,
+      "habitatContrasts": 1
+    },
+    {
+      "id": "giraffe",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "huge"
+        ],
+        "label": "Huge",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "huge",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "mammal",
+      "relatedGroup": "giraffid",
+      "foodKnown": 1,
+      "foodContrasts": 1,
+      "habitatsKnown": 1,
+      "habitatContrasts": 2
+    },
+    {
+      "id": "penguin",
+      "sizeDisplay": {
+        "mode": "example",
+        "bands": [
+          "small"
+        ],
+        "label": "Small",
+        "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+      },
+      "assessment": {
+        "state": "ambiguous",
+        "band": null,
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "bird",
+      "relatedGroup": "other-birds",
+      "foodKnown": 1,
+      "foodContrasts": 5,
+      "habitatsKnown": 1,
+      "habitatContrasts": 4
+    },
+    {
+      "id": "monkey",
+      "sizeDisplay": {
+        "mode": "example",
+        "bands": [
+          "small"
+        ],
+        "label": "Small",
+        "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+      },
+      "assessment": {
+        "state": "ambiguous",
+        "band": null,
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "mammal",
+      "relatedGroup": "primate",
+      "foodKnown": 2,
+      "foodContrasts": 0,
+      "habitatsKnown": 1,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "polar-bear",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "big"
+        ],
+        "label": "Large",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "big",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "mammal",
+      "relatedGroup": "bear",
+      "foodKnown": 2,
+      "foodContrasts": 5,
+      "habitatsKnown": 1,
+      "habitatContrasts": 4
+    },
+    {
+      "id": "tiger",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "big"
+        ],
+        "label": "Large",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "big",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "mammal",
+      "relatedGroup": "feline",
+      "foodKnown": 1,
+      "foodContrasts": 5,
+      "habitatsKnown": 1,
+      "habitatContrasts": 1
+    },
+    {
+      "id": "panda-bear",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "big"
+        ],
+        "label": "Large",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "big",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "mammal",
+      "relatedGroup": "bear",
+      "foodKnown": 2,
+      "foodContrasts": 1,
+      "habitatsKnown": 1,
+      "habitatContrasts": 1
+    },
+    {
+      "id": "zebra",
+      "sizeDisplay": {
+        "mode": "single",
+        "bands": [
+          "big"
+        ],
+        "label": "Large",
+        "note": "Our illustrated adult example. Sizes are broad learning groups, not exact measurements."
+      },
+      "assessment": {
+        "state": "journal-band",
+        "band": "big",
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "mammal",
+      "relatedGroup": "equine",
+      "foodKnown": 1,
+      "foodContrasts": 2,
+      "habitatsKnown": 1,
+      "habitatContrasts": 1
+    },
+    {
+      "id": "crocodile",
+      "sizeDisplay": {
+        "mode": "example",
+        "bands": [
+          "big"
+        ],
+        "label": "Large",
+        "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+      },
+      "assessment": {
+        "state": "ambiguous",
+        "band": null,
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "reptile",
+      "relatedGroup": "crocodilian",
+      "foodKnown": 2,
+      "foodContrasts": 5,
+      "habitatsKnown": 1,
+      "habitatContrasts": 1
+    },
+    {
+      "id": "seagull",
+      "sizeDisplay": {
+        "mode": "example",
+        "bands": [
+          "small"
+        ],
+        "label": "Small",
+        "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+      },
+      "assessment": {
+        "state": "ambiguous",
+        "band": null,
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "bird",
+      "relatedGroup": "gull",
+      "foodKnown": 2,
+      "foodContrasts": 0,
+      "habitatsKnown": 1,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "pelican",
+      "sizeDisplay": {
+        "mode": "example",
+        "bands": [
+          "medium"
+        ],
+        "label": "Medium",
+        "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+      },
+      "assessment": {
+        "state": "ambiguous",
+        "band": null,
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "bird",
+      "relatedGroup": "pelican",
+      "foodKnown": 1,
+      "foodContrasts": 0,
+      "habitatsKnown": 1,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "crab",
+      "sizeDisplay": {
+        "mode": "example",
+        "bands": [
+          "small"
+        ],
+        "label": "Small",
+        "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+      },
+      "assessment": {
+        "state": "ambiguous",
+        "band": null,
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "crustacean",
+      "relatedGroup": "crab",
+      "foodKnown": 1,
+      "foodContrasts": 0,
+      "habitatsKnown": 1,
+      "habitatContrasts": 0
+    },
+    {
+      "id": "owl",
+      "sizeDisplay": {
+        "mode": "example",
+        "bands": [
+          "small"
+        ],
+        "label": "Small",
+        "note": "This is the size of our illustrated example. Real animals can vary; this is not a measurement of your photo."
+      },
+      "assessment": {
+        "state": "ambiguous",
+        "band": null,
+        "basis": "app-journal-convention-not-measurement",
+        "review": "retained-v306-scope"
+      },
+      "group": "bird",
+      "relatedGroup": "owl",
+      "foodKnown": 1,
+      "foodContrasts": 0,
+      "habitatsKnown": 1,
+      "habitatContrasts": 0
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://australian.museum/learn/animals/molluscs/snails-and-slugs/",
+      "supports": "Gastropod molluscs, including snails"
+    },
+    {
+      "url": "https://australian.museum/learn/animals/worms/australian-earthworms/",
+      "supports": "Earthworms are annelids"
+    },
+    {
+      "url": "https://animals.sandiegozoo.org/animals/mammals",
+      "supports": "Milk to nourish young"
+    },
+    {
+      "url": "https://animals.sandiegozoo.org/animals/wolf",
+      "supports": "Canidae relationship"
+    },
+    {
+      "url": "https://animals.sandiegozoo.org/animals/zebra",
+      "supports": "Equids"
+    }
+  ]
+}

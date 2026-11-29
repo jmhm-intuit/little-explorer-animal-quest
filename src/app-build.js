@@ -1,2 +1,2 @@
 /* Generated from release.json by tools/build_site.py. */
-window.APP_BUILD = Object.freeze({"version": "v3.06", "packageVersion": "3.0.6", "updated": "2026-11-27", "name": "Little Explorer: Animal Quest", "releaseFocus": "Reviewed v3 animal data, full size overview, food-bowl and animal-group cues, restored non-leaking answer counts", "buildId": "4310c5fe5c0c9cde"});
+window.APP_BUILD = Object.freeze({"version": "v3.07", "packageVersion": "3.0.7", "updated": "2026-11-27", "name": "Little Explorer: Animal Quest", "releaseFocus": "Attribute-driven seeded quiz, answer balance, hold-to-peek, informative cards, staged saves and parent drafts", "buildId": "58d9155ac869c615"});

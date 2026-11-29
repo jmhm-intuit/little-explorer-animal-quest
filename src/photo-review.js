@@ -13,29 +13,18 @@ async function unlockAnimal(animalId,photo=pendingPhoto,source='photo',options={
  return commitDiscoveryPhoto(request,'new');
 }
 async function commitDiscoveryPhoto(request,choice) {
- if(window.aqUnlockBusy)return;
- if(!request||!getAnimal(request.animalId))return;
- window.aqUnlockBusy=true;
- const id=request.animalId, existing=appState.discoveries[id];
- const oldDiscovery=existing?JSON.parse(JSON.stringify(existing)):null;
- const oldReveals=[...appState.readyReveals],oldMysteries=JSON.parse(JSON.stringify(appState.mysteries));
- const now=new Date().toISOString();
- const keep=choice==='current'||!request.newPhoto;
+ if(window.aqUnlockBusy||!request||!getAnimal(request.animalId))return;
+ window.aqUnlockBusy=true;const id=request.animalId,wasFound=isUnlocked(id),now=new Date().toISOString(),keep=choice==='current'||!request.newPhoto;
  try{
-  appState.discoveries[id]={...(existing||{}),animalId:id,timesFound:(existing?.timesFound||0)+1,firstDiscoveredAt:existing?.firstDiscoveredAt||now,lastDiscoveredAt:now,latestPhoto:keep?(existing?.latestPhoto||null):request.newPhoto,photoCapturedAt:keep?(existing?.photoCapturedAt||existing?.lastDiscoveredAt||existing?.firstDiscoveredAt||null):request.photoAt,source:request.source};
-  if(request.revealId){
-   appState.readyReveals=appState.readyReveals.filter(r=>r.id!==request.revealId);
-   for(const m of appState.mysteries){if(m.status==='ready_to_reveal'&&(request.mysteryId?m.id===request.mysteryId:m.animalId===id&&m.photo===request.newPhoto))m.status='revealed';}
-  }
-  await saveState();
-  photoDecision=null;pendingPhoto=null;pendingPhotoCapturedAt=null;
-  setRoute('unlock',{id,already:Boolean(existing)});
- }catch(error){
-  if(oldDiscovery)appState.discoveries[id]=oldDiscovery;else delete appState.discoveries[id];
-  appState.readyReveals=oldReveals;appState.mysteries=oldMysteries;
-  console.error(error);toast('Photo was not saved. Your previous photo and discovery are unchanged. Try again.');
-  if(photoDecision)renderPhotoChoice();
- }finally{window.aqUnlockBusy=false;}
+  await transactState(s=>{
+   const existing=s.discoveries[id];
+   if(request.revealId&&!s.readyReveals.some(r=>r.id===request.revealId))throw Error('Reveal already recorded');
+   s.discoveries[id]={...(existing||{}),animalId:id,timesFound:(existing?.timesFound||0)+1,firstDiscoveredAt:existing?.firstDiscoveredAt||now,lastDiscoveredAt:now,latestPhoto:keep?(existing?.latestPhoto||null):request.newPhoto,photoCapturedAt:keep?(existing?.photoCapturedAt||existing?.lastDiscoveredAt||existing?.firstDiscoveredAt||null):request.photoAt,source:request.source};
+   if(request.revealId){s.readyReveals=s.readyReveals.filter(r=>r.id!==request.revealId);for(const m of s.mysteries){if(m.status==='ready_to_reveal'&&(request.mysteryId?m.id===request.mysteryId:m.animalId===id&&m.photo===request.newPhoto))m.status='revealed';}}
+  });
+  photoDecision=null;pendingPhoto=null;pendingPhotoCapturedAt=null;setRoute('unlock',{id,already:wasFound});
+ }catch(error){console.error(error);toast('Photo was not saved. Your previous photo and discovery are unchanged. Try again.');if(photoDecision)renderPhotoChoice();}
+ finally{window.aqUnlockBusy=false;}
 }
 function renderPhotoChoice(){
  const q=photoDecision;if(!q)return setRoute('discover');

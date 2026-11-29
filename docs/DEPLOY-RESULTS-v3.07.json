@@ -1,0 +1,18 @@
+{
+  "result": "PASS",
+  "count": 10,
+  "checks": [
+    "Dry run no copy, commit or push",
+    "Dirty tracked files rejected",
+    "Wrong branch rejected",
+    "Wrong archive checksum rejected (individual rerun)",
+    "Untracked overwrite prevented",
+    "Full deploy copy, commit and push to temporary bare remote",
+    "Exact local/remote head equality",
+    "Unrelated file not staged",
+    "Local backup branch exists",
+    "Second deployment idempotent"
+  ],
+  "scope": "Actual local clone/bare-origin copy, commit and push. get-url reporting only was shimmed to test allowed host. No user GitHub repository accessed. Combined harness timed out at expected-error checks; checksum and full deployment/idempotence were run individually. Workflow-conflict branch was inspected but not counted as passing.",
+  "archiveSha256": "9f648063fad8c5b11ce97e43369d5f19691b936996ab008d9c12d20d4ad51db4"
+}

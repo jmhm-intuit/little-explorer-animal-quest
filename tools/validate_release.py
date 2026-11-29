@@ -35,15 +35,25 @@ def main():
     animal_map = {a['id']:a for a in animals}
     assert animal_map['seagull']['size'] == 'Small'
     assert all(not animal_map[i]['sizeLearning']['eligible'] for i in new_ids | {'duck','chicken'})
+    for animal in animals:
+        traits=animal['traits'];assert traits['schemaVersion']==1
+        assert traits['classification']['groupId']
+        assert traits['size']['display']['bands']
+        for domain in ('food','habitat'):
+            assert set(traits[domain]['includes']).isdisjoint(traits[domain]['excludes'])
+        assessment=traits['size']['assessment']
+        assert (assessment['state']=='journal-band') == animal['sizeLearning']['eligible']
+        if assessment['state']=='journal-band':assert assessment['band']==animal['sizeLearning']['band']
     for c in content['concepts']:
-        if c['topic'] == 'size':
-            for animal_id in c['matches'] + c['contrasts']:
-                assert animal_map[animal_id].get('sizeLearning',{}).get('eligible') is True, (c['id'],animal_id)
-            assert all(animal_map[i]['sizeLearning']['band'] == c['sizeBand'] for i in c['matches'])
-            assert all(animal_map[i]['sizeLearning']['band'] != c['sizeBand'] for i in c['contrasts'])
+        assert c['predicate']['domain'] in ('size','food','habitat','group','relatives')
+        assert 'matches' not in c and 'contrasts' not in c
+        assert c['contentRevision']=='v3.07-attributes-1'
     for asset in ['feeding-bowl','mammal-babies-milk','bird-feather-eggs','reptile-scales-egg','food-shellfish']:
         assert (PUBLIC/'assets/v306'/str(asset+'.webp')).is_file(), asset
     assert (PUBLIC/'data/content-review-v306.json').is_file()
+    assert (PUBLIC/'data/content-review-v307.json').is_file()
+    for f in ('quiz-engine.js','state-store.js','parent-drafts.js','peek.js','v307-ui.js'):
+        assert (PUBLIC/'src'/f).is_file()
     ids = {a['id'] for a in animals}
     assert {'seagull','pelican','crab','owl'} <= ids
     for c in content['concepts']:
@@ -51,10 +61,6 @@ def main():
     assert len([c for c in content['concepts'] if c.get('sizeBand')]) == 5
     assert (PUBLIC/'src/photo-review.js').is_file()
     assert (PUBLIC/'src/v304.css').is_file()
-    for c in content['concepts']:
-        assert set(c['matches']).isdisjoint(c['contrasts']), c['id']
-        assert (set(c['matches']) | set(c['contrasts'])) <= ids, c['id']
-        assert c['matches'] and c['contrasts']
     stickers = embedded(PUBLIC / 'src/sticker-index.js', 'window.ANIMAL_STICKERS =')
     assert set(stickers) == ids
     for path in stickers.values():
@@ -102,7 +108,7 @@ def main():
     if node:
         for path in PUBLIC.rglob('*.js'):
             subprocess.run([node, '--check', str(path)], check=True, capture_output=True)
-    print('PASS: 50 stable animals; 100 fact entries; 27 concepts; 48 retained + 5 new cue/diet assets.')
+    print('PASS: 50 stable animals; 100 fact entries; 27 attribute-driven templates; complete retained artwork; 50 descriptive size states.')
     print('PASS: %d precached runtime URLs and all entry-point references exist.' % len(cached))
     print('PASS: JavaScript syntax.' if node else 'NOTE: Node.js absent; JavaScript syntax check skipped.')
     print('PASS: relative URLs, manifest identity, version metadata and existing database keys.')
